@@ -1,0 +1,246 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { Leaf, Sun, TrendingDown, Zap } from "lucide-react";
+import type { ProjectSolarConfig } from "@/types/project";
+
+interface SolarSavingsCalculatorProps {
+  projectName: string;
+  solar?: ProjectSolarConfig;
+}
+
+const AKOLA_MONTHLY_KWH_PER_KW = 125; // ~4.2–4.5 effective daily yield across seasons in Akola
+const AVG_TARIFF_INR_PER_KWH = 8.5; // Indicative blended residential MSEDCL slab rate
+
+export function SolarSavingsCalculator({
+  projectName,
+  solar,
+}: SolarSavingsCalculatorProps) {
+  const [selectedFlatKw, setSelectedFlatKw] = useState<number>(
+    solar?.flatKwMin ?? 3
+  );
+  const [monthlyBillInr, setMonthlyBillInr] = useState<number>(
+    solar?.defaultMonthlyBillInr ?? 4500
+  );
+
+  const metrics = useMemo(() => {
+    const commonKw = solar?.commonAreaKw ?? 10;
+    const flatMonthlyUnits = selectedFlatKw * AKOLA_MONTHLY_KWH_PER_KW;
+    const grossFlatSavingsInr = Math.round(
+      flatMonthlyUnits * AVG_TARIFF_INR_PER_KWH
+    );
+    const effectiveMonthlySavingsInr = Math.min(
+      monthlyBillInr,
+      grossFlatSavingsInr
+    );
+    const offsetPercent = Math.min(
+      100,
+      Math.round((effectiveMonthlySavingsInr / Math.max(1, monthlyBillInr)) * 100)
+    );
+    const annualSavingsInr = effectiveMonthlySavingsInr * 12;
+    const fiveYearSavingsInr = annualSavingsInr * 5;
+    const commonMonthlyUnits = commonKw * AKOLA_MONTHLY_KWH_PER_KW;
+    const commonMonthlyValueInr = Math.round(
+      commonMonthlyUnits * AVG_TARIFF_INR_PER_KWH
+    );
+    const annualCo2Kg = Math.round(flatMonthlyUnits * 12 * 0.82);
+
+    return {
+      flatMonthlyUnits,
+      effectiveMonthlySavingsInr,
+      offsetPercent,
+      annualSavingsInr,
+      fiveYearSavingsInr,
+      commonMonthlyUnits,
+      commonMonthlyValueInr,
+      annualCo2Kg,
+    };
+  }, [monthlyBillInr, selectedFlatKw, solar?.commonAreaKw]);
+
+  if (!solar || !solar.enabled) return null;
+
+  const kwChoices =
+    solar.flatKwMin === solar.flatKwMax
+      ? [solar.flatKwMin]
+      : [solar.flatKwMin, solar.flatKwMax];
+
+  return (
+    <section
+      id="solar-calculator"
+      className="surface-dark brick-grid-subtle py-16 md:py-24 border-t border-[#DFB791]/15"
+    >
+      <div className="site-container space-y-10">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <div className="space-y-3 max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/35 bg-[#2A2625] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[#DFB791]">
+              <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Solar Advantage • {projectName}</span>
+            </span>
+            <h2 className="type-h2 text-[#F6EFE6]">
+              Solar Savings <span className="text-[#DFB791]">Calculator</span>
+            </h2>
+            <p className="type-body text-[#F6EFE6]/78">{solar.headline}</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Left Controls */}
+          <div className="lg:col-span-5 rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/90 p-6 space-y-7">
+            <div className="space-y-3">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#DFB791]">
+                1. Individual Flat Solar Capacity
+              </p>
+              <div className="grid grid-cols-2 gap-3">
+                {kwChoices.map((kw) => {
+                  const active = selectedFlatKw === kw;
+                  return (
+                    <button
+                      key={kw}
+                      type="button"
+                      onClick={() => setSelectedFlatKw(kw)}
+                      className={[
+                        "rounded-[4px] border px-4 py-3 text-left transition-colors",
+                        active
+                          ? "border-[#DFB791] bg-[#DFB791] text-[#1F1C1B]"
+                          : "border-[#DFB791]/25 bg-[#1F1C1B]/60 text-[#F6EFE6] hover:border-[#DFB791]/60",
+                      ].join(" ")}
+                    >
+                      <span className="block font-display text-2xl font-medium">
+                        {kw} kW
+                      </span>
+                      <span
+                        className={[
+                          "font-mono text-[11px]",
+                          active ? "text-[#1F1C1B]/75" : "text-[#B98760]",
+                        ].join(" ")}
+                      >
+                        {kw === 3
+                          ? "Ideal for 2BHK"
+                          : kw === 4
+                            ? "Ideal for 3BHK"
+                            : "Flat Provision"}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <label
+                  htmlFor="monthly-bill-range"
+                  className="font-mono text-xs uppercase tracking-wider text-[#DFB791]"
+                >
+                  2. Current Monthly Electricity Bill
+                </label>
+                <span className="font-mono text-base font-semibold text-[#F6EFE6]">
+                  ₹{monthlyBillInr.toLocaleString("en-IN")}/mo
+                </span>
+              </div>
+              <input
+                id="monthly-bill-range"
+                type="range"
+                min={1500}
+                max={12000}
+                step={250}
+                value={monthlyBillInr}
+                onChange={(e) => setMonthlyBillInr(Number(e.target.value))}
+                className="w-full accent-[#DFB791] cursor-pointer"
+              />
+              <div className="flex justify-between font-mono text-[11px] text-[#F6EFE6]/55">
+                <span>₹1,500</span>
+                <span>₹6,500</span>
+                <span>₹12,000</span>
+              </div>
+            </div>
+
+            {/* Common Area Solar Callout */}
+            <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/80 p-4 space-y-1.5">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#DFB791]">
+                <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{solar.commonAreaKw} kW Common-Area Plant</span>
+              </div>
+              <p className="text-xs leading-relaxed text-[#F6EFE6]/75">
+                Generates ~{metrics.commonMonthlyUnits.toLocaleString("en-IN")}{" "}
+                units/month (approx. ₹
+                {metrics.commonMonthlyValueInr.toLocaleString("en-IN")}/month
+                offset) for elevator, lobby lighting, borewell pump, and stilt
+                parking.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Results Dashboard */}
+          <div className="lg:col-span-7 flex flex-col justify-between rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/70 p-6 sm:p-8 space-y-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/75 p-5 space-y-1.5">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#B98760]">
+                  <TrendingDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Est. Monthly Savings</span>
+                </span>
+                <p className="font-display text-4xl font-medium text-[#DFB791]">
+                  ₹{metrics.effectiveMonthlySavingsInr.toLocaleString("en-IN")}
+                </p>
+                <p className="font-mono text-xs text-[#F6EFE6]/70">
+                  Up to {metrics.offsetPercent}% of your monthly bill
+                </p>
+              </div>
+
+              <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/75 p-5 space-y-1.5">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#B98760]">
+                  <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Est. 5-Year Savings</span>
+                </span>
+                <p className="font-display text-4xl font-medium text-[#F6EFE6]">
+                  ₹{metrics.fiveYearSavingsInr.toLocaleString("en-IN")}
+                </p>
+                <p className="font-mono text-xs text-[#DFB791]/80">
+                  ₹{metrics.annualSavingsInr.toLocaleString("en-IN")} saved
+                  every year
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 border-t border-[#DFB791]/15 pt-5">
+              <div className="flex items-start gap-3">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-[#DFB791]/15 text-[#DFB791]">
+                  <Zap className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-mono text-sm font-semibold text-[#F6EFE6]">
+                    ~{metrics.flatMonthlyUnits} kWh / month
+                  </p>
+                  <p className="text-xs text-[#F6EFE6]/68">
+                    Indicative Akola generation from a {selectedFlatKw} kW flat
+                    array
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-[#DFB791]/15 text-[#DFB791]">
+                  <Leaf className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-mono text-sm font-semibold text-[#F6EFE6]">
+                    ~{metrics.annualCo2Kg.toLocaleString("en-IN")} kg CO₂ / yr
+                  </p>
+                  <p className="text-xs text-[#F6EFE6]/68">
+                    Estimated household carbon footprint avoided annually
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {solar.note && (
+              <p className="border-t border-[#DFB791]/15 pt-4 font-mono text-[11px] leading-relaxed text-[#F6EFE6]/60">
+                {solar.note}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

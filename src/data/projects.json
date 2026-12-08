@@ -1,0 +1,945 @@
+[
+  {
+    "slug": "anandam-1",
+    "name": "Anandam-1",
+    "status": "completed",
+    "location": "EDIT: Add exact locality, Akola, Maharashtra",
+    "locality": "Akola (Locality TBD)",
+    "type": "EDIT: Residential Apartment Building (e.g. 2BHK Residences)",
+    "categoryType": "Residential Apartments",
+    "shortHighlight": "Delivered residential landmark by Brickplay Developers in Akola. EDIT: Add completed flat count, year of handover, and signature project highlight.",
+    "overviewStory": [
+      "Anandam-1 represents Brickplay Developers' delivered residential footprint in Akola — built around practical family layouts, dependable RCC construction, and clean daylight across every apartment.",
+      "EDIT: Add the exact number of delivered flats, handover year, resident community highlights, and locality story once confirmed."
+    ],
+    "heroImage": {
+      "slotId": "PROJ-A1-HERO",
+      "src": null,
+      "alt": "Anandam-1 residential building exterior in Akola",
+      "placeholderLabel": "Anandam-1 completed residential apartment building exterior in Akola",
+      "aspectRatio": "16:10",
+      "recommendedSize": "1600x1000"
+    },
+    "gallery": [
+      {
+        "slotId": "GAL-DEL-01",
+        "src": null,
+        "alt": "Anandam-1 elevation view",
+        "caption": "Anandam-1 — Completed residential facade in Akola",
+        "placeholderLabel": "Anandam-1 delivered residential apartment facade in Akola",
+        "aspectRatio": "3:4",
+        "recommendedSize": "900x1200"
+      },
+      {
+        "slotId": "GAL-DEL-02",
+        "src": null,
+        "alt": "Anandam-1 entrance lobby",
+        "caption": "Anandam-1 — Ground entrance lobby & granite lift frame",
+        "placeholderLabel": "Delivered entrance lobby with aesthetic tiles and granite lift frame",
+        "aspectRatio": "16:10",
+        "recommendedSize": "1200x750"
+      }
+    ],
+    "units": [
+      {
+        "id": "anandam-1-unit-a",
+        "label": "EDIT: Unit Configuration (e.g. 2BHK)",
+        "carpetAreaSqFt": "EDIT: Add carpet area",
+        "summary": "EDIT: Add unit layout summary and number of delivered homes.",
+        "rooms": [
+          { "room": "Living / Dining", "dimensions": "EDIT: Add dimensions" },
+          { "room": "Kitchen", "dimensions": "EDIT: Add dimensions" },
+          { "room": "Bedrooms", "dimensions": "EDIT: Add dimensions" }
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "category": "Structure",
+        "items": [
+          "EDIT: Add completed project structural and material specifications."
+        ]
+      }
+    ],
+    "amenities": [
+      "EDIT: Add delivered amenities (lift, parking, solar/water systems)"
+    ],
+    "possessionDate": "EDIT: Completed & Handed Over (Add Month / Year)",
+    "reraNumber": "EDIT: Add MahaRERA Registration Number (if applicable)",
+    "progressPercent": 100,
+    "updates": [
+      {
+        "id": "anandam-1-u1",
+        "date": "EDIT: Month Year",
+        "month": "EDIT: Structural Stage",
+        "title": "RCC Framing & Red Brick Masonry Completed",
+        "summary": "EDIT: Add archival structural completion note for Anandam-1.",
+        "stage": "Structure",
+        "image": {
+          "slotId": "PROJ-A1-UPD-01",
+          "src": null,
+          "alt": "Anandam-1 structural masonry stage",
+          "placeholderLabel": "Anandam-1 structural RCC and brickwork archive photo",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      },
+      {
+        "id": "anandam-1-u2",
+        "date": "EDIT: Month Year",
+        "month": "EDIT: Finishing Stage",
+        "title": "External Plaster, Windows & Facade Finishing",
+        "summary": "EDIT: Add plastering, tiling, and painting milestone details.",
+        "stage": "Finishing",
+        "image": {
+          "slotId": "PROJ-A1-UPD-02",
+          "src": null,
+          "alt": "Anandam-1 exterior plaster and window installation",
+          "placeholderLabel": "Anandam-1 plastering, glazing, and exterior elevation finish photo",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      },
+      {
+        "id": "anandam-1-handover",
+        "date": "EDIT: Month Year",
+        "month": "EDIT: Handover",
+        "title": "Project Completed & Handed Over",
+        "summary": "EDIT: Add completion milestone and resident handover note.",
+        "stage": "Completed",
+        "image": {
+          "slotId": "PROJ-A1-UPD-03",
+          "src": null,
+          "alt": "Anandam-1 completed and handed-over building entrance",
+          "placeholderLabel": "Anandam-1 completed handover facade and landscaped entry photo",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      }
+    ],
+    "disclaimer": "EDIT: Add project-specific archival note if required.",
+    "isPlaceholder": false
+  },
+  {
+    "slug": "ongoing-project-tbd",
+    "name": "EDIT: Ongoing Project Name",
+    "status": "ongoing",
+    "location": "EDIT: Add Locality / Road, Akola, Maharashtra",
+    "locality": "Akola (Locality TBD)",
+    "type": "EDIT: Residential / Mixed-Use Configuration",
+    "categoryType": "Residential / Mixed-Use",
+    "shortHighlight": "EDIT: Active construction project in Akola. Add unit types, key architectural highlight, and current construction milestone.",
+    "heroImage": {
+      "slotId": "PROJ-ONG-HERO",
+      "src": null,
+      "alt": "Ongoing Brickplay Developers construction site in Akola",
+      "placeholderLabel": "Ongoing Bricksplay residential project architectural elevation or active site photo",
+      "aspectRatio": "16:10",
+      "recommendedSize": "1600x1000"
+    },
+    "gallery": [
+      {
+        "slotId": "GAL-SITE-01",
+        "src": null,
+        "alt": "Ongoing construction progress view",
+        "caption": "Active RCC frame and slab construction progress",
+        "placeholderLabel": "Active RCC frame and slab construction progress view",
+        "aspectRatio": "16:11",
+        "recommendedSize": "1200x825"
+      },
+      {
+        "slotId": "GAL-SITE-02",
+        "src": null,
+        "alt": "Red Andura brickwork in progress",
+        "caption": "Red Andura brick masonry craft on site",
+        "placeholderLabel": "1st-class Red Andura brick masonry craft on site",
+        "aspectRatio": "4:4.4",
+        "recommendedSize": "1000x1100"
+      }
+    ],
+    "units": [
+      {
+        "id": "ongoing-unit-1",
+        "label": "EDIT: Unit Type (e.g. 2BHK)",
+        "carpetAreaSqFt": "EDIT: Add carpet area",
+        "summary": "EDIT: Add typical unit description.",
+        "rooms": [
+          { "room": "Hall", "dimensions": "EDIT: Add dimensions" },
+          { "room": "Kitchen", "dimensions": "EDIT: Add dimensions" },
+          { "room": "Bedrooms", "dimensions": "EDIT: Add dimensions" }
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "category": "Structure",
+        "items": [
+          "EDIT: Add brickwork, flooring, electrical, and plumbing specs."
+        ]
+      }
+    ],
+    "amenities": [
+      "EDIT: Add planned amenities and parking details"
+    ],
+    "possessionDate": "EDIT: Expected Possession Month / Year",
+    "reraNumber": "EDIT: Add MahaRERA Registration Number",
+    "progressPercent": 55,
+    "updates": [
+      {
+        "id": "ongoing-u1",
+        "date": "EDIT: Date",
+        "month": "EDIT: Foundation Stage",
+        "title": "EDIT: Excavation & Plinth Footing Milestone",
+        "summary": "EDIT: Describe foundation and plinth beam execution.",
+        "stage": "Foundation",
+        "image": {
+          "slotId": "PROJ-ONG-UPD-01",
+          "src": null,
+          "alt": "Ongoing project excavation and foundation reinforcement",
+          "placeholderLabel": "Ongoing project foundation and footing reinforcement stage",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      },
+      {
+        "id": "ongoing-u2",
+        "date": "EDIT: Date",
+        "month": "EDIT: Structural Stage",
+        "title": "EDIT: Latest Structural / Slab Milestone",
+        "summary": "EDIT: Describe current RCC slab stage on site.",
+        "stage": "Structure",
+        "image": {
+          "slotId": "PROJ-ONG-UPD-02",
+          "src": null,
+          "alt": "Ongoing project RCC slab milestone",
+          "placeholderLabel": "Ongoing project RCC slab casting and column framework",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      },
+      {
+        "id": "ongoing-u3",
+        "date": "EDIT: Date",
+        "month": "EDIT: Masonry Stage",
+        "title": "EDIT: Brickwork & Internal Plastering",
+        "summary": "EDIT: Describe brickwork and plaster progress.",
+        "stage": "Brickwork",
+        "image": {
+          "slotId": "PROJ-ONG-UPD-03",
+          "src": null,
+          "alt": "Ongoing project brickwork and external plastering",
+          "placeholderLabel": "Ongoing project Red Andura brickwork and plastering milestone",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      }
+    ],
+    "disclaimer": "EDIT: Confirm MahaRERA number and tentative schedule before publishing.",
+    "isPlaceholder": true
+  },
+  {
+    "slug": "anandam-2",
+    "name": "Anandam-2",
+    "status": "upcoming",
+    "location": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
+    "locality": "Nityanand Nagar, Akola",
+    "roadWidth": "9 m wide road",
+    "type": "Upcoming Premium 2BHK & 3BHK Residences",
+    "categoryType": "2BHK & 3BHK Residences",
+    "shortHighlight": "First in Akola to provide 10 kW solar for common areas and 3–4 kW for individual flats**. Vastu-compliant 2BHK (775 sq.ft.) and 3BHK (1240 sq.ft.) homes on a 9 m wide road.",
+    "overviewStory": [
+      "Positioned along a 9-meter wide road at Gorakshan Road in Nityanand Nagar, Akola, Anandam-2 is conceived as a calm, energy-wise residential address by Bricksplay Developers — built around the guiding promise: We value your dreams.",
+      "Setting a new benchmark as the first residential development in Akola to provide 10 kW solar power for common areas alongside 3–4 kW solar provisions for individual flats**, Anandam-2 pairs lower long-term utility costs with Vastu-compliant floor plates, abundant daylight, and natural cross-ventilation.",
+      "With architectural planning by Cape Design Studio, structural design by Pooja Consultants (Sadhwani), and legal advisory by Adv. Vinay Yavalkar, each 2BHK and 3BHK residence is meticulously laid out with dedicated dining bays, puja alcoves, wash-up utility areas, and lasting 1st-class Red Andura brick masonry."
+    ],
+    "heroImage": {
+      "slotId": "PROJ-A2-HERO",
+      "src": "/images/projects/anandam-2/building.jpg",
+      "alt": "Anandam-2 exterior architectural render at Gorakshan Road, Nityanand Nagar, Akola",
+      "caption": "Anandam-2 Front Elevation — Brick & Warm Plaster Facade on 9 m Wide Road",
+      "placeholderLabel": "Anandam-2 Front Elevation",
+      "aspectRatio": "10:9",
+      "recommendedSize": "1440x1296"
+    },
+    "floorPlanImage": {
+      "slotId": "PROJ-A2-FLOORPLAN",
+      "src": "/images/projects/anandam-2/floorplan.jpg",
+      "alt": "Anandam-2 Typical Floor Plan showing 2BHK (775 sq.ft. / 770 sq.ft.) and 3BHK (1240 sq.ft.) layouts",
+      "caption": "Typical Floor Plan — 9 m Wide Road Frontage with North / South / East / West Orientation",
+      "placeholderLabel": "Typical Floor Plan",
+      "aspectRatio": "5:6",
+      "recommendedSize": "1600x1920"
+    },
+    "isometricImage": {
+      "slotId": "PROJ-A2-ISOMETRIC",
+      "src": "/images/projects/anandam-2/isometric.jpg",
+      "alt": "Anandam-2 3D Isometric Floor Plate View showing room proportions and circulation",
+      "caption": "3D Isometric View — Vastu-Compliant Spatial Planning & Cross-Ventilation",
+      "placeholderLabel": "3D Isometric View",
+      "aspectRatio": "16:10",
+      "recommendedSize": "1600x1000"
+    },
+    "floorPlanMeta": {
+      "roadOrientation": "9 m Wide Road Frontage • North-East Vastu Alignment",
+      "commonLobby": "6'-0\" × 13'-3\"",
+      "liftSize": "5'-3\" × 5'-3\" (Reputed Brand with Power Backup)",
+      "wingNote": "Each typical floor accommodates two 2BHK residences (775 sq.ft. East Wing / 770 sq.ft. West Wing) and one expansive 3BHK residence (1240 sq.ft.)."
+    },
+    "gallery": [
+      {
+        "slotId": "PROJ-A2-HERO",
+        "src": "/images/projects/anandam-2/building.jpg",
+        "alt": "Anandam-2 architectural exterior elevation render",
+        "caption": "Front Elevation — Red Brick Cladding & Toughened Glass Balconies",
+        "placeholderLabel": "Anandam-2 Exterior Elevation",
+        "aspectRatio": "10:9",
+        "recommendedSize": "1440x1296"
+      },
+      {
+        "slotId": "PROJ-A2-FLOORPLAN",
+        "src": "/images/projects/anandam-2/floorplan.jpg",
+        "alt": "Anandam-2 typical floor plan layout",
+        "caption": "Typical Floor Plan — 9 m Wide Road Frontage with Vastu Orientation",
+        "placeholderLabel": "Typical Floor Plan",
+        "aspectRatio": "5:6",
+        "recommendedSize": "1600x1920"
+      },
+      {
+        "slotId": "PROJ-A2-ISOMETRIC",
+        "src": "/images/projects/anandam-2/isometric.jpg",
+        "alt": "Anandam-2 3D isometric floor plate view",
+        "caption": "3D Isometric View — Natural Light, Cross-Ventilation & Maximized Carpet Area",
+        "placeholderLabel": "3D Isometric View",
+        "aspectRatio": "16:10",
+        "recommendedSize": "1600x1000"
+      },
+      {
+        "slotId": "PROJ-A2-INT-LIVING",
+        "src": null,
+        "alt": "Anandam-2 living room and dining interior with French balcony light",
+        "caption": "Living & Dining — Vitrified flooring & French full-height balcony window",
+        "placeholderLabel": "Bright 2BHK/3BHK living room and dining interior with vitrified tiles and French balcony",
+        "aspectRatio": "4:3",
+        "recommendedSize": "1200x900"
+      },
+      {
+        "slotId": "PROJ-A2-INT-BEDROOM",
+        "src": null,
+        "alt": "Anandam-2 master bedroom interior with dressing and balcony access",
+        "caption": "Master Bedroom — Spacious 19'-0\" × 10'-0\" suite with tinted anti-glare windows",
+        "placeholderLabel": "Master bedroom interior with wardrobe niche, soft daylight, and balcony access",
+        "aspectRatio": "4:3",
+        "recommendedSize": "1200x900"
+      },
+      {
+        "slotId": "PROJ-A2-INT-KITCHEN",
+        "src": null,
+        "alt": "Anandam-2 granite kitchen otta with dado tiles and wash-up bay",
+        "caption": "Kitchen — Granite Otta platform, 2 ft glazed dado & dedicated wash-up bay",
+        "placeholderLabel": "Modern kitchen with black Granite Otta platform, glazed dado tiles, and wash-up",
+        "aspectRatio": "4:3",
+        "recommendedSize": "1200x900"
+      },
+      {
+        "slotId": "PROJ-A2-INT-BALCONY",
+        "src": null,
+        "alt": "Anandam-2 balcony with SS railing, toughened glass, and anti-skid tiles",
+        "caption": "Sit-Out & Balcony — SS railing with toughened glass & anti-skid ceramic tiles",
+        "placeholderLabel": "Private apartment sit-out balcony with stainless steel railing and toughened glass",
+        "aspectRatio": "4:3",
+        "recommendedSize": "1200x900"
+      },
+      {
+        "slotId": "PROJ-A2-AMEN-SOLAR",
+        "src": null,
+        "alt": "Anandam-2 rooftop solar panels and terrace celebration hall",
+        "caption": "Rooftop — 10 kW Common Solar Array & Terrace Celebration Hall with Kitchenette",
+        "placeholderLabel": "Anandam-2 rooftop 10 kW solar array and terrace celebration hall concept",
+        "aspectRatio": "4:3",
+        "recommendedSize": "1200x900"
+      }
+    ],
+    "units": [
+      {
+        "id": "anandam-2-2bhk",
+        "label": "2BHK Residence",
+        "carpetAreaSqFt": "775 sq.ft.",
+        "carpetNote": "Including balconies (West-wing 2BHK layout is 770 sq.ft. carpet area)",
+        "summary": "Vastu-compliant 2-bedroom residence meticulously planned for maximum usable carpet area, anchored by a 15'-5\" × 10'-9\" hall, dedicated dining & puja alcove, kitchen with preparation platform, fridge bay & wash-up, and two spacious bedrooms.",
+        "rooms": [
+          { "room": "Hall", "dimensions": "15'-5\" × 10'-9\"" },
+          { "room": "Dining", "dimensions": "9'-0\" × 9'-6\"", "note": "West-wing 770 sq.ft. layout: 9'-0\" × 11'-6\"" },
+          { "room": "Kitchen", "dimensions": "10'-5\" × 8'-0\"", "note": "With Preparation Platform & Fridge bay" },
+          { "room": "Wash-up", "dimensions": "4'-11\" × 8'-0\"" },
+          { "room": "Puja", "dimensions": "4'-0\" × 2'-3\"" },
+          { "room": "Bedroom 1", "dimensions": "12'-3\" × 10'-0\"", "note": "West-wing 770 sq.ft. layout: 12'-4\" × 10'-0\"" },
+          { "room": "Toilet 1", "dimensions": "4'-0\" × 8'-0\"" },
+          { "room": "Bedroom 2", "dimensions": "10'-0\" × 13'-9\"" },
+          { "room": "Toilet 2", "dimensions": "6'-0\" × 4'-3\"" }
+        ]
+      },
+      {
+        "id": "anandam-2-3bhk",
+        "label": "3BHK Residence",
+        "carpetAreaSqFt": "1240 sq.ft.",
+        "carpetNote": "Including balconies",
+        "summary": "Generous 3-bedroom residence anchored by a 13'-6\" × 14'-4\" hall and 6'-5\" × 8'-1\" sit-out, featuring a 19'-0\" × 10'-0\" master suite with dressing & balcony, dedicated puja space, kitchen with wash-up and dry balcony, and three toilets.",
+        "rooms": [
+          { "room": "Hall", "dimensions": "13'-6\" × 14'-4\"" },
+          { "room": "Sit-out", "dimensions": "6'-5\" × 8'-1\"" },
+          { "room": "Dining", "dimensions": "9'-7\" × 8'-9\"" },
+          { "room": "Kitchen", "dimensions": "11'-0\" × 8'-5\"", "note": "With Preparation Platform & Fridge bay" },
+          { "room": "Dry Balcony", "dimensions": "3'-10\" × 8'-10\"" },
+          { "room": "Wash-up", "dimensions": "6'-3\" × 8'-0\"" },
+          { "room": "Puja", "dimensions": "3'-5\" × 4'-3\"" },
+          { "room": "Bedroom 1 (Master)", "dimensions": "19'-0\" × 10'-0\"", "note": "With couch, dressing, TV unit & balcony" },
+          { "room": "Balcony (Bedroom 1)", "dimensions": "3'-10\" × 8'-10\"" },
+          { "room": "Toilet 1", "dimensions": "8'-6\" × 4'-3\"" },
+          { "room": "Bedroom 2", "dimensions": "12'-3\" × 12'-0\"" },
+          { "room": "Toilet 2", "dimensions": "8'-6\" × 4'-3\"" },
+          { "room": "Bedroom 3", "dimensions": "12'-6\" × 10'-0\"" },
+          { "room": "Toilet 3", "dimensions": "5'-10\" × 4'-0\"" }
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "category": "Structure",
+        "items": [
+          "Structure: RCC framed structure",
+          "Brick Work: 1st Class Red Andura Bricks",
+          "Lift Well: RCC walls (pardi) for Lift Well",
+          "Internal Plaster: Sand Cement plaster finish for internal walls",
+          "External Plaster: Double coat Plaster in Kanahan Sand for external walls",
+          "Terrace Waterproofing: Waterproofing brickbat on terrace top"
+        ]
+      },
+      {
+        "category": "Flooring",
+        "items": [
+          "Internal Flooring: Vitrified tiles in all rooms",
+          "Toilets & Balconies: Anti-skid ceramic tiles",
+          "Toilet Dado: Ceramic glazed tiles up to 7 ft",
+          "Staircase: Granite on Treads & Glossy Vitrified Risers",
+          "Lift Opening: Granite Full Frame",
+          "Lobby: Aesthetic Design Tiles (Common Lobby 6'-0\" × 13'-3\")",
+          "Parking: Pavers / Parking tile",
+          "Internal Painting: Acrylic emulsions / plastic paint",
+          "External Painting: Apex / acrylic weather-proof texture"
+        ]
+      },
+      {
+        "category": "Kitchen and toilets",
+        "items": [
+          "Kitchen Platform: Granite Kitchen Otta",
+          "Kitchen Dado: Glazed tiles up to 2 feet above the platform",
+          "Water Purifier: Dedicated provision in kitchen",
+          "Sanitaryware: White sanitary fittings of premium brand",
+          "CP Fittings: Jaquar or equivalent brand",
+          "Plumbing: CPVC / UPVC pipeline with concealed plumbing"
+        ]
+      },
+      {
+        "category": "Doors and windows",
+        "items": [
+          "Main Door: Veneer finish main door",
+          "Bedroom Doors: Flush door with laminate finish and door frames with laminate",
+          "Toilet Doors: Flush doors with laminate finish and Granite Door Frame",
+          "Windows: Aluminium 3-track window with granite boxing & mosquito mesh",
+          "Window Glass: Special Tinted glass for anti-glare",
+          "Balcony Window: Aluminium 3-track French full-height window with mosquito mesh for maximum light & ventilation",
+          "Balcony Railing: SS Railing with toughened glass"
+        ]
+      },
+      {
+        "category": "Electrification",
+        "items": [
+          "Wiring: Concealed wiring with required main circuit breakers",
+          "AC Provision: Dedicated provision for AC with in-built wiring",
+          "TV Point: Living room and master bedroom",
+          "Switches: ISI approved standard quality",
+          "Elevator: 1 No. of Reputed Brand with power backup (5'-3\" × 5'-3\" shaft)",
+          "Exhaust Fan: Provision in kitchen and toilet",
+          "Power Points: Kitchen, living and bedrooms (AC), dry terrace (washing machine), and all toilets (geysers)"
+        ]
+      },
+      {
+        "category": "Key features",
+        "items": [
+          "Solar Energy: First in Akola — 10 kW solar for common areas & 3–4 kW solar provision for individual flats (conditions apply**)",
+          "Parking: Common car parking for each flat & common 2W parking with aesthetic name plates",
+          "AC Copper Piping: Copper pipe fitting for Hall & 2 Bedrooms in 3BHK, and 1 Bedroom in 2BHK",
+          "Security: Common Area CCTV Provision",
+          "Water Supply: Borewell with submersible pump & Water Levelling Sensor",
+          "Connectivity: LAN Cable for Internet/Wi-Fi & Provision for Common Dish Antenna",
+          "Terrace Top: Terrace Hall with Kitchenette for parties/celebrations and attached Toilet"
+        ]
+      }
+    ],
+    "amenities": [
+      "10 kW Solar for Common Areas (First in Akola)",
+      "3–4 kW Solar Provision for Individual Flats**",
+      "Terrace Celebration Hall with Kitchenette & Toilet",
+      "Common Car Parking for Each Flat & 2W Parking",
+      "Reputed Brand Elevator with Power Backup",
+      "Common Area CCTV Provision",
+      "Borewell with Submersible Pump & Water Sensor",
+      "SS Railing with Toughened Glass Balconies",
+      "AC Copper Pipe Fitting (Hall & Bedrooms)",
+      "LAN Cable for Internet / Wi-Fi & Dish Provision"
+    ],
+    "highlights": [
+      {
+        "title": "Vastu Compliant Design",
+        "description": "Experience harmonious living with thoughtfully crafted floor plans that adhere to Vastu principles, fostering positive energy and balance within your home."
+      },
+      {
+        "title": "Meticulous Maximization",
+        "description": "Every inch meticulously planned to optimize the floor plate, ensuring a spacious and functional layout, maximizing the usability of your living spaces."
+      },
+      {
+        "title": "Abundant Natural Light & Ventilation",
+        "description": "Thoughtfully designed layouts to maximize natural light intake and ventilation, fostering a bright, airy, and refreshing ambiance throughout the living spaces."
+      }
+    ],
+    "locationDetails": {
+      "address": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
+      "mapQuery": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
+      "mapEmbedUrl": "https://maps.google.com/maps?q=Gorakshan%20Road,%20Nityanand%20Nagar,%20Akola,%20Maharashtra&t=&z=15&ie=UTF8&iwloc=&output=embed",
+      "mapImage": {
+        "slotId": "PROJ-A2-LOCATION-MAP",
+        "src": null,
+        "alt": "Gorakshan Road Nityanand Nagar Akola neighbourhood access view",
+        "placeholderLabel": "Clean architectural site-access visual of Gorakshan Road, Nityanand Nagar, Akola",
+        "aspectRatio": "5:3",
+        "recommendedSize": "1400x840"
+      },
+      "landmarks": [
+        {
+          "name": "EDIT: Nearest School / Junior College",
+          "category": "Education",
+          "distance": "EDIT: Add distance (e.g. 0.6 km)"
+        },
+        {
+          "name": "EDIT: Nearest Multi-Specialty Hospital",
+          "category": "Healthcare",
+          "distance": "EDIT: Add distance (e.g. 1.2 km)"
+        },
+        {
+          "name": "EDIT: Gorakshan Road Market & Daily Needs",
+          "category": "Shopping",
+          "distance": "EDIT: Add distance (e.g. 0.4 km)"
+        },
+        {
+          "name": "EDIT: Akola Junction Railway Station",
+          "category": "Transit",
+          "distance": "EDIT: Add distance (e.g. 3.5 km)"
+        },
+        {
+          "name": "EDIT: Akola Central Bus Stand",
+          "category": "Transit",
+          "distance": "EDIT: Add distance (e.g. 2.8 km)"
+        },
+        {
+          "name": "EDIT: Nearest Bank / ATM & Pharmacy",
+          "category": "Essentials",
+          "distance": "EDIT: Add distance (e.g. 0.3 km)"
+        }
+      ]
+    },
+    "solar": {
+      "enabled": true,
+      "commonAreaKw": 10,
+      "flatKwMin": 3,
+      "flatKwMax": 4,
+      "headline": "First in Akola: 10 kW Common Solar + 3–4 kW Per Flat**",
+      "note": "Conditions apply**. Calculations use an indicative Akola solar yield of ~125 kWh/kW/month and typical MSEDCL residential slab tariffs. Common-area 10 kW generation offsets elevator, lobby lighting, borewell pump, and parking energy costs.",
+      "defaultMonthlyBillInr": 4500
+    },
+    "brochure": {
+      "title": "Anandam-2 Architectural Brochure (PDF)",
+      "fileUrl": "/brochures/anandam-2-brochure.pdf",
+      "fileName": "Anandam-2-Brochure-Bricksplay-Developers.pdf",
+      "note": "Includes exterior elevation, typical 2BHK & 3BHK floor plans with dimensions, 3D isometric view, full specifications, and booking contact."
+    },
+    "consultants": {
+      "architect": "Cape Design Studio — Devsar Heights, Ramnagar, Akola",
+      "structuralDesigner": "Pooja Consultants (Sadhwani) — Near Railway Station, Akola",
+      "legalAdvisor": "Adv. Vinay Yavalkar"
+    },
+    "possessionDate": "EDIT: Add Expected Launch / Possession Timeline",
+    "reraNumber": "EDIT: Add MahaRERA Registration Number",
+    "progressPercent": 15,
+    "updates": [
+      {
+        "id": "anandam-2-planning",
+        "date": "EDIT: Month Year",
+        "month": "Phase 01 • Pre-Launch",
+        "title": "Architectural Design, Structural Engineering & Brochure Released",
+        "summary": "Vastu-compliant 2BHK (775 sq.ft.) and 3BHK (1240 sq.ft.) floor plates finalized with Cape Design Studio and Pooja Consultants, introducing Akola's first 10 kW common + 3–4 kW flat solar architecture.",
+        "stage": "Pre-Launch",
+        "image": {
+          "slotId": "PROJ-A2-UPD-01",
+          "src": "/images/projects/anandam-2/building.jpg",
+          "alt": "Anandam-2 architectural elevation render",
+          "placeholderLabel": "Anandam-2 Architectural Render",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      },
+      {
+        "id": "anandam-2-site-prep",
+        "date": "EDIT: Month Year",
+        "month": "EDIT: Month Year (Site Mobilization)",
+        "title": "EDIT: Plot Demarcation, Excavation & Foundation Milestone",
+        "summary": "EDIT: Add site mobilization date, excavation progress, and monthly construction photo from Gorakshan Road, Nityanand Nagar.",
+        "stage": "Site Prep",
+        "image": {
+          "slotId": "PROJ-A2-UPD-02",
+          "src": null,
+          "alt": "Anandam-2 site mobilization and excavation milestone",
+          "placeholderLabel": "Anandam-2 plot demarcation, excavation, and foundation preparation photo",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      },
+      {
+        "id": "anandam-2-plinth",
+        "date": "EDIT: Month Year",
+        "month": "EDIT: Month Year (Plinth & RCC)",
+        "title": "EDIT: Plinth Beam & Stilt Column Progress",
+        "summary": "EDIT: Add upcoming monthly progress update and on-site engineering photo once work begins.",
+        "stage": "Upcoming",
+        "image": {
+          "slotId": "PROJ-A2-UPD-03",
+          "src": null,
+          "alt": "Anandam-2 plinth beam and stilt column progress",
+          "placeholderLabel": "Anandam-2 plinth beam and stilt column casting progress photo",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      }
+    ],
+    "disclaimer": "Note: This brochure is purely a conceptual presentation and not a legal offering. Pictorial presentation and details of buildings, layout, dimensions, specifications, designs, colour etc. as shown in the brochure are tentative, indicative and subject to amendment, variation and modifications by the company at its sole discretion and without any notice.",
+    "additionalChargesNote": "Additional charges: Stamp duty, registration, electric meter charges including cable and sub-station charges shall be borne by the purchaser. All rights to change specifications, design, plans, schemes etc. are reserved with the builder. Service charge, VAT, GST, LBT and any other additional charges, taxes, duties or CESS levied by the government/local authorities during and after completion of the project will be borne by the purchaser. Sale deed will be executed after full and final payment including all other additional charges.",
+    "isPlaceholder": false
+  },
+  {
+    "slug": "upcoming-project-placeholder-4",
+    "name": "EDIT: Upcoming Project Name",
+    "status": "upcoming",
+    "location": "EDIT: Add Locality, Akola, Maharashtra",
+    "locality": "Akola (Locality TBD)",
+    "type": "EDIT: Planned Residential / Commercial Configuration",
+    "categoryType": "Residential / Commercial",
+    "shortHighlight": "EDIT: Future pipeline development in Akola. Add proposed configuration, plot frontage, and solar/sustainability features.",
+    "heroImage": {
+      "slotId": "PROJ-U4-HERO",
+      "src": null,
+      "alt": "Upcoming Brickplay Developers project concept elevation",
+      "placeholderLabel": "Upcoming pipeline residential concept elevation in Akola",
+      "aspectRatio": "16:10",
+      "recommendedSize": "1600x1000"
+    },
+    "gallery": [
+      {
+        "slotId": "GAL-EXT-02",
+        "src": null,
+        "alt": "Upcoming site concept view",
+        "caption": "Upcoming pipeline architectural perspective",
+        "placeholderLabel": "Upcoming residential project exterior architectural perspective",
+        "aspectRatio": "16:11",
+        "recommendedSize": "1200x825"
+      }
+    ],
+    "units": [
+      {
+        "id": "upcoming-4-unit",
+        "label": "EDIT: Proposed Unit Type",
+        "carpetAreaSqFt": "EDIT: Add carpet area",
+        "summary": "EDIT: Add proposed unit summary.",
+        "rooms": [
+          { "room": "Living / Dining", "dimensions": "EDIT: Add dimensions" }
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "category": "Structure",
+        "items": [
+          "EDIT: Add planned material and engineering specifications."
+        ]
+      }
+    ],
+    "amenities": [
+      "EDIT: Add proposed amenities"
+    ],
+    "possessionDate": "EDIT: Planned Launch Timeline",
+    "reraNumber": "EDIT: Add MahaRERA Registration Number",
+    "progressPercent": 0,
+    "updates": [
+      {
+        "id": "upcoming-4-u1",
+        "date": "EDIT: Date",
+        "month": "EDIT: Site Survey",
+        "title": "EDIT: Site Feasibility & Land Survey",
+        "summary": "EDIT: Add land acquisition and feasibility update.",
+        "stage": "Planning",
+        "image": {
+          "slotId": "PROJ-U4-UPD-01",
+          "src": null,
+          "alt": "Upcoming project site survey and land view",
+          "placeholderLabel": "Upcoming project site survey and feasibility inspection photo",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      },
+      {
+        "id": "upcoming-4-u2",
+        "date": "EDIT: Date",
+        "month": "EDIT: Concept Design",
+        "title": "EDIT: Architectural Concept & Floor Plates",
+        "summary": "EDIT: Add Vastu layout and elevation design status.",
+        "stage": "Design",
+        "image": {
+          "slotId": "PROJ-U4-UPD-02",
+          "src": null,
+          "alt": "Upcoming project architectural concept study",
+          "placeholderLabel": "Upcoming project architectural concept and floor-plate study",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      },
+      {
+        "id": "upcoming-4-u3",
+        "date": "EDIT: Date",
+        "month": "EDIT: Approvals",
+        "title": "EDIT: Municipal Sanction & Boundary Prep",
+        "summary": "EDIT: Add sanction and pre-launch schedule update.",
+        "stage": "Approvals",
+        "image": {
+          "slotId": "PROJ-U4-UPD-03",
+          "src": null,
+          "alt": "Upcoming project boundary wall and soil testing milestone",
+          "placeholderLabel": "Upcoming project pre-construction boundary and soil testing setup",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      }
+    ],
+    "disclaimer": "EDIT: Replace placeholder entry with confirmed project details when ready.",
+    "isPlaceholder": true
+  },
+  {
+    "slug": "completed-project-placeholder-5",
+    "name": "EDIT: Completed Project Name 2",
+    "status": "completed",
+    "location": "EDIT: Add Locality, Akola, Maharashtra",
+    "locality": "Akola (Locality TBD)",
+    "type": "EDIT: Completed Residential Project",
+    "categoryType": "Residential Apartments",
+    "shortHighlight": "EDIT: Past delivered Brickplay Developers building. Add summary of flats, location, and completion year.",
+    "heroImage": {
+      "slotId": "PROJ-C5-HERO",
+      "src": null,
+      "alt": "Completed Brickplay Developers residential building exterior",
+      "placeholderLabel": "Completed Bricksplay residential project 2 building exterior in Akola",
+      "aspectRatio": "16:10",
+      "recommendedSize": "1600x1000"
+    },
+    "gallery": [
+      {
+        "slotId": "GAL-DEL-03",
+        "src": null,
+        "alt": "Delivered building staircase with granite treads",
+        "caption": "Delivered staircase with granite treads and vitrified risers",
+        "placeholderLabel": "Delivered staircase with granite treads and glossy vitrified risers",
+        "aspectRatio": "4:3",
+        "recommendedSize": "1200x900"
+      }
+    ],
+    "units": [
+      {
+        "id": "completed-5-unit",
+        "label": "EDIT: Unit Type",
+        "carpetAreaSqFt": "EDIT: Add carpet area",
+        "summary": "EDIT: Add delivered unit description.",
+        "rooms": [
+          { "room": "Hall", "dimensions": "EDIT: Add dimensions" }
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "category": "Structure",
+        "items": [
+          "EDIT: Add delivered specifications."
+        ]
+      }
+    ],
+    "amenities": [
+      "EDIT: Add delivered amenities"
+    ],
+    "possessionDate": "EDIT: Handover Year",
+    "reraNumber": "EDIT: Add MahaRERA Registration Number (if applicable)",
+    "progressPercent": 100,
+    "updates": [
+      {
+        "id": "completed-5-u1",
+        "date": "EDIT: Year",
+        "month": "EDIT: Structure Archive",
+        "title": "EDIT: Structural Completion",
+        "summary": "EDIT: Add structural RCC completion archive note.",
+        "stage": "Structure",
+        "image": {
+          "slotId": "PROJ-C5-UPD-01",
+          "src": null,
+          "alt": "Completed project 2 structural RCC frame archive",
+          "placeholderLabel": "Completed project 2 structural completion archive photo",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      },
+      {
+        "id": "completed-5-u2",
+        "date": "EDIT: Year",
+        "month": "EDIT: Facade & Finishing",
+        "title": "EDIT: Facade Painting & Glass Railings",
+        "summary": "EDIT: Add exterior finishing milestone.",
+        "stage": "Finishing",
+        "image": {
+          "slotId": "PROJ-C5-UPD-02",
+          "src": null,
+          "alt": "Completed project 2 facade painting and balcony railing finish",
+          "placeholderLabel": "Completed project 2 external texture paint and railing installation",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      },
+      {
+        "id": "completed-5-u3",
+        "date": "EDIT: Year",
+        "month": "EDIT: Handover",
+        "title": "EDIT: Handover Completed",
+        "summary": "EDIT: Add resident handover milestone.",
+        "stage": "Completed",
+        "image": {
+          "slotId": "PROJ-C5-UPD-03",
+          "src": null,
+          "alt": "Completed project 2 parking and resident handover",
+          "placeholderLabel": "Completed project 2 handover courtyard and parking finish",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      }
+    ],
+    "disclaimer": "EDIT: Replace placeholder entry with real past project records.",
+    "isPlaceholder": true
+  },
+  {
+    "slug": "completed-project-placeholder-6",
+    "name": "EDIT: Completed Project Name 3",
+    "status": "completed",
+    "location": "EDIT: Add Locality, Akola, Maharashtra",
+    "locality": "Akola (Locality TBD)",
+    "type": "EDIT: Completed Residential / Boutique Development",
+    "categoryType": "Boutique Residential",
+    "shortHighlight": "EDIT: Past delivered Brickplay Developers project. Add location, unit types, and completion highlight.",
+    "heroImage": {
+      "slotId": "PROJ-C6-HERO",
+      "src": null,
+      "alt": "Completed Brickplay Developers boutique residential building",
+      "placeholderLabel": "Completed Bricksplay boutique residential development 3 exterior in Akola",
+      "aspectRatio": "16:10",
+      "recommendedSize": "1600x1000"
+    },
+    "gallery": [
+      {
+        "slotId": "GAL-EXT-03",
+        "src": null,
+        "alt": "Corner street elevation with warm compound lighting",
+        "caption": "Corner street elevation with evening architectural lighting",
+        "placeholderLabel": "Corner street elevation with warm compound lighting at dusk",
+        "aspectRatio": "4:3",
+        "recommendedSize": "1200x900"
+      }
+    ],
+    "units": [
+      {
+        "id": "completed-6-unit",
+        "label": "EDIT: Unit Type",
+        "carpetAreaSqFt": "EDIT: Add carpet area",
+        "summary": "EDIT: Add delivered unit description.",
+        "rooms": [
+          { "room": "Hall", "dimensions": "EDIT: Add dimensions" }
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "category": "Structure",
+        "items": [
+          "EDIT: Add delivered specifications."
+        ]
+      }
+    ],
+    "amenities": [
+      "EDIT: Add delivered amenities"
+    ],
+    "possessionDate": "EDIT: Handover Year",
+    "reraNumber": "EDIT: Add MahaRERA Registration Number (if applicable)",
+    "progressPercent": 100,
+    "updates": [
+      {
+        "id": "completed-6-u1",
+        "date": "EDIT: Year",
+        "month": "EDIT: Brickwork Stage",
+        "title": "EDIT: Brickwork & Plumbing Rough-In",
+        "summary": "EDIT: Add masonry milestone.",
+        "stage": "Masonry",
+        "image": {
+          "slotId": "PROJ-C6-UPD-01",
+          "src": null,
+          "alt": "Completed project 3 masonry and framing stage",
+          "placeholderLabel": "Completed project 3 brickwork and plumbing rough-in archive",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      },
+      {
+        "id": "completed-6-u2",
+        "date": "EDIT: Year",
+        "month": "EDIT: Interior Finishes",
+        "title": "EDIT: Vitrified Flooring & Staircase Granite",
+        "summary": "EDIT: Add interior flooring milestone.",
+        "stage": "Finishing",
+        "image": {
+          "slotId": "PROJ-C6-UPD-02",
+          "src": null,
+          "alt": "Completed project 3 staircase granite and tile finishing",
+          "placeholderLabel": "Completed project 3 interior vitrified flooring and staircase granite work",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      },
+      {
+        "id": "completed-6-u3",
+        "date": "EDIT: Year",
+        "month": "EDIT: Handover",
+        "title": "EDIT: Handover Completed",
+        "summary": "EDIT: Add completion milestone.",
+        "stage": "Completed",
+        "image": {
+          "slotId": "PROJ-C6-UPD-03",
+          "src": null,
+          "alt": "Completed project 3 occupied building exterior",
+          "placeholderLabel": "Completed project 3 finished facade and resident occupancy",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750"
+        }
+      }
+    ],
+    "disclaimer": "EDIT: Replace placeholder entry with real past project records.",
+    "isPlaceholder": true
+  }
+]

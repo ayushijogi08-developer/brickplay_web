@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bricksplay Developers — Website
 
-## Getting Started
+Company-first residential builder website for **Bricksplay Developers** (*"We value your dreams."*) in Akola, Maharashtra.
 
-First, run the development server:
+Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **GSAP + ScrollTrigger**, **Lenis**, and **Framer Motion**.
+
+---
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+For production:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm run start
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Project Content Management (`src/data/projects.json`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Every project card, `/projects/[slug]` detail page, filter count, footer link, sitemap URL, and enquiry form dropdown is generated automatically from `src/data/projects.json`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 1. How to Add a New Project
 
-## Deploy on Vercel
+1. Open `src/data/projects.json`.
+2. Duplicate an existing object in the array and give it a unique `slug` (for example, `"anandam-3"`).
+3. Fill in `name`, `status` (`"upcoming"`, `"ongoing"`, or `"completed"`), `location`, `type`, `shortHighlight`, `heroImage`, `gallery`, `units`, `specs`, `amenities`, `possessionDate`, `reraNumber`, `progressPercent`, and `updates`.
+4. Set `isPlaceholder` to `false`.
+5. Rebuild or refresh—the new project immediately appears in:
+   - Home page portfolio grid & hero ticker
+   - `/projects` filter tabs
+   - `/projects/<slug>` detail route
+   - `/updates` filter & timeline
+   - `/contact` project dropdown & site-visit scheduler
+   - Footer portfolio links and `/sitemap.xml`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 2. How to Change a Project Status (`Upcoming` → `Ongoing` → `Completed`)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+In `src/data/projects.json`, locate the project object and update:
+
+- `"status"`: change `"upcoming"` → `"ongoing"` → `"completed"`
+- `"progressPercent"`: e.g. `15` → `65` → `100`
+- `"updates"`: prepend the latest monthly milestone object to the `updates` array.
+
+### 3. How to Replace `EDIT: add photo` Placeholders with Real Photos
+
+1. Add crisp `.jpg`, `.png`, or `.webp` photos under `public/images/projects/<project-slug>/`.
+2. In `src/data/projects.json`, update `"src": null` to `"src": "/images/projects/<project-slug>/your-photo.jpg"` and keep a descriptive `"alt"` string.
+3. For Home/About/Gallery images outside `projects.json`, update the `asset` object in:
+   - `src/components/home/HeroSection.tsx` (`HERO_SLIDES`)
+   - `src/components/home/AboutPreviewSection.tsx`
+   - `src/components/home/WhyBrickplaySection.tsx` (`STRENGTHS`)
+   - `src/components/home/UpdatesPreviewSection.tsx` (`LATEST_UPDATES`)
+   - `src/app/about/page.tsx` (`FOUNDERS` & Hero frame)
+   - `src/components/gallery/GalleryMasonry.tsx` (`GALLERY_ITEMS`)
+
+### 4. How to Edit Company Stats, Testimonials & Site Info
+
+- **Office address, phones, email, office hours, MahaRERA note, disclaimer, socials**: edit `src/data/site.json`.
+- **Trust Numbers counters** (projects delivered, families settled, years, sq.ft.): edit `TRUST_STATS` in `src/components/home/TrustNumbersSection.tsx`.
+- **Testimonials & Video slot**: edit `TESTIMONIALS` in `src/components/home/TestimonialsSection.tsx`.
+- **Associates & Partner Banks**: edit `ASSOCIATES` in `src/components/home/AssociatesSection.tsx` and `src/app/about/page.tsx`.
+- **English / Marathi (`EN / MR`) Dictionary**: edit `src/data/i18n.ts`.
+
+### 5. Analytics, Meta Pixel & Form Webhook Setup
+
+Copy `.env.example` to `.env.local` and fill in as needed:
+
+- `NEXT_PUBLIC_SITE_URL`: Canonical production domain (for sitemap, robots, OG metadata).
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID`: Google Analytics 4 ID (`G-...`).
+- `NEXT_PUBLIC_META_PIXEL_ID`: Meta Pixel ID.
+- `GOOGLE_SHEETS_WEBHOOK_URL` or `ENQUIRY_WEBHOOK_URL`: Target webhook used by `POST /api/enquiry` (`src/app/api/enquiry/route.ts`).
+
+### 6. How to Find Every `EDIT:` Placeholder
+
+Run a global search across `src/` for `EDIT:`:
+
+```powershell
+Select-String -Path "src\**\*" -Pattern "EDIT:" -SimpleMatch
+```
+
+Or in bash/ripgrep:
+
+```bash
+rg -n "EDIT:" src/
+```
