@@ -9,13 +9,22 @@ import {
   Clock,
   Calendar,
   Check,
+  Copy,
   ArrowUpRight,
+  ExternalLink,
   RotateCcw,
 } from "lucide-react";
 import type { Project } from "@/types/project";
 import { MediaFrame } from "@/components/shared/MediaFrame";
+import { useLocale } from "@/components/providers/LocaleProvider";
 import { getStatusLabel, siteConfig } from "@/lib/projects";
 import { MOTION } from "@/lib/tokens";
+import {
+  buildWhatsAppUrl,
+  isValidIndianPhone,
+  normalizeIndianPhone,
+  openWhatsAppWithFallback,
+} from "@/lib/whatsapp";
 
 const TIME_SLOTS = ["10:30 AM", "12:00 PM", "03:30 PM", "05:30 PM"];
 
@@ -27,19 +36,25 @@ interface FormErrors {
 }
 
 export function ContactExperience({ projects }: { projects: Project[] }) {
+  const { t } = useLocale();
   // Enquiry Form State
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [projectSlug, setProjectSlug] = useState(projects[0]?.slug || "anandam-2");
+  const [projectSlug, setProjectSlug] = useState(
+    projects.find((p) => p.slug === "anandam-2")?.slug || projects[0]?.slug || "anandam-2"
+  );
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [enqFallback, setEnqFallback] = useState<{ url: string; text: string; blocked: boolean } | null>(null);
+  const [visitFallback, setVisitFallback] = useState<{ url: string; text: string; blocked: boolean } | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Site Visit Picker State
   const [visitProject, setVisitProject] = useState(
-    projects[2]?.name || projects[0]?.name || "Anandam-2"
+    projects.find((p) => p.slug === "anandam-2")?.name || projects[0]?.name || "Anandam-2"
   );
   const [visitDate, setVisitDate] = useState("");
   const [visitTime, setVisitTime] = useState(TIME_SLOTS[0]);
@@ -62,17 +77,16 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
   const validateEnquiry = (): boolean => {
     const nextErrors: FormErrors = {};
     if (name.trim().length < 2) {
-      nextErrors.name = "Please enter your full name.";
+      nextErrors.name = t.forms.errName;
     }
-    const digits = phone.replace(/\D/g, "");
-    if (!/^[6-9]\d{9}$/.test(digits)) {
-      nextErrors.phone = "Enter a valid 10-digit Indian mobile number.";
+    if (!isValidIndianPhone(phone)) {
+      nextErrors.phone = t.forms.errPhone;
     }
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      nextErrors.email = "Enter a valid email address or leave blank.";
+      nextErrors.email = t.forms.errEmail;
     }
     if (message.trim().length < 5) {
-      nextErrors.message = "Please add a short message (at least 5 characters).";
+      nextErrors.message = t.forms.errMessage;
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -104,28 +118,35 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
 
   const selectedProjectObj = projects.find((p) => p.slug === projectSlug);
 
+  const copyMessage = async (id: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId(null), 2000);
+    } catch {
+      // Ignore if clipboard blocked
+    }
+  };
+
   const openEnquiryWhatsApp = () => {
     const text = [
       "Hello Bricksplay Developers,",
       `Name: ${name}`,
-      `Phone: ${phone}`,
+      `Phone: +91 ${normalizeIndianPhone(phone)}`,
       email ? `Email: ${email}` : null,
       `Project: ${selectedProjectObj?.name || projectSlug}`,
       `Message: ${message}`,
     ]
       .filter(Boolean)
       .join("\n");
-    window.open(
-      `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(text)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    const res = openWhatsAppWithFallback(text);
+    setEnqFallback({ url: res.url, text, blocked: res.blocked });
   };
 
   const handleBookVisit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!visitDate) {
-      setVisitError("Please select a preferred visit date.");
+      setVisitError(t.forms.errVisitDate);
       return;
     }
     setVisitError("");
@@ -138,18 +159,15 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
     ]
       .filter(Boolean)
       .join("\n");
-    window.open(
-      `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(text)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    const res = openWhatsAppWithFallback(text);
+    setVisitFallback({ url: res.url, text, blocked: res.blocked });
   };
 
   return (
     <>
       {/* 1. Dark Hero with Large Direct Phone & WhatsApp Actions */}
-      <section className="surface-dark brick-grid-subtle pt-32 pb-20 md:pt-44 md:pb-24">
-        <div className="site-container space-y-12">
+      <section className="surface-dark brick-grid-subtle pt-28 pb-12 md:pt-34 md:pb-16">
+        <div className="site-container space-y-10">
           <div className="max-w-3xl space-y-5">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#DFB791]">
               Booking Desk — Akola, Maharashtra
@@ -167,34 +185,34 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
           {/* Large Direct Action Cards */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             <a
-              href={`tel:${siteConfig.contact.phones[0]}`}
+              href={`tel:+91${normalizeIndianPhone(siteConfig.contact.phones[0])}`}
               className="group flex flex-col justify-between rounded-[6px] border border-[#DFB791]/30 bg-[#2A2625] p-6 transition-colors hover:border-[#DFB791]"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#B98760]">
+                <span className="font-sans font-medium text-xs text-[#DFB791]">
                   Primary Booking Line
                 </span>
                 <Phone className="h-5 w-5 text-[#DFB791]" aria-hidden="true" />
               </div>
               <div className="mt-6 space-y-1">
                 <p className="font-display text-3xl text-[#F6EFE6] group-hover:text-[#DFB791] transition-colors">
-                  {siteConfig.contact.phones[0]}
+                  +91 {siteConfig.contact.phones[0]}
                 </p>
-                <p className="text-xs text-[#F6EFE6]/70">
-                  {siteConfig.contact.person} • Alt:{" "}
+                <p className="text-xs text-[#F6EFE6]/80">
+                  {siteConfig.contact.person} • Alt: +91{" "}
                   {siteConfig.contact.phones[1]}
                 </p>
               </div>
             </a>
 
             <a
-              href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
+              href={buildWhatsAppUrl("Hello Bricksplay Developers, I would like to enquire about residential apartments in Akola.")}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex flex-col justify-between rounded-[6px] border border-[#DFB791]/40 bg-[#DFB791] p-6 text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-wider">
+                <span className="font-sans font-medium text-xs">
                   Instant Messaging
                 </span>
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
@@ -211,7 +229,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
 
             <div className="flex flex-col justify-between rounded-[6px] border border-[#DFB791]/20 bg-[#2A2625]/70 p-6">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#B98760]">
+                <span className="font-sans font-medium text-xs text-[#B98760]">
                   Office &amp; Hours
                 </span>
                 <Clock className="h-5 w-5 text-[#DFB791]" aria-hidden="true" />
@@ -230,7 +248,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
       <div className="brick-strip-divider" aria-hidden="true" />
 
       {/* 2. Light — Validated Enquiry Form + Site Visit Date/Time Picker */}
-      <section id="enquire" className="surface-light py-16 md:py-24">
+      <section id="enquire" className="surface-light py-12 md:py-16">
         <div className="site-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Validated Enquiry Form */}
           <div className="lg:col-span-7 rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-6 sm:p-8">
@@ -287,17 +305,47 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                       type="button"
                       onClick={() => {
                         setSubmitted(false);
+                        setEnqFallback(null);
                         setName("");
                         setPhone("");
                         setEmail("");
                         setMessage("");
                       }}
-                      className="inline-flex items-center gap-2 rounded-[4px] border border-[#424041]/30 px-4 py-3 text-sm font-medium text-[#1F1C1B] hover:border-[#A6623A]"
+                      className="inline-flex items-center gap-2 rounded-[4px] border border-[#424041]/30 px-4 py-3 text-sm font-medium text-[#1F1C1B] hover:border-[#824926]"
                     >
                       <RotateCcw className="h-4 w-4" aria-hidden="true" />
                       <span>New Enquiry</span>
                     </button>
                   </div>
+
+                  {enqFallback && (
+                    <div className="mt-3 w-full max-w-md rounded-[4px] border border-[#824926]/35 bg-[#F6EFE6] p-4 text-left space-y-2.5">
+                      <p className="text-xs font-medium text-[#824926]">
+                        {enqFallback.blocked
+                          ? t.forms.popupBlockedHint
+                          : "Direct WhatsApp link ready:"}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <a
+                          href={enqFallback.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#1F1C1B] px-3.5 py-2 text-xs font-semibold text-[#DFB791]"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{t.forms.openWhatsappNow}</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => copyMessage("enq", enqFallback.text)}
+                          className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#424041]/30 px-3 py-2 text-xs font-semibold text-[#1F1C1B]"
+                        >
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{copiedId === "enq" ? t.forms.copied : t.forms.copyMessage}</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </motion.div>
               ) : (
                 <motion.form
@@ -309,7 +357,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                   className="space-y-5"
                 >
                   <div className="space-y-1.5 border-b border-[#424041]/15 pb-4">
-                    <p className="font-mono text-xs uppercase tracking-wider text-[#A6623A]">
+                    <p className="font-mono text-xs uppercase tracking-wider text-[#824926]">
                       Project Enquiry
                     </p>
                     <h2 className="type-h2 text-[#1F1C1B]">
@@ -321,7 +369,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="contact-name"
-                        className="block font-mono text-xs uppercase text-[#424041]"
+                        className="block font-sans font-medium text-xs text-[#424041]"
                       >
                         Full Name *
                       </label>
@@ -334,7 +382,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                         className="w-full rounded-[4px] border border-[#424041]/28 bg-[#F6EFE6] px-3.5 py-2.5 text-sm text-[#1F1C1B] focus:border-[#A6623A] focus:outline-none"
                       />
                       {errors.name && (
-                        <p className="text-xs font-medium text-[#A6623A]">
+                        <p className="text-xs font-medium text-[#824926]">
                           {errors.name}
                         </p>
                       )}
@@ -343,7 +391,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="contact-phone"
-                        className="block font-mono text-xs uppercase text-[#424041]"
+                        className="block font-sans font-medium text-xs text-[#424041]"
                       >
                         Mobile Number *
                       </label>
@@ -356,7 +404,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                         className="w-full rounded-[4px] border border-[#424041]/28 bg-[#F6EFE6] px-3.5 py-2.5 text-sm text-[#1F1C1B] focus:border-[#A6623A] focus:outline-none"
                       />
                       {errors.phone && (
-                        <p className="text-xs font-medium text-[#A6623A]">
+                        <p className="text-xs font-medium text-[#824926]">
                           {errors.phone}
                         </p>
                       )}
@@ -367,7 +415,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="contact-email"
-                        className="block font-mono text-xs uppercase text-[#424041]"
+                        className="block font-sans font-medium text-xs text-[#424041]"
                       >
                         Email (Optional)
                       </label>
@@ -380,7 +428,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                         className="w-full rounded-[4px] border border-[#424041]/28 bg-[#F6EFE6] px-3.5 py-2.5 text-sm text-[#1F1C1B] focus:border-[#A6623A] focus:outline-none"
                       />
                       {errors.email && (
-                        <p className="text-xs font-medium text-[#A6623A]">
+                        <p className="text-xs font-medium text-[#824926]">
                           {errors.email}
                         </p>
                       )}
@@ -389,7 +437,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="contact-project"
-                        className="block font-mono text-xs uppercase text-[#424041]"
+                        className="block font-sans font-medium text-xs text-[#424041]"
                       >
                         Project *
                       </label>
@@ -411,7 +459,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="contact-message"
-                      className="block font-mono text-xs uppercase text-[#424041]"
+                      className="block font-sans font-medium text-xs text-[#424041]"
                     >
                       Message *
                     </label>
@@ -424,7 +472,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                       className="w-full rounded-[4px] border border-[#424041]/28 bg-[#F6EFE6] px-3.5 py-2.5 text-sm text-[#1F1C1B] focus:border-[#A6623A] focus:outline-none"
                     />
                     {errors.message && (
-                      <p className="text-xs font-medium text-[#A6623A]">
+                      <p className="text-xs font-medium text-[#824926]">
                         {errors.message}
                       </p>
                     )}
@@ -450,7 +498,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
             >
               <div className="flex items-start justify-between gap-3 border-b border-[#DFB791]/18 pb-4">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-[#DFB791]">
+                  <p className="font-sans font-medium text-xs text-[#DFB791]">
                     Walkthrough Scheduler
                   </p>
                   <h2 className="mt-1 type-h3 text-[#F6EFE6]">
@@ -463,7 +511,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
               <div className="space-y-1.5">
                 <label
                   htmlFor="visit-project-select"
-                  className="block font-mono text-xs uppercase text-[#DFB791]"
+                  className="block font-sans font-medium text-xs text-[#DFB791]"
                 >
                   Site to Visit
                 </label>
@@ -487,7 +535,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
               <div className="space-y-1.5">
                 <label
                   htmlFor="visit-date"
-                  className="block font-mono text-xs uppercase text-[#DFB791]"
+                  className="block font-sans font-medium text-xs text-[#DFB791]"
                 >
                   Preferred Date *
                 </label>
@@ -504,7 +552,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
               </div>
 
               <div className="space-y-2">
-                <span className="block font-mono text-xs uppercase text-[#DFB791]">
+                <span className="block font-sans font-medium text-xs text-[#DFB791]">
                   Preferred Time Slot
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -516,7 +564,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                         type="button"
                         onClick={() => setVisitTime(slot)}
                         className={[
-                          "rounded-[4px] py-2 font-mono text-xs transition-colors",
+                          "min-h-[44px] rounded-[4px] py-2 font-mono text-xs transition-colors",
                           active
                             ? "bg-[#DFB791] font-semibold text-[#1F1C1B]"
                             : "border border-[#DFB791]/25 text-[#F6EFE6]/80 hover:border-[#DFB791]",
@@ -532,7 +580,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
               <div className="space-y-1.5">
                 <label
                   htmlFor="visit-visitor-name"
-                  className="block font-mono text-xs uppercase text-[#DFB791]"
+                  className="block font-sans font-medium text-xs text-[#DFB791]"
                 >
                   Your Name (Optional)
                 </label>
@@ -553,13 +601,42 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Confirm Visit on WhatsApp</span>
               </button>
+
+              {visitFallback && (
+                <div className="rounded-[4px] border border-[#DFB791]/35 bg-[#2A2625] p-4 space-y-2.5">
+                  <p className="text-xs text-[#DFB791]">
+                    {visitFallback.blocked
+                      ? t.forms.popupBlockedHint
+                      : "Site visit WhatsApp link ready:"}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={visitFallback.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#DFB791] px-3.5 py-2 text-xs font-semibold text-[#1F1C1B]"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{t.forms.openWhatsappNow}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => copyMessage("visit", visitFallback.text)}
+                      className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#DFB791]/35 px-3 py-2 text-xs font-semibold text-[#F6EFE6]"
+                    >
+                      <Copy className="h-3.5 w-3.5 text-[#DFB791]" aria-hidden="true" />
+                      <span>{copiedId === "visit" ? t.forms.copied : t.forms.copyMessage}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
             </form>
           </div>
         </div>
       </section>
 
       {/* 3. Dark — Akola Office Map */}
-      <section className="surface-dark py-16 md:py-24">
+      <section className="surface-dark py-12 md:py-16">
         <div className="site-container space-y-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-2">
@@ -590,6 +667,15 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
             <div className="lg:col-span-5 overflow-hidden rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]">
               <MediaFrame
                 slotId="CONTACT-OFFICE-01"
+                asset={{
+                  slotId: "CONTACT-OFFICE-01",
+                  src: null,
+                  realSrc: "/images/contact/akola-office.jpg",
+                  sampleSrc: "/images/stock/office/meeting-room.webp",
+                  alt: "Bricksplay Developers Akola booking desk & client consultation room",
+                  placeholderLabel: "Akola office consultation room",
+                  isStandIn: true,
+                }}
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="aspect-[3/2] h-full w-full"
               />

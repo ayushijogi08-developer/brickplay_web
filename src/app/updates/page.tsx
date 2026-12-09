@@ -19,7 +19,7 @@ export default function UpdatesPage() {
 
   return (
     <>
-      <section className="surface-dark brick-grid-subtle pt-32 pb-16 md:pt-44 md:pb-20">
+      <section className="surface-dark brick-grid-subtle pt-28 pb-12 md:pt-32 md:pb-14">
         <div className="site-container space-y-5">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#DFB791]">
             Site Progress Log — Akola
@@ -36,7 +36,7 @@ export default function UpdatesPage() {
 
       <div className="brick-strip-divider" aria-hidden="true" />
 
-      <section className="surface-light py-16 md:py-24">
+      <section className="surface-light py-12 md:py-16">
         <div className="site-container">
           <UpdatesFeed projects={projects} />
         </div>

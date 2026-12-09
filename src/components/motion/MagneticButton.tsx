@@ -40,7 +40,7 @@ export function MagneticButton({
       ref={ref}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
-      className={`inline-block ${className}`}
+      className={`inline-block transition-transform duration-150 active:scale-[0.98] ${className}`}
     >
       {children}
     </div>

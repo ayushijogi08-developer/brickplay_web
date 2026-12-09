@@ -4,7 +4,7 @@ import { getAllProjects, getProjectBySlug } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Bricksplay Developers — Builders in Akola | We Value Your Dreams",
   description:
-    "Bricksplay Developers builds thoughtful, Vastu-compliant 2BHK and 3BHK residential apartments in Akola, Maharashtra—featuring Anandam-1 and upcoming Anandam-2 on Gorakshan Road.",
+    "Bricksplay Developers builds thoughtful, Vastu-compliant 2BHK and 3BHK residential apartments in Akola, Maharashtra—featuring Anandam-1 and ongoing Anandam-2 on Gorakshan Road.",
   keywords: [
     "builders in Akola",
     "2BHK flats in Akola",
@@ -24,7 +24,7 @@ import { TrustNumbersSection } from "@/components/home/TrustNumbersSection";
 import { AboutPreviewSection } from "@/components/home/AboutPreviewSection";
 import { ProjectsSection } from "@/components/home/ProjectsSection";
 import { FeaturedUpcomingBanner } from "@/components/home/FeaturedUpcomingBanner";
-import { WhyBrickplaySection } from "@/components/home/WhyBrickplaySection";
+import { WhyBricksplaySection } from "@/components/home/WhyBricksplaySection";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { UpdatesPreviewSection } from "@/components/home/UpdatesPreviewSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
@@ -51,19 +51,19 @@ export default function HomePage() {
       {/* 4. Projects Portfolio (Largest Section, Filterable Varied Grid) */}
       <ProjectsSection projects={projects} />
 
-      {/* 5. Featured Upcoming Compact Banner (Anandam-2) */}
+      {/* 5. Featured Ongoing Project Banner (Anandam-2) */}
       <FeaturedUpcomingBanner project={anandam2} />
       <div className="brick-strip-divider" aria-hidden="true" />
 
-      {/* 6. Why Brickplay (Pinned Horizontal Scroll) */}
-      <WhyBrickplaySection />
+      {/* 6. Why Bricksplay (Pinned Horizontal Scroll) */}
+      <WhyBricksplaySection />
 
       {/* 7. Our Process (5-Step SVG Line Drawing Sequence) */}
       <ProcessSection />
       <div className="brick-strip-divider" aria-hidden="true" />
 
       {/* 8. Construction Updates Preview */}
-      <UpdatesPreviewSection />
+      <UpdatesPreviewSection projects={projects} />
 
       {/* 9. Testimonials (Draggable Carousel + Video Slot) */}
       <TestimonialsSection />

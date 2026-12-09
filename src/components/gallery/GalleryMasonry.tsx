@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
+import { BlueprintRevealFrame } from "@/components/motion/BlueprintRevealFrame";
 import { MediaFrame } from "@/components/shared/MediaFrame";
 import type { MediaAsset } from "@/types/project";
 import { MOTION } from "@/lib/tokens";
@@ -11,8 +12,10 @@ import { MOTION } from "@/lib/tokens";
 export type GalleryCategory =
   | "Exteriors"
   | "Interiors"
-  | "Site progress"
-  | "Delivered homes";
+  | "Site Progress"
+  | "Architectural Details"
+  | "Blueprints & 3D"
+  | "Documents";
 
 interface GalleryEntry {
   id: string;
@@ -28,133 +31,191 @@ const CATEGORIES: ("All" | GalleryCategory)[] = [
   "All",
   "Exteriors",
   "Interiors",
-  "Site progress",
-  "Delivered homes",
+  "Site Progress",
+  "Architectural Details",
+  "Blueprints & 3D",
+  "Documents",
 ];
 
 const GALLERY_ITEMS: GalleryEntry[] = [
+  // Anandam-2 Real Brochure Assets (Zero Sample Badge)
   {
     id: "g-anandam2-ext",
-    slotId: "GAL-EXT-01",
+    slotId: "PROJ-A2-HERO",
     projectName: "Anandam-2",
     projectSlug: "anandam-2",
     category: "Exteriors",
-    aspect: "aspect-[4/4.3]",
+    aspect: "aspect-[4/3.6]",
     asset: {
-      slotId: "GAL-EXT-01",
-      src: "/images/projects/anandam-2/building.jpg",
-      alt: "Anandam-2 exterior elevation at Gorakshan Road, Akola",
-      caption: "Anandam-2 — Front elevation & brick cladding study",
-      placeholderLabel: "Anandam-2 exterior elevation at Gorakshan Road, Akola",
+      slotId: "PROJ-A2-HERO",
+      src: "/images/projects/anandam-2/building.webp",
+      alt: "Anandam-2 full front facade architectural render at Gorakshan Road, Akola",
+      caption: "Anandam-2 — Full front facade, stilt level & entrance compound",
+      placeholderLabel: "Anandam-2 full exterior render",
     },
   },
   {
     id: "g-anandam2-iso",
-    slotId: "GAL-INT-01",
+    slotId: "PROJ-A2-ISOMETRIC",
     projectName: "Anandam-2",
     projectSlug: "anandam-2",
-    category: "Interiors",
+    category: "Blueprints & 3D",
     aspect: "aspect-[16/11]",
     asset: {
-      slotId: "GAL-INT-01",
-      src: "/images/projects/anandam-2/isometric.jpg",
+      slotId: "PROJ-A2-ISOMETRIC",
+      src: "/images/projects/anandam-2/isometric.webp",
       alt: "Anandam-2 3D isometric apartment interior planning",
       caption: "Anandam-2 — 3D isometric Vastu-compliant interior plate",
-      placeholderLabel: "Anandam-2 3D isometric apartment interior planning",
+      placeholderLabel: "Anandam-2 3D isometric floor plate",
     },
   },
   {
-    id: "g-anandam1-deliv",
-    slotId: "GAL-DEL-01",
-    projectName: "Anandam-1",
-    projectSlug: "anandam-1",
-    category: "Delivered homes",
-    aspect: "aspect-[3/4]",
+    id: "g-anandam2-upper",
+    slotId: "GAL-EXT-UPPER",
+    projectName: "Anandam-2",
+    projectSlug: "anandam-2",
+    category: "Exteriors",
+    aspect: "aspect-[3/2]",
     asset: {
-      slotId: "GAL-DEL-01",
-      src: null,
-      alt: "Anandam-1 delivered residential building in Akola",
-      caption: "Anandam-1 — Completed residential facade",
-      placeholderLabel: "Anandam-1 delivered residential apartment facade in Akola",
+      slotId: "GAL-EXT-UPPER",
+      src: "/images/projects/anandam-2/facade-upper.webp",
+      alt: "Anandam-2 upper floors with recessed balconies and brick bands",
+      caption: "Anandam-2 — Upper residential floors & terracotta facade rhythm",
+      placeholderLabel: "Anandam-2 upper floors elevation",
     },
   },
   {
     id: "g-anandam2-plan",
+    slotId: "PROJ-A2-FLOORPLAN",
+    projectName: "Anandam-2",
+    projectSlug: "anandam-2",
+    category: "Blueprints & 3D",
+    aspect: "aspect-[4/5]",
+    asset: {
+      slotId: "PROJ-A2-FLOORPLAN",
+      src: "/images/projects/anandam-2/floorplan.webp",
+      alt: "Anandam-2 typical 2BHK and 3BHK floor plan extracted at 300 dpi",
+      caption: "Anandam-2 — Typical Floor Plan (2BHK 770/775 & 3BHK 1,240 sq.ft.)",
+      placeholderLabel: "Anandam-2 typical floor plan",
+    },
+  },
+  {
+    id: "g-anandam2-detail",
+    slotId: "GAL-DETAIL-BALCONY",
+    projectName: "Anandam-2",
+    projectSlug: "anandam-2",
+    category: "Architectural Details",
+    aspect: "aspect-[4/3]",
+    asset: {
+      slotId: "GAL-DETAIL-BALCONY",
+      src: "/images/projects/anandam-2/detail-balcony-brick.webp",
+      alt: "Close-up of Anandam-2 glass balcony railing, wood soffit, and brick band",
+      caption: "Material Detail — Glass balcony railing, timber soffit & brick masonry",
+      placeholderLabel: "Anandam-2 glass balcony and brick detail",
+    },
+  },
+  {
+    id: "g-anandam2-side",
+    slotId: "GAL-EXT-SIDE",
+    projectName: "Anandam-2",
+    projectSlug: "anandam-2",
+    category: "Exteriors",
+    aspect: "aspect-[3/4]",
+    asset: {
+      slotId: "GAL-EXT-SIDE",
+      src: "/images/projects/anandam-2/facade-side.webp",
+      alt: "Anandam-2 angled side facade showing vertical brick piers and balconies",
+      caption: "Anandam-2 — Side elevation, cantilevered balconies & window rhythm",
+      placeholderLabel: "Anandam-2 side facade view",
+    },
+  },
+  {
+    id: "g-anandam2-gate",
+    slotId: "GAL-DETAIL-GATE",
+    projectName: "Anandam-2",
+    projectSlug: "anandam-2",
+    category: "Architectural Details",
+    aspect: "aspect-[16/9]",
+    asset: {
+      slotId: "GAL-DETAIL-GATE",
+      src: "/images/projects/anandam-2/entrance-gate.webp",
+      alt: "Anandam-2 sliding entrance gate, stone cladding, and planter landscaping",
+      caption: "Compound & Approach — Timber-slat sliding gate, planters & stilt entry",
+      placeholderLabel: "Anandam-2 entrance gate and landscaping",
+    },
+  },
+  {
+    id: "g-anandam2-specs",
+    slotId: "GAL-DOC-SPECS",
+    projectName: "Anandam-2",
+    projectSlug: "anandam-2",
+    category: "Documents",
+    aspect: "aspect-[4/5]",
+    asset: {
+      slotId: "GAL-DOC-SPECS",
+      src: "/images/projects/anandam-2/specifications.webp",
+      alt: "Official Anandam-2 brochure specifications sheet",
+      caption: "Official Brochure — Material & Construction Specifications Sheet",
+      placeholderLabel: "Anandam-2 specifications document",
+    },
+  },
+  // Curated Stand-In Photography (Exteriors, Interiors, Site Progress — Tagged "Sample photo")
+  {
+    id: "g-anandam1-hero",
+    slotId: "PROJ-A1-HERO",
+    projectName: "Anandam-1",
+    projectSlug: "anandam-1",
+    category: "Exteriors",
+    aspect: "aspect-[16/10]",
+    asset: {
+      slotId: "PROJ-A1-HERO",
+      src: null,
+      realSrc: "/images/projects/anandam-1/exterior.webp",
+      sampleSrc: "/images/stock/exteriors/anandam-1-exterior.webp",
+      isStandIn: true,
+      alt: "Sample photo: completed multi-storey brick and cream residential apartment building",
+      caption: "Anandam-1 — Completed residential block reference",
+      placeholderLabel: "Anandam-1 completed residential apartment building",
+    },
+  },
+  {
+    id: "g-anandam2-living",
+    slotId: "GAL-INT-01",
+    projectName: "Anandam-2",
+    projectSlug: "anandam-2",
+    category: "Interiors",
+    aspect: "aspect-[16/10]",
+    asset: {
+      slotId: "GAL-INT-01",
+      src: null,
+      realSrc: "/images/projects/anandam-2/interior-living.webp",
+      sampleSrc: "/images/stock/interiors/living-room.webp",
+      isStandIn: true,
+      alt: "Sample interior photo: sunlit living room with vitrified flooring and balcony daylight",
+      caption: "Sample Interior Reference — Airy Living & Dining Hall",
+      placeholderLabel: "Sample finished living room interior",
+    },
+  },
+  {
+    id: "g-anandam2-kitchen",
     slotId: "GAL-INT-02",
     projectName: "Anandam-2",
     projectSlug: "anandam-2",
     category: "Interiors",
-    aspect: "aspect-[4/5]",
-    asset: {
-      slotId: "GAL-INT-02",
-      src: "/images/projects/anandam-2/floorplan.jpg",
-      alt: "Anandam-2 typical 2BHK and 3BHK floor plan",
-      caption: "Anandam-2 — Typical Floor Plan (2BHK 775 & 3BHK 1240 sq.ft.)",
-      placeholderLabel: "Anandam-2 typical 2BHK and 3BHK floor plan",
-    },
-  },
-  {
-    id: "g-ongoing-site1",
-    slotId: "GAL-SITE-01",
-    projectName: "EDIT: Ongoing Project",
-    projectSlug: "ongoing-project-tbd",
-    category: "Site progress",
-    aspect: "aspect-[16/11]",
-    asset: {
-      slotId: "GAL-SITE-01",
-      src: null,
-      alt: "Active slab and RCC framework site progress",
-      caption: "Ongoing Project — RCC frame & slab construction stage",
-      placeholderLabel: "Active RCC frame and slab construction progress view",
-    },
-  },
-  {
-    id: "g-anandam1-lobby",
-    slotId: "GAL-DEL-02",
-    projectName: "Anandam-1",
-    projectSlug: "anandam-1",
-    category: "Delivered homes",
     aspect: "aspect-[16/10]",
     asset: {
-      slotId: "GAL-DEL-02",
+      slotId: "GAL-INT-02",
       src: null,
-      alt: "Anandam-1 entrance lobby and vitrified finish",
-      caption: "Anandam-1 — Ground lobby & granite lift frame",
-      placeholderLabel: "Delivered entrance lobby with aesthetic tiles and granite lift frame",
+      realSrc: "/images/projects/anandam-2/interior-kitchen.webp",
+      sampleSrc: "/images/stock/interiors/kitchen-granite.webp",
+      isStandIn: true,
+      alt: "Sample interior photo: granite kitchen platform and warm cabinetry",
+      caption: "Sample Interior Reference — Granite Kitchen Platform",
+      placeholderLabel: "Sample granite kitchen interior",
     },
   },
   {
-    id: "g-craft-brick",
-    slotId: "GAL-SITE-02",
-    projectName: "Bricksplay Standard",
-    projectSlug: "anandam-2",
-    category: "Site progress",
-    aspect: "aspect-[4/4.4]",
-    asset: {
-      slotId: "GAL-SITE-02",
-      src: null,
-      alt: "Red Andura brick masonry on site",
-      caption: "Material Craft — 1st class Red Andura brick masonry",
-      placeholderLabel: "1st-class Red Andura brick masonry craft on site",
-    },
-  },
-  {
-    id: "g-upcoming-ext",
-    slotId: "GAL-EXT-02",
-    projectName: "EDIT: Upcoming Project",
-    projectSlug: "upcoming-project-placeholder-4",
-    category: "Exteriors",
-    aspect: "aspect-[16/11]",
-    asset: {
-      slotId: "GAL-EXT-02",
-      src: null,
-      alt: "Upcoming Bricksplay exterior perspective",
-      caption: "Future Pipeline — Architectural elevation study",
-      placeholderLabel: "Upcoming residential project exterior architectural perspective",
-    },
-  },
-  {
-    id: "g-interior-sample",
+    id: "g-anandam2-bedroom",
     slotId: "GAL-INT-03",
     projectName: "Anandam-2",
     projectSlug: "anandam-2",
@@ -163,54 +224,156 @@ const GALLERY_ITEMS: GalleryEntry[] = [
     asset: {
       slotId: "GAL-INT-03",
       src: null,
-      alt: "Sample living hall and French balcony daylighting",
-      caption: "Living & Dining — French full-height balcony daylight study",
-      placeholderLabel: "Sample living room & French balcony daylighting interior view",
+      realSrc: "/images/projects/anandam-2/interior-bedroom.webp",
+      sampleSrc: "/images/stock/interiors/bedroom-sunlit.webp",
+      isStandIn: true,
+      alt: "Sample interior photo: cross-ventilated sunlit bedroom",
+      caption: "Sample Interior Reference — Sunlit Master Bedroom",
+      placeholderLabel: "Sample sunlit master bedroom interior",
     },
   },
   {
-    id: "g-ext-corner",
-    slotId: "GAL-EXT-03",
-    projectName: "EDIT: Completed Project 3",
-    projectSlug: "completed-project-placeholder-6",
-    category: "Exteriors",
-    aspect: "aspect-[4/3]",
+    id: "g-anandam1-stair",
+    slotId: "GAL-DEL-02",
+    projectName: "Anandam-1",
+    projectSlug: "anandam-1",
+    category: "Interiors",
+    aspect: "aspect-[3/4]",
     asset: {
-      slotId: "GAL-EXT-03",
+      slotId: "GAL-DEL-02",
       src: null,
-      alt: "Corner street elevation with warm compound lighting",
-      caption: "Corner Elevation — Warm dusk brick piers & compound lighting",
-      placeholderLabel: "Corner street elevation with warm compound lighting at dusk",
+      realSrc: "/images/gallery/anandam-1-lobby.webp",
+      sampleSrc: "/images/stock/interiors/staircase-lobby.webp",
+      isStandIn: true,
+      alt: "Sample photo: stone staircase treads and steel handrail in common lobby core",
+      caption: "Anandam-1 — Common Staircase & Granite Tread Reference",
+      placeholderLabel: "Common staircase and lobby reference",
     },
   },
   {
-    id: "g-site-terrace",
-    slotId: "GAL-SITE-03",
-    projectName: "Bricksplay Standard",
-    projectSlug: "ongoing-project-tbd",
-    category: "Site progress",
+    id: "g-a2-excavation",
+    slotId: "PROJ-A2-UPD-01",
+    projectName: "Anandam-2",
+    projectSlug: "anandam-2",
+    category: "Site Progress",
     aspect: "aspect-[16/10]",
     asset: {
-      slotId: "GAL-SITE-03",
+      slotId: "PROJ-A2-UPD-01",
       src: null,
-      alt: "Terrace waterproofing brickbat and slab curing detail",
-      caption: "Terrace Craft — Waterproofing brickbat & curing inspection",
-      placeholderLabel: "Waterproofing brickbat & terrace slab curing detail",
+      realSrc: "/images/projects/anandam-2/update-01.webp",
+      sampleSrc: "/images/stock/construction/excavation-foundation.webp",
+      isStandIn: true,
+      alt: "Sample construction photo: excavation and RCC column foundation work",
+      caption: "Stage 01 Reference — Excavation & Heavy Footing Foundation",
+      placeholderLabel: "Excavation and foundation stage",
     },
   },
   {
-    id: "g-del-stair",
-    slotId: "GAL-DEL-03",
-    projectName: "EDIT: Completed Project 2",
-    projectSlug: "completed-project-placeholder-5",
-    category: "Delivered homes",
-    aspect: "aspect-[4/3]",
+    id: "g-a2-rcc",
+    slotId: "PROJ-A2-UPD-02",
+    projectName: "Anandam-2",
+    projectSlug: "anandam-2",
+    category: "Site Progress",
+    aspect: "aspect-[16/10]",
     asset: {
-      slotId: "GAL-DEL-03",
+      slotId: "PROJ-A2-UPD-02",
       src: null,
-      alt: "Delivered building staircase with granite treads",
-      caption: "Common Stairwell — Granite treads & glossy vitrified risers",
-      placeholderLabel: "Delivered staircase with granite treads and glossy vitrified risers",
+      realSrc: "/images/projects/anandam-2/update-02.webp",
+      sampleSrc: "/images/stock/construction/rcc-frame-columns.webp",
+      isStandIn: true,
+      alt: "Sample construction photo: RCC columns and floor slab formwork",
+      caption: "Stage 02 Reference — RCC Frame & Stilt Columns Progress",
+      placeholderLabel: "RCC columns and formwork stage",
+    },
+  },
+  {
+    id: "g-a2-brick",
+    slotId: "PROJ-A2-UPD-03",
+    projectName: "Anandam-2",
+    projectSlug: "anandam-2",
+    category: "Site Progress",
+    aspect: "aspect-[16/10]",
+    asset: {
+      slotId: "PROJ-A2-UPD-03",
+      src: null,
+      realSrc: "/images/projects/anandam-2/update-03.webp",
+      sampleSrc: "/images/stock/construction/brickwork-masonry.webp",
+      isStandIn: true,
+      alt: "Sample construction photo: Red clay brick wall masonry craft",
+      caption: "Stage 03 Reference — 1st-Class Red Andura Brick Masonry",
+      placeholderLabel: "Red Andura brickwork stage",
+    },
+  },
+  {
+    id: "g-a2-plaster",
+    slotId: "PROJ-A2-UPD-04",
+    projectName: "Anandam-2",
+    projectSlug: "anandam-2",
+    category: "Site Progress",
+    aspect: "aspect-[16/10]",
+    asset: {
+      slotId: "PROJ-A2-UPD-04",
+      src: null,
+      realSrc: "/images/projects/anandam-2/update-04.webp",
+      sampleSrc: "/images/stock/construction/plastering-trowel.webp",
+      isStandIn: true,
+      alt: "Sample construction photo: cement plastering trowel application on brickwork",
+      caption: "Stage 04 Reference — Double-Coat Sand-Cement Plastering",
+      placeholderLabel: "Plastering stage reference",
+    },
+  },
+  {
+    id: "g-a3-ext",
+    slotId: "PROJ-A3-HERO",
+    projectName: "Anandam-3",
+    projectSlug: "anandam-3",
+    category: "Exteriors",
+    aspect: "aspect-[3/4]",
+    asset: {
+      slotId: "PROJ-A3-HERO",
+      src: null,
+      realSrc: "/images/projects/anandam-3/exterior.webp",
+      sampleSrc: "/images/stock/exteriors/anandam-3-exterior.webp",
+      isStandIn: true,
+      alt: "Sample photo: modern white and timber multi-storey residential apartment building",
+      caption: "Anandam-3 — Upcoming Modern Tower Aesthetic Reference",
+      placeholderLabel: "Anandam-3 upcoming exterior reference",
+    },
+  },
+  {
+    id: "g-a3-balcony",
+    slotId: "GAL-SITE-01",
+    projectName: "Anandam-3",
+    projectSlug: "anandam-3",
+    category: "Architectural Details",
+    aspect: "aspect-[16/10]",
+    asset: {
+      slotId: "GAL-SITE-01",
+      src: null,
+      realSrc: "/images/gallery/anandam-3-balconies.webp",
+      sampleSrc: "/images/stock/exteriors/anandam-3-balconies.webp",
+      isStandIn: true,
+      alt: "Sample photo: modern glass-railed balconies across residential facade",
+      caption: "Anandam-3 — Planned Glass-Railed Balcony Rhythm",
+      placeholderLabel: "Anandam-3 glass balcony rhythm",
+    },
+  },
+  {
+    id: "g-a4-plot",
+    slotId: "PROJ-A4-HERO",
+    projectName: "Anandam-4",
+    projectSlug: "anandam-4",
+    category: "Exteriors",
+    aspect: "aspect-[16/10]",
+    asset: {
+      slotId: "PROJ-A4-HERO",
+      src: null,
+      realSrc: "/images/projects/anandam-4/plot.webp",
+      sampleSrc: "/images/stock/exteriors/anandam-4-plot.webp",
+      isStandIn: true,
+      alt: "Sample photo: graded residential site plot with aggregate base and perimeter wall",
+      caption: "Anandam-4 — Site Preparation & Boundary Study (Civil Lines)",
+      placeholderLabel: "Anandam-4 prepared site parcel",
     },
   },
 ];
@@ -288,15 +451,15 @@ export function GalleryMasonry() {
                   setCategory(cat);
                 }}
                 className={[
-                  "rounded-[4px] px-4 py-2 text-xs font-semibold transition-colors",
+                  "min-h-[44px] rounded-[4px] px-4 py-2 text-xs font-semibold transition-colors",
                   active
                     ? "bg-[#1F1C1B] text-[#DFB791]"
-                    : "border border-[#424041]/25 text-[#424041] hover:border-[#A6623A] hover:text-[#1F1C1B]",
+                    : "border border-[#424041]/25 text-[#424041] hover:border-[#824926] hover:text-[#1F1C1B]",
                 ].join(" ")}
               >
                 <span>{cat}</span>
-                <span className="ml-1.5 font-mono text-[10px] opacity-75">
-                  {count}
+                <span className="ml-1.5 text-[13px] opacity-85">
+                  ({count})
                 </span>
               </button>
             );
@@ -321,20 +484,37 @@ export function GalleryMasonry() {
               className="group block w-full break-inside-avoid overflow-hidden rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] text-left transition-colors hover:border-[#A6623A]"
             >
               <div className={`relative w-full overflow-hidden ${item.aspect}`}>
-                <MediaFrame
-                  slotId={item.slotId}
-                  asset={item.asset}
-                  tone="light"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="h-full w-full"
-                  imageClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                {item.category === "Blueprints & 3D" ? (
+                  <BlueprintRevealFrame className="h-full w-full">
+                    <MediaFrame
+                      slotId={item.slotId}
+                      asset={item.asset}
+                      tone="light"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="h-full w-full"
+                      imageClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </BlueprintRevealFrame>
+                ) : (
+                  <MediaFrame
+                    slotId={item.slotId}
+                    asset={item.asset}
+                    tone="light"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="h-full w-full"
+                    imageClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                )}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#1F1C1B]/55 to-transparent"
                 />
-                <span className="absolute left-3 top-3 z-10 rounded-[2px] bg-[#1F1C1B]/88 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#DFB791]">
+                <span className="absolute left-3 top-3 z-10 rounded-[3px] border border-[#DFB791]/30 bg-[#1F1C1B]/88 px-2.5 py-0.5 text-[13px] font-medium text-[#DFB791]">
                   {item.category}
                 </span>
               </div>
               <div className="p-4 space-y-1">
-                <p className="font-mono text-[11px] text-[#9B613B]">
+                <p className="text-[13px] font-semibold text-[#824926]">
                   {item.projectName}
                 </p>
                 <p className="text-sm font-medium text-[#1F1C1B]">
@@ -372,7 +552,7 @@ export function GalleryMasonry() {
                 type="button"
                 onClick={close}
                 aria-label="Close lightbox (Escape)"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#DFB791]/30 text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#DFB791]/30 text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -442,7 +622,7 @@ export function GalleryMasonry() {
                     type="button"
                     onClick={prev}
                     aria-label="Previous photo"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-[#DFB791]/30 text-[#F6EFE6]"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#DFB791]/30 text-[#F6EFE6]"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -450,7 +630,7 @@ export function GalleryMasonry() {
                     type="button"
                     onClick={next}
                     aria-label="Next photo"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-[#DFB791]/30 text-[#F6EFE6]"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#DFB791]/30 text-[#F6EFE6]"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>

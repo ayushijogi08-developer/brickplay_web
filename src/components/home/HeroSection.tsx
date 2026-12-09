@@ -24,9 +24,22 @@ const HERO_SLIDES: HeroSlide[] = [
     slotId: "HOME-HERO-01",
     asset: {
       slotId: "HOME-HERO-01",
-      src: "/images/projects/anandam-2/building.jpg",
-      alt: "Brickplay Developers residential facade architecture in Akola",
+      src: "/images/projects/anandam-2/building.webp",
+      alt: "Bricksplay Developers Anandam-2 residential facade architecture in Akola",
       placeholderLabel: "Anandam-2 exterior architectural render",
+    },
+  },
+  {
+    id: "slide-completed",
+    slotId: "HOME-HERO-03",
+    asset: {
+      slotId: "HOME-HERO-03",
+      src: null,
+      realSrc: "/images/projects/anandam-1/hero.jpg",
+      sampleSrc: "/images/stock/exteriors/anandam-1-exterior.webp",
+      alt: "Completed mid-rise apartment community with glass balconies and mature trees",
+      placeholderLabel: "Completed residential apartment exterior in warm afternoon light",
+      isStandIn: true,
     },
   },
   {
@@ -34,29 +47,22 @@ const HERO_SLIDES: HeroSlide[] = [
     slotId: "HOME-HERO-02",
     asset: {
       slotId: "HOME-HERO-02",
-      src: "/images/projects/anandam-2/isometric.jpg",
+      src: "/images/projects/anandam-2/isometric.webp",
       alt: "Vastu-compliant residential floor plate spatial planning",
       placeholderLabel: "Vastu-compliant 3D isometric floor plate",
     },
   },
   {
-    id: "slide-anandam1",
-    slotId: "HOME-HERO-03",
-    asset: {
-      slotId: "HOME-HERO-03",
-      src: null,
-      alt: "Anandam-1 completed residential apartment building exterior in Akola",
-      placeholderLabel: "Completed Anandam-1 residential apartment building exterior in warm afternoon light",
-    },
-  },
-  {
-    id: "slide-craft",
+    id: "slide-interior",
     slotId: "HOME-HERO-04",
     asset: {
       slotId: "HOME-HERO-04",
       src: null,
-      alt: "Architectural detail of red brick masonry and toughened glass balcony railing",
-      placeholderLabel: "Close-up architectural corner detail of exposed Red Andura brick and glass balcony railing",
+      realSrc: "/images/home/hero-04.jpg",
+      sampleSrc: "/images/stock/interiors/living-room.webp",
+      alt: "Daylit modern residential apartment hall with timber door and balcony access",
+      placeholderLabel: "Bright apartment living space with balcony window",
+      isStandIn: true,
     },
   },
 ];
@@ -64,7 +70,9 @@ const HERO_SLIDES: HeroSlide[] = [
 export function HeroSection({ projects }: { projects: Project[] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const hasIndicLine1 = /[\u0900-\u097F]/.test(t.hero.line1);
+  const hasIndicLine2 = /[\u0900-\u097F]/.test(t.hero.line2);
 
   // Slow crossfade montage timer
   useEffect(() => {
@@ -80,7 +88,7 @@ export function HeroSection({ projects }: { projects: Project[] }) {
     return () => window.clearInterval(interval);
   }, []);
 
-  // Line & character mask reveal + subtle 45° background bricks parallax (desktop fine-pointer)
+  // Line & character mask reveal + floating collage & scroll parallax
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -115,12 +123,56 @@ export function HeroSection({ projects }: { projects: Project[] }) {
           delay: 0.42,
         }
       );
+
+      gsap.to(".hero-float-main", {
+        y: -8,
+        duration: 4.6,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      gsap.to(".hero-float-blueprint", {
+        y: 10,
+        duration: 5.4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        delay: 0.4,
+      });
+
+      gsap.to(".hero-float-iso", {
+        y: -10,
+        duration: 5.0,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        delay: 0.8,
+      });
+
+      gsap.to(".hero-brick-rotate", {
+        rotation: 360,
+        duration: 75,
+        repeat: -1,
+        ease: "none",
+      });
     });
 
     mm.add("(hover: hover) and (pointer: fine) and (min-width: 1024px)", () => {
       gsap.to(".hero-parallax-bricks", {
         yPercent: -18,
         rotation: 2,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      gsap.to(".hero-collage-parallax", {
+        yPercent: -10,
         ease: "none",
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -139,7 +191,7 @@ export function HeroSection({ projects }: { projects: Project[] }) {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#1F1C1B] text-[#F6EFE6] pt-24"
+      className="relative flex min-h-[92dvh] flex-col justify-between overflow-hidden bg-[#1F1C1B] text-[#F6EFE6] pt-24"
     >
       {/* Background Montage with Ken Burns Zoom */}
       <div className="pointer-events-none absolute inset-0 z-0">
@@ -160,32 +212,40 @@ export function HeroSection({ projects }: { projects: Project[] }) {
                   isActive ? "scale-[1.08]" : "scale-100",
                 ].join(" ")}
               >
-                <MediaFrame
-                  slotId={slide.slotId}
-                  asset={slide.asset}
-                  priority={idx === 0}
-                  sizes="100vw"
-                  className="h-full w-full"
-                  imageClassName="object-center brightness-[0.42] contrast-[1.05]"
-                />
+                  <MediaFrame
+                    slotId={slide.slotId}
+                    asset={slide.asset}
+                    priority={idx === 0}
+                    sizes="100vw"
+                    className="h-full w-full"
+                    imageClassName="object-center brightness-[0.90] contrast-[1.03]"
+                  />
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
 
-        {/* Editorial dark scrim so headline contrast stays crisp across every slide */}
+        {/* Directional gradient scrim on left column only so building photos stay crisp & bright */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#1F1C1B]/80 via-[#1F1C1B]/55 to-[#1F1C1B]"
+          className="absolute inset-0 bg-gradient-to-r from-[#1F1C1B]/86 via-[#1F1C1B]/46 md:via-[#1F1C1B]/34 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#1F1C1B]/55 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#1F1C1B] to-transparent"
         />
       </div>
 
-      {/* Subtle Parallax 45-degree Logo Bricks Motif in Background */}
+      {/* Subtle Parallax + Slow-Rotating 45-degree Logo Bricks Motif in Background */}
       <div
         aria-hidden="true"
-        className="hero-parallax-bricks pointer-events-none absolute -right-16 top-20 z-[1] h-[440px] w-[440px] opacity-[0.09] sm:right-6 md:h-[560px] md:w-[560px]"
+        className="hero-parallax-bricks pointer-events-none absolute -right-16 top-20 z-[1] h-[420px] w-[420px] opacity-[0.07] sm:right-6 md:h-[520px] md:w-[520px]"
       >
-        <svg viewBox="0 0 240 240" fill="none" className="h-full w-full">
+        <svg viewBox="0 0 240 240" fill="none" className="hero-brick-rotate h-full w-full will-change-transform">
           <rect
             x="48"
             y="48"
@@ -207,85 +267,167 @@ export function HeroSection({ projects }: { projects: Project[] }) {
         </svg>
       </div>
 
-      {/* Main Content */}
-      <div className="site-container relative z-10 flex flex-1 flex-col justify-center py-12 md:py-16">
-        <div className="max-w-5xl space-y-7">
-          <p className="hero-fade-up font-mono text-xs uppercase tracking-[0.22em] text-[#DFB791]">
-            {t.hero.eyebrow}
-          </p>
+      {/* Main Content — Balanced 2-Column Company-Led Layout */}
+      <div className="site-container relative z-10 flex flex-1 flex-col justify-center py-10 md:py-12">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column: Company Statement & CTAs */}
+          <div className="lg:col-span-6 space-y-6 drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+            <p className="hero-fade-up font-mono text-[13px] uppercase tracking-[0.2em] text-[#DFB791]">
+              {t.hero.eyebrow}
+            </p>
 
-          <h1
-            aria-label={`${t.hero.line1} ${t.hero.line2}`}
-            className="type-display text-[#F6EFE6]"
-          >
-            <span aria-hidden="true" className="block py-1">
-              {t.hero.line1.split(" ").map((word, wIdx) => (
-                <span
-                  key={`line1-${wIdx}`}
-                  className="inline-block whitespace-nowrap mr-[0.26em] last:mr-0"
+            <h1
+              aria-label={`${t.hero.line1} ${t.hero.line2}`}
+              className="type-display text-[#F6EFE6]"
+            >
+              <span aria-hidden="true" className="block py-1">
+                {t.hero.line1.split(" ").map((word, wIdx) => (
+                  <span
+                    key={`${locale}-line1-${wIdx}`}
+                    className="inline-block whitespace-nowrap mr-[0.26em] last:mr-0"
+                  >
+                    {hasIndicLine1 ? (
+                      <span className="inline-block overflow-hidden align-bottom py-[0.04em]">
+                        <span className="hero-char-inner inline-block">{word}</span>
+                      </span>
+                    ) : (
+                      word.split("").map((ch, cIdx) => (
+                        <span
+                          key={`l1-${wIdx}-${cIdx}`}
+                          className="inline-block overflow-hidden align-bottom py-[0.04em]"
+                        >
+                          <span className="hero-char-inner inline-block">{ch}</span>
+                        </span>
+                      ))
+                    )}
+                  </span>
+                ))}
+              </span>
+              <span aria-hidden="true" className="block py-1 text-[#DFB791]">
+                {t.hero.line2.split(" ").map((word, wIdx) => (
+                  <span
+                    key={`${locale}-line2-${wIdx}`}
+                    className="inline-block whitespace-nowrap mr-[0.26em] last:mr-0"
+                  >
+                    {hasIndicLine2 ? (
+                      <span className="inline-block overflow-hidden align-bottom py-[0.04em]">
+                        <span className="hero-char-inner inline-block">{word}</span>
+                      </span>
+                    ) : (
+                      word.split("").map((ch, cIdx) => (
+                        <span
+                          key={`l2-${wIdx}-${cIdx}`}
+                          className="inline-block overflow-hidden align-bottom py-[0.04em]"
+                        >
+                          <span className="hero-char-inner inline-block">{ch}</span>
+                        </span>
+                      ))
+                    )}
+                  </span>
+                ))}
+              </span>
+            </h1>
+
+            <p className="hero-fade-up type-body text-[#F6EFE6]/92">
+              {t.hero.subcopy}
+            </p>
+
+            <div className="hero-fade-up flex flex-wrap items-center gap-4 pt-1">
+              <MagneticButton>
+                <Link
+                  href="#projects"
+                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#DFB791] px-6 py-3.5 text-sm font-semibold text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
                 >
-                  {word.split("").map((ch, cIdx) => (
-                    <span
-                      key={`l1-${wIdx}-${cIdx}`}
-                      className="inline-block overflow-hidden align-bottom py-[0.04em]"
-                    >
-                      <span className="hero-char-inner inline-block">{ch}</span>
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </span>
-            <span aria-hidden="true" className="block py-1 text-[#DFB791]">
-              {t.hero.line2.split(" ").map((word, wIdx) => (
-                <span
-                  key={`line2-${wIdx}`}
-                  className="inline-block whitespace-nowrap mr-[0.26em] last:mr-0"
+                  <span>{t.hero.primaryCta}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </MagneticButton>
+
+              <MagneticButton>
+                <Link
+                  href="#contact-band"
+                  className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/40 bg-[#1F1C1B]/55 px-6 py-3.5 text-sm font-semibold text-[#F6EFE6] backdrop-blur-sm transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
                 >
-                  {word.split("").map((ch, cIdx) => (
-                    <span
-                      key={`l2-${wIdx}-${cIdx}`}
-                      className="inline-block overflow-hidden align-bottom py-[0.04em]"
-                    >
-                      <span className="hero-char-inner inline-block">{ch}</span>
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </span>
-          </h1>
+                  <MessageSquare className="h-4 w-4 text-[#DFB791]" aria-hidden="true" />
+                  <span>{t.hero.secondaryCta}</span>
+                </Link>
+              </MagneticButton>
+            </div>
+          </div>
 
-          <p className="hero-fade-up type-body text-[#F6EFE6]/82">
-            {t.hero.subcopy}
-          </p>
+          {/* Right Column: Overlapping 3-Card Architectural Composition */}
+          <div className="lg:col-span-6">
+            <div className="hero-collage-parallax hero-fade-up relative mx-auto w-full max-w-[560px] py-8 sm:py-10">
+              {/* Primary Center Card: Anandam-2 Exterior Render */}
+              <div className="hero-float-main brick-chamfer relative z-10 mx-auto w-[84%] overflow-hidden border border-[#DFB791]/35 bg-[#2A2625] shadow-2xl">
+                <div className="aspect-[10/9] w-full">
+                  <MediaFrame
+                    slotId="PROJ-A2-HERO"
+                    priority
+                    sizes="(max-width: 1024px) 84vw, 38vw"
+                    className="h-full w-full"
+                    asset={{
+                      slotId: "PROJ-A2-HERO",
+                      src: "/images/projects/anandam-2/building.webp",
+                      alt: "Anandam-2 architectural exterior elevation on Gorakshan Road, Akola",
+                      placeholderLabel: "Anandam-2 Exterior Render",
+                    }}
+                  />
+                </div>
+                <div className="flex items-center justify-between border-t border-[#DFB791]/25 bg-[#1F1C1B]/95 px-4 py-2.5 text-[13px] font-medium text-[#DFB791]">
+                  <span>{t.hero.cardRenderTitle}</span>
+                  <span className="text-[#F6EFE6]/85">Gorakshan Rd</span>
+                </div>
+              </div>
 
-          <div className="hero-fade-up flex flex-wrap items-center gap-4 pt-2">
-            <MagneticButton>
-              <Link
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-[4px] bg-[#DFB791] px-6 py-3.5 text-sm font-semibold text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
-              >
-                <span>{t.hero.primaryCta}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </MagneticButton>
+              {/* Top-Right Overlapping Card: Blueprint Floor Plan */}
+              <div className="hero-float-blueprint absolute right-0 top-0 z-20 w-[44%] overflow-hidden rounded-[6px] border border-[#DFB791]/45 bg-[#1F1C1B] shadow-2xl sm:-right-3">
+                <div className="aspect-[5/6] w-full">
+                  <MediaFrame
+                    slotId="PROJ-A2-FLOORPLAN"
+                    sizes="(max-width: 1024px) 42vw, 20vw"
+                    className="h-full w-full"
+                    asset={{
+                      slotId: "PROJ-A2-FLOORPLAN",
+                      src: "/images/projects/anandam-2/floorplan.webp",
+                      alt: "Anandam-2 typical 2BHK and 3BHK blueprint floor plan",
+                      placeholderLabel: "Typical Floor Plan",
+                    }}
+                  />
+                </div>
+                <div className="border-t border-[#DFB791]/25 bg-[#1F1C1B]/95 px-3 py-2 text-[13px] font-medium text-[#DFB791]">
+                  {t.hero.cardBlueprintTitle} • 2 &amp; 3 BHK
+                </div>
+              </div>
 
-            <MagneticButton>
-              <Link
-                href="#contact-band"
-                className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/40 bg-[#1F1C1B]/50 px-6 py-3.5 text-sm font-semibold text-[#F6EFE6] backdrop-blur-sm transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
-              >
-                <MessageSquare className="h-4 w-4 text-[#DFB791]" aria-hidden="true" />
-                <span>{t.hero.secondaryCta}</span>
-              </Link>
-            </MagneticButton>
+              {/* Bottom-Left Overlapping Card: 3D Isometric Spatial View */}
+              <div className="hero-float-iso absolute bottom-0 left-0 z-20 w-[48%] overflow-hidden rounded-[6px] border border-[#DFB791]/45 bg-[#1F1C1B] shadow-2xl sm:-left-3">
+                <div className="aspect-[16/10] w-full">
+                  <MediaFrame
+                    slotId="PROJ-A2-ISOMETRIC"
+                    sizes="(max-width: 1024px) 46vw, 22vw"
+                    className="h-full w-full"
+                    asset={{
+                      slotId: "PROJ-A2-ISOMETRIC",
+                      src: "/images/projects/anandam-2/isometric.webp",
+                      alt: "Anandam-2 3D isometric Vastu floor plate view",
+                      placeholderLabel: "3D Isometric View",
+                    }}
+                  />
+                </div>
+                <div className="border-t border-[#DFB791]/25 bg-[#1F1C1B]/95 px-3 py-2 text-[13px] font-medium text-[#DFB791]">
+                  {t.hero.cardIsoTitle}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Bottom Portfolio Status Ticker */}
-      <div className="relative z-10 border-t border-[#DFB791]/18 bg-[#1F1C1B]/82 backdrop-blur-md">
+      <div className="relative z-10 border-t border-[#DFB791]/20 bg-[#1F1C1B]/88 backdrop-blur-md">
         <div className="flex items-center overflow-hidden py-3.5">
-          <div className="hidden shrink-0 border-r border-[#DFB791]/20 px-5 font-mono text-[11px] uppercase tracking-widest text-[#B98760] sm:block">
+          <div className="hidden shrink-0 border-r border-[#DFB791]/25 px-5 text-[13px] font-semibold tracking-wide text-[#DFB791] sm:block">
             {t.hero.portfolioLabel}
           </div>
           <div className="relative flex flex-1 overflow-hidden">
@@ -294,13 +436,13 @@ export function HeroSection({ projects }: { projects: Project[] }) {
                 <Link
                   key={`${project.slug}-${index}`}
                   href={`/projects/${project.slug}`}
-                  className="inline-flex shrink-0 items-center gap-2.5 text-sm text-[#F6EFE6]/85 transition-colors hover:text-[#DFB791]"
+                  className="inline-flex shrink-0 items-center gap-2.5 text-[15px] text-[#F6EFE6]/90 transition-colors hover:text-[#DFB791]"
                 >
                   <span className="font-medium">{project.name}</span>
-                  <span className="rounded-[2px] border border-[#DFB791]/30 bg-[#2A2625] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#DFB791]">
+                  <span className="rounded-[3px] border border-[#DFB791]/35 bg-[#2A2625] px-2.5 py-0.5 text-[13px] font-medium text-[#DFB791]">
                     {t.status[project.status]}
                   </span>
-                  <span className="text-[#B98760]/40" aria-hidden="true">
+                  <span className="text-[#DFB791]/50" aria-hidden="true">
                     ◆
                   </span>
                 </Link>

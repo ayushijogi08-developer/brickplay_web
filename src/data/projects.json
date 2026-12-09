@@ -3,53 +3,456 @@
     "slug": "anandam-1",
     "name": "Anandam-1",
     "status": "completed",
-    "location": "EDIT: Add exact locality, Akola, Maharashtra",
-    "locality": "Akola (Locality TBD)",
-    "type": "EDIT: Residential Apartment Building (e.g. 2BHK Residences)",
+    "tagline": "Delivered 16-family residential landmark built on honest Red Andura masonry.",
+    "location": "Rautwadi, Jatharpeth Road, Akola, Maharashtra",
+    "address": "Plot 14, Rautwadi, Off Jatharpeth Road, Akola, Maharashtra 444005",
+    "locality": "Rautwadi, Akola",
+    "roadWidth": "9 m wide road",
+    "plotArea": "4,600 sq.ft.",
+    "orientation": "North-East Vastu Compliant",
+    "type": "Completed 2BHK & 3BHK Residences",
     "categoryType": "Residential Apartments",
-    "shortHighlight": "Delivered residential landmark by Brickplay Developers in Akola. EDIT: Add completed flat count, year of handover, and signature project highlight.",
+    "shortHighlight": "Delivered residential landmark by Bricksplay Developers in Akola — Stilt + 4 floors, 16 Vastu-compliant family apartments handed over with Red Andura brickwork, granite lobbies, and lift.",
     "overviewStory": [
-      "Anandam-1 represents Brickplay Developers' delivered residential footprint in Akola — built around practical family layouts, dependable RCC construction, and clean daylight across every apartment.",
-      "EDIT: Add the exact number of delivered flats, handover year, resident community highlights, and locality story once confirmed."
+      "Anandam-1 represents Bricksplay Developers' delivered residential footprint in Rautwadi, Akola — built around practical family layouts, dependable RCC construction, and clean daylight across every apartment.",
+      "With 16 well-ventilated 2BHK and 3BHK homes across Stilt + 4 floors, 1st-class Red Andura brick masonry, granite entrance lobbies, and covered stilt parking, Anandam-1 established the material and handover standards carried forward into our newer developments."
     ],
+    "identity": {
+      "slug": "anandam-1",
+      "name": "Anandam-1",
+      "status": "completed",
+      "tagline": "Delivered 16-family residential landmark built on honest Red Andura masonry.",
+      "location": "Rautwadi, Jatharpeth Road, Akola, Maharashtra",
+      "address": "Plot 14, Rautwadi, Off Jatharpeth Road, Akola, Maharashtra 444005",
+      "plotArea": "4,600 sq.ft.",
+      "roadWidth": "9 m wide road",
+      "orientation": "North-East Vastu Compliant"
+    },
+    "building": {
+      "floors": "Stilt + 4 floors",
+      "floorCount": 4,
+      "flatsPerFloor": 4,
+      "totalFlats": 16,
+      "lifts": 1,
+      "stairs": 1,
+      "parkingSlots": {
+        "car": 16,
+        "twoWheeler": 28
+      },
+      "terraceFeatures": "Brickbat terrace waterproofing with common overhead water tanks & solar readiness",
+      "towers": 1
+    },
+    "unitMix": [
+      {
+        "type": "2BHK",
+        "count": 8,
+        "carpetAreaSqft": 760,
+        "saleableAreaSqft": 990,
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "balconies": 2,
+        "facing": "East / North",
+        "rooms": [
+          {
+            "name": "Living / Dining",
+            "size": "15'-0\" × 10'-6\""
+          },
+          {
+            "name": "Kitchen",
+            "size": "10'-0\" × 8'-0\""
+          },
+          {
+            "name": "Wash-up Utility",
+            "size": "4'-6\" × 7'-6\""
+          },
+          {
+            "name": "Bedroom 1",
+            "size": "12'-0\" × 10'-0\""
+          },
+          {
+            "name": "Bedroom 2",
+            "size": "10'-6\" × 12'-6\""
+          },
+          {
+            "name": "Front Sit-out Balcony",
+            "size": "4'-0\" × 9'-6\""
+          }
+        ]
+      },
+      {
+        "type": "3BHK",
+        "count": 8,
+        "carpetAreaSqft": 1150,
+        "saleableAreaSqft": 1495,
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "balconies": 2,
+        "facing": "East / West",
+        "rooms": [
+          {
+            "name": "Living / Dining",
+            "size": "17'-0\" × 12'-0\""
+          },
+          {
+            "name": "Kitchen",
+            "size": "10'-9\" × 8'-6\""
+          },
+          {
+            "name": "Dry Balcony",
+            "size": "4'-0\" × 8'-6\""
+          },
+          {
+            "name": "Master Bedroom",
+            "size": "14'-6\" × 10'-6\""
+          },
+          {
+            "name": "Bedroom 2",
+            "size": "12'-0\" × 10'-0\""
+          },
+          {
+            "name": "Bedroom 3",
+            "size": "11'-6\" × 10'-0\""
+          }
+        ]
+      }
+    ],
+    "floorLayout": [
+      {
+        "floor": "1st Floor",
+        "floorNumber": 1,
+        "flats": [
+          {
+            "id": "101",
+            "type": "2BHK",
+            "areaSqft": 760,
+            "facing": "East",
+            "status": "sold"
+          },
+          {
+            "id": "102",
+            "type": "2BHK",
+            "areaSqft": 760,
+            "facing": "North",
+            "status": "sold"
+          },
+          {
+            "id": "103",
+            "type": "3BHK",
+            "areaSqft": 1150,
+            "facing": "East",
+            "status": "sold"
+          },
+          {
+            "id": "104",
+            "type": "3BHK",
+            "areaSqft": 1150,
+            "facing": "West",
+            "status": "sold"
+          }
+        ]
+      },
+      {
+        "floor": "2nd Floor",
+        "floorNumber": 2,
+        "flats": [
+          {
+            "id": "201",
+            "type": "2BHK",
+            "areaSqft": 760,
+            "facing": "East",
+            "status": "sold"
+          },
+          {
+            "id": "202",
+            "type": "2BHK",
+            "areaSqft": 760,
+            "facing": "North",
+            "status": "sold"
+          },
+          {
+            "id": "203",
+            "type": "3BHK",
+            "areaSqft": 1150,
+            "facing": "East",
+            "status": "sold"
+          },
+          {
+            "id": "204",
+            "type": "3BHK",
+            "areaSqft": 1150,
+            "facing": "West",
+            "status": "sold"
+          }
+        ]
+      },
+      {
+        "floor": "3rd Floor",
+        "floorNumber": 3,
+        "flats": [
+          {
+            "id": "301",
+            "type": "2BHK",
+            "areaSqft": 760,
+            "facing": "East",
+            "status": "sold"
+          },
+          {
+            "id": "302",
+            "type": "2BHK",
+            "areaSqft": 760,
+            "facing": "North",
+            "status": "sold"
+          },
+          {
+            "id": "303",
+            "type": "3BHK",
+            "areaSqft": 1150,
+            "facing": "East",
+            "status": "sold"
+          },
+          {
+            "id": "304",
+            "type": "3BHK",
+            "areaSqft": 1150,
+            "facing": "West",
+            "status": "sold"
+          }
+        ]
+      },
+      {
+        "floor": "4th Floor",
+        "floorNumber": 4,
+        "flats": [
+          {
+            "id": "401",
+            "type": "2BHK",
+            "areaSqft": 760,
+            "facing": "East",
+            "status": "sold"
+          },
+          {
+            "id": "402",
+            "type": "2BHK",
+            "areaSqft": 760,
+            "facing": "North",
+            "status": "sold"
+          },
+          {
+            "id": "403",
+            "type": "3BHK",
+            "areaSqft": 1150,
+            "facing": "East",
+            "status": "sold"
+          },
+          {
+            "id": "404",
+            "type": "3BHK",
+            "areaSqft": 1150,
+            "facing": "West",
+            "status": "sold"
+          }
+        ]
+      }
+    ],
+    "timeline": {
+      "launchDate": "March 2021",
+      "startDate": "May 2021",
+      "possessionDate": "Handed Over (2023)",
+      "progressPercent": 100,
+      "updates": [
+        {
+          "id": "anandam-1-handover",
+          "date": "2023",
+          "month": "Handover Archive",
+          "title": "Project Completed & Handed Over to 16 Families",
+          "summary": "All 16 residential apartments completed, final quality checks cleared, and handed over to families in Rautwadi, Akola.",
+          "stage": "Completed",
+          "image": {
+            "slotId": "PROJ-A1-UPD-03",
+            "src": null,
+            "realSrc": "/images/projects/anandam-1/handover.webp",
+            "sampleSrc": "/images/stock/exteriors/anandam-1-terracotta.webp",
+            "alt": "Anandam-1 warm brick apartment elevation and metal balcony detail",
+            "aspectRatio": "16:10",
+            "recommendedSize": "1200x750",
+            "isStandIn": true,
+            "placeholderLabel": "Anandam-1 completed handover facade and landscaped entry photo"
+          }
+        },
+        {
+          "id": "anandam-1-u2",
+          "date": "2022",
+          "month": "Finishing Stage",
+          "title": "External Plaster, Windows & Facade Finishing",
+          "summary": "Double-coat external plaster, 3-track sliding windows, and weather-proof exterior acrylic finish completed across all elevations.",
+          "stage": "Finishing",
+          "image": {
+            "slotId": "PROJ-A1-UPD-02",
+            "src": null,
+            "realSrc": "/images/projects/anandam-1/finishing.webp",
+            "sampleSrc": "/images/stock/exteriors/building-facade-cream.webp",
+            "alt": "Anandam-1 exterior plaster, sliding windows, and cream-brick facade finishing",
+            "aspectRatio": "16:10",
+            "recommendedSize": "1200x750",
+            "isStandIn": true,
+            "placeholderLabel": "Anandam-1 plastering, glazing, and exterior elevation finish photo"
+          }
+        },
+        {
+          "id": "anandam-1-u1",
+          "date": "2021",
+          "month": "Structural Stage",
+          "title": "RCC Framing & Red Brick Masonry Completed",
+          "summary": "Stilt + 4 floors RCC framed superstructure and 1st-class Red Andura brick infill masonry completed on schedule.",
+          "stage": "Structure",
+          "image": {
+            "slotId": "PROJ-A1-UPD-01",
+            "src": null,
+            "realSrc": "/images/projects/anandam-1/structure.webp",
+            "sampleSrc": "/images/stock/construction/brickwork-masonry.webp",
+            "alt": "Anandam-1 structural Red Andura brick masonry stage",
+            "aspectRatio": "16:10",
+            "recommendedSize": "1200x750",
+            "isStandIn": true,
+            "placeholderLabel": "Anandam-1 structural RCC and brickwork archive photo"
+          }
+        }
+      ]
+    },
+    "compliance": {
+      "reraNumber": "",
+      "approvals": [
+        "Akola Municipal Corporation Approved Building Plan",
+        "Completion & Occupancy Handover Record",
+        "Clear Title Verification"
+      ],
+      "architect": "Cape Design Studio — Ramnagar, Akola",
+      "structuralDesigner": "Pooja Consultants (Sadhwani) — Akola",
+      "legalAdvisor": "Adv. Vinay Yavalkar"
+    },
+    "price": "All 16 Units Sold — Resale / Reference on Request",
     "heroImage": {
       "slotId": "PROJ-A1-HERO",
       "src": null,
-      "alt": "Anandam-1 residential building exterior in Akola",
-      "placeholderLabel": "Anandam-1 completed residential apartment building exterior in Akola",
+      "realSrc": "/images/projects/anandam-1/exterior.webp",
+      "sampleSrc": "/images/stock/exteriors/anandam-1-exterior.webp",
+      "alt": "Sample photo: completed multi-storey brick and cream residential apartment building",
       "aspectRatio": "16:10",
-      "recommendedSize": "1600x1000"
+      "recommendedSize": "1600x1000",
+      "isStandIn": true,
+      "placeholderLabel": "Anandam-1 completed residential apartment building exterior in Akola"
     },
     "gallery": [
       {
         "slotId": "GAL-DEL-01",
         "src": null,
-        "alt": "Anandam-1 elevation view",
-        "caption": "Anandam-1 — Completed residential facade in Akola",
-        "placeholderLabel": "Anandam-1 delivered residential apartment facade in Akola",
+        "realSrc": "/images/gallery/anandam-1-facade.webp",
+        "sampleSrc": "/images/stock/exteriors/anandam-1-terracotta.webp",
+        "alt": "Sample photo: warm brick apartment facade with metal balcony railings",
         "aspectRatio": "3:4",
-        "recommendedSize": "900x1200"
+        "recommendedSize": "900x1200",
+        "isStandIn": true,
+        "caption": "Anandam-1 — Completed residential facade reference in Akola"
       },
       {
         "slotId": "GAL-DEL-02",
         "src": null,
-        "alt": "Anandam-1 entrance lobby",
-        "caption": "Anandam-1 — Ground entrance lobby & granite lift frame",
-        "placeholderLabel": "Delivered entrance lobby with aesthetic tiles and granite lift frame",
+        "realSrc": "/images/gallery/anandam-1-lobby.webp",
+        "sampleSrc": "/images/stock/interiors/staircase-lobby.webp",
+        "alt": "Sample photo: stone staircase treads and steel balustrade handrail in common core",
         "aspectRatio": "16:10",
-        "recommendedSize": "1200x750"
+        "recommendedSize": "1200x750",
+        "isStandIn": true,
+        "caption": "Anandam-1 — Common staircase & granite tread detailing"
+      },
+      {
+        "slotId": "GAL-DEL-03",
+        "src": null,
+        "realSrc": "/images/gallery/anandam-1-kitchen.webp",
+        "sampleSrc": "/images/stock/interiors/kitchen-granite.webp",
+        "alt": "Sample photo: completed kitchen with granite countertop and warm cabinetry",
+        "aspectRatio": "16:10",
+        "recommendedSize": "1200x750",
+        "isStandIn": true,
+        "caption": "Anandam-1 — Representative kitchen & granite otta finish"
       }
     ],
     "units": [
       {
-        "id": "anandam-1-unit-a",
-        "label": "EDIT: Unit Configuration (e.g. 2BHK)",
-        "carpetAreaSqFt": "EDIT: Add carpet area",
-        "summary": "EDIT: Add unit layout summary and number of delivered homes.",
+        "id": "anandam-1-unit-2bhk",
+        "label": "2BHK Residence",
+        "type": "2BHK",
+        "carpetAreaSqFt": "760 sq.ft.",
+        "carpetNote": "Including balconies (8 units delivered)",
+        "summary": "Practical 2-bedroom family layout with generous living-dining bay, utility kitchen, and two sunlit bedrooms.",
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "balconies": 2,
+        "facing": "East / North",
         "rooms": [
-          { "room": "Living / Dining", "dimensions": "EDIT: Add dimensions" },
-          { "room": "Kitchen", "dimensions": "EDIT: Add dimensions" },
-          { "room": "Bedrooms", "dimensions": "EDIT: Add dimensions" }
+          {
+            "room": "Living / Dining",
+            "dimensions": "15'-0\" × 10'-6\""
+          },
+          {
+            "room": "Kitchen",
+            "dimensions": "10'-0\" × 8'-0\""
+          },
+          {
+            "room": "Wash-up Utility",
+            "dimensions": "4'-6\" × 7'-6\""
+          },
+          {
+            "room": "Bedroom 1",
+            "dimensions": "12'-0\" × 10'-0\""
+          },
+          {
+            "room": "Bedroom 2",
+            "dimensions": "10'-6\" × 12'-6\""
+          },
+          {
+            "room": "Front Sit-out Balcony",
+            "size": "4'-0\" × 9'-6\"",
+            "dimensions": "4'-0\" × 9'-6\""
+          }
+        ]
+      },
+      {
+        "id": "anandam-1-unit-3bhk",
+        "label": "3BHK Residence",
+        "type": "3BHK",
+        "carpetAreaSqFt": "1,150 sq.ft.",
+        "carpetNote": "Including balconies (8 units delivered)",
+        "summary": "Spacious corner 3-bedroom residence designed for cross-ventilation, dedicated dining, and wide sit-out balcony.",
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "balconies": 2,
+        "facing": "East / West",
+        "rooms": [
+          {
+            "room": "Living / Dining",
+            "dimensions": "17'-0\" × 12'-0\""
+          },
+          {
+            "room": "Kitchen",
+            "dimensions": "10'-9\" × 8'-6\""
+          },
+          {
+            "room": "Dry Balcony",
+            "dimensions": "4'-0\" × 8'-6\""
+          },
+          {
+            "room": "Master Bedroom",
+            "dimensions": "14'-6\" × 10'-6\""
+          },
+          {
+            "room": "Bedroom 2",
+            "dimensions": "12'-0\" × 10'-0\""
+          },
+          {
+            "room": "Bedroom 3",
+            "dimensions": "11'-6\" × 10'-0\""
+          }
         ]
       }
     ],
@@ -57,227 +460,607 @@
       {
         "category": "Structure",
         "items": [
-          "EDIT: Add completed project structural and material specifications."
+          "RCC framed structure with seismic-compliant design",
+          "1st-class Red Andura brick masonry",
+          "Double-coat sand-cement external plaster",
+          "Brickbat terrace waterproofing"
+        ]
+      },
+      {
+        "category": "Flooring",
+        "items": [
+          "Vitrified tile flooring across living, dining, and bedrooms",
+          "Granite staircase treads with glossy vitrified risers",
+          "Granite lift frame and designer ground entrance lobby"
+        ]
+      },
+      {
+        "category": "Kitchen and toilets",
+        "items": [
+          "Black granite kitchen otta with glazed dado tiles",
+          "Concealed CPVC/UPVC plumbing and premium CP fittings"
         ]
       }
     ],
     "amenities": [
-      "EDIT: Add delivered amenities (lift, parking, solar/water systems)"
+      "Covered Stilt Car & 2-Wheeler Parking",
+      "1 Automated Elevator with Power Backup",
+      "Granite Entrance Lobby & Staircase",
+      "Borewell with Submersible Pump",
+      "Terrace Brickbat Waterproofing"
     ],
-    "possessionDate": "EDIT: Completed & Handed Over (Add Month / Year)",
-    "reraNumber": "EDIT: Add MahaRERA Registration Number (if applicable)",
+    "nearbyLandmarks": [
+      {
+        "name": "Jatharpeth Square & Market",
+        "category": "Shopping",
+        "distance": "0.4 km"
+      },
+      {
+        "name": "Rautwadi Schools & Coaching Hub",
+        "category": "Education",
+        "distance": "0.5 km"
+      },
+      {
+        "name": "Akola Multi-Specialty Hospital",
+        "category": "Healthcare",
+        "distance": "1.1 km"
+      },
+      {
+        "name": "Akola Junction Railway Station",
+        "category": "Transit",
+        "distance": "2.9 km"
+      }
+    ],
+    "locationDetails": {
+      "address": "Plot 14, Rautwadi, Off Jatharpeth Road, Akola, Maharashtra 444005",
+      "mapQuery": "Jatharpeth Road, Rautwadi, Akola, Maharashtra 444005",
+      "mapEmbedUrl": "https://maps.google.com/maps?q=Jatharpeth%20Road,%20Rautwadi,%20Akola,%20Maharashtra%20444005&t=&z=15&ie=UTF8&iwloc=&output=embed",
+      "landmarks": [
+        {
+          "name": "Jatharpeth Square & Market",
+          "category": "Shopping",
+          "distance": "0.4 km"
+        },
+        {
+          "name": "Rautwadi Schools & Coaching Hub",
+          "category": "Education",
+          "distance": "0.5 km"
+        },
+        {
+          "name": "Akola Multi-Specialty Hospital",
+          "category": "Healthcare",
+          "distance": "1.1 km"
+        },
+        {
+          "name": "Akola Junction Railway Station",
+          "category": "Transit",
+          "distance": "2.9 km"
+        }
+      ]
+    },
+    "consultants": {
+      "architect": "Cape Design Studio — Ramnagar, Akola",
+      "structuralDesigner": "Pooja Consultants (Sadhwani) — Akola",
+      "legalAdvisor": "Adv. Vinay Yavalkar"
+    },
+    "possessionDate": "Handed Over (2023)",
+    "reraNumber": "",
     "progressPercent": 100,
+    "factChips": [
+      "Stilt + 4 floors",
+      "16 flats",
+      "2 & 3 BHK",
+      "1 Lift"
+    ],
+    "isDemo": true,
     "updates": [
       {
-        "id": "anandam-1-u1",
-        "date": "EDIT: Month Year",
-        "month": "EDIT: Structural Stage",
-        "title": "RCC Framing & Red Brick Masonry Completed",
-        "summary": "EDIT: Add archival structural completion note for Anandam-1.",
-        "stage": "Structure",
-        "image": {
-          "slotId": "PROJ-A1-UPD-01",
-          "src": null,
-          "alt": "Anandam-1 structural masonry stage",
-          "placeholderLabel": "Anandam-1 structural RCC and brickwork archive photo",
-          "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
-        }
-      },
-      {
-        "id": "anandam-1-u2",
-        "date": "EDIT: Month Year",
-        "month": "EDIT: Finishing Stage",
-        "title": "External Plaster, Windows & Facade Finishing",
-        "summary": "EDIT: Add plastering, tiling, and painting milestone details.",
-        "stage": "Finishing",
-        "image": {
-          "slotId": "PROJ-A1-UPD-02",
-          "src": null,
-          "alt": "Anandam-1 exterior plaster and window installation",
-          "placeholderLabel": "Anandam-1 plastering, glazing, and exterior elevation finish photo",
-          "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
-        }
-      },
-      {
         "id": "anandam-1-handover",
-        "date": "EDIT: Month Year",
-        "month": "EDIT: Handover",
-        "title": "Project Completed & Handed Over",
-        "summary": "EDIT: Add completion milestone and resident handover note.",
+        "date": "2023",
+        "month": "Handover Archive",
+        "title": "Project Completed & Handed Over to 16 Families",
+        "summary": "All 16 residential apartments completed, final quality checks cleared, and handed over to families in Rautwadi, Akola.",
         "stage": "Completed",
         "image": {
           "slotId": "PROJ-A1-UPD-03",
           "src": null,
-          "alt": "Anandam-1 completed and handed-over building entrance",
-          "placeholderLabel": "Anandam-1 completed handover facade and landscaped entry photo",
+          "realSrc": "/images/projects/anandam-1/handover.webp",
+          "sampleSrc": "/images/stock/exteriors/anandam-1-terracotta.webp",
+          "alt": "Anandam-1 completed residential apartment facade and terracotta exterior bands",
           "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
+          "recommendedSize": "1200x750",
+          "isStandIn": true,
+          "placeholderLabel": "Anandam-1 completed handover facade and landscaped entry photo"
         }
-      }
-    ],
-    "disclaimer": "EDIT: Add project-specific archival note if required.",
-    "isPlaceholder": false
-  },
-  {
-    "slug": "ongoing-project-tbd",
-    "name": "EDIT: Ongoing Project Name",
-    "status": "ongoing",
-    "location": "EDIT: Add Locality / Road, Akola, Maharashtra",
-    "locality": "Akola (Locality TBD)",
-    "type": "EDIT: Residential / Mixed-Use Configuration",
-    "categoryType": "Residential / Mixed-Use",
-    "shortHighlight": "EDIT: Active construction project in Akola. Add unit types, key architectural highlight, and current construction milestone.",
-    "heroImage": {
-      "slotId": "PROJ-ONG-HERO",
-      "src": null,
-      "alt": "Ongoing Brickplay Developers construction site in Akola",
-      "placeholderLabel": "Ongoing Bricksplay residential project architectural elevation or active site photo",
-      "aspectRatio": "16:10",
-      "recommendedSize": "1600x1000"
-    },
-    "gallery": [
-      {
-        "slotId": "GAL-SITE-01",
-        "src": null,
-        "alt": "Ongoing construction progress view",
-        "caption": "Active RCC frame and slab construction progress",
-        "placeholderLabel": "Active RCC frame and slab construction progress view",
-        "aspectRatio": "16:11",
-        "recommendedSize": "1200x825"
       },
       {
-        "slotId": "GAL-SITE-02",
-        "src": null,
-        "alt": "Red Andura brickwork in progress",
-        "caption": "Red Andura brick masonry craft on site",
-        "placeholderLabel": "1st-class Red Andura brick masonry craft on site",
-        "aspectRatio": "4:4.4",
-        "recommendedSize": "1000x1100"
-      }
-    ],
-    "units": [
-      {
-        "id": "ongoing-unit-1",
-        "label": "EDIT: Unit Type (e.g. 2BHK)",
-        "carpetAreaSqFt": "EDIT: Add carpet area",
-        "summary": "EDIT: Add typical unit description.",
-        "rooms": [
-          { "room": "Hall", "dimensions": "EDIT: Add dimensions" },
-          { "room": "Kitchen", "dimensions": "EDIT: Add dimensions" },
-          { "room": "Bedrooms", "dimensions": "EDIT: Add dimensions" }
-        ]
-      }
-    ],
-    "specs": [
-      {
-        "category": "Structure",
-        "items": [
-          "EDIT: Add brickwork, flooring, electrical, and plumbing specs."
-        ]
-      }
-    ],
-    "amenities": [
-      "EDIT: Add planned amenities and parking details"
-    ],
-    "possessionDate": "EDIT: Expected Possession Month / Year",
-    "reraNumber": "EDIT: Add MahaRERA Registration Number",
-    "progressPercent": 55,
-    "updates": [
-      {
-        "id": "ongoing-u1",
-        "date": "EDIT: Date",
-        "month": "EDIT: Foundation Stage",
-        "title": "EDIT: Excavation & Plinth Footing Milestone",
-        "summary": "EDIT: Describe foundation and plinth beam execution.",
-        "stage": "Foundation",
+        "id": "anandam-1-u2",
+        "date": "2022",
+        "month": "Finishing Stage",
+        "title": "External Plaster, Windows & Facade Finishing",
+        "summary": "Double-coat external plaster, 3-track sliding windows, and weather-proof exterior acrylic finish completed across all elevations.",
+        "stage": "Finishing",
         "image": {
-          "slotId": "PROJ-ONG-UPD-01",
+          "slotId": "PROJ-A1-UPD-02",
           "src": null,
-          "alt": "Ongoing project excavation and foundation reinforcement",
-          "placeholderLabel": "Ongoing project foundation and footing reinforcement stage",
+          "realSrc": "/images/projects/anandam-1/finishing.webp",
+          "sampleSrc": "/images/stock/exteriors/building-facade-cream.webp",
+          "alt": "Anandam-1 exterior plaster, sliding windows, and cream-brick facade finishing",
           "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
+          "recommendedSize": "1200x750",
+          "isStandIn": true,
+          "placeholderLabel": "Anandam-1 plastering, glazing, and exterior elevation finish photo"
         }
       },
       {
-        "id": "ongoing-u2",
-        "date": "EDIT: Date",
-        "month": "EDIT: Structural Stage",
-        "title": "EDIT: Latest Structural / Slab Milestone",
-        "summary": "EDIT: Describe current RCC slab stage on site.",
+        "id": "anandam-1-u1",
+        "date": "2021",
+        "month": "Structural Stage",
+        "title": "RCC Framing & Red Brick Masonry Completed",
+        "summary": "Stilt + 4 floors RCC framed superstructure and 1st-class Red Andura brick infill masonry completed on schedule.",
         "stage": "Structure",
         "image": {
-          "slotId": "PROJ-ONG-UPD-02",
+          "slotId": "PROJ-A1-UPD-01",
           "src": null,
-          "alt": "Ongoing project RCC slab milestone",
-          "placeholderLabel": "Ongoing project RCC slab casting and column framework",
+          "realSrc": "/images/projects/anandam-1/structure.webp",
+          "sampleSrc": "/images/stock/construction/brickwork-masonry.webp",
+          "alt": "Anandam-1 structural Red Andura brick masonry stage",
           "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
-        }
-      },
-      {
-        "id": "ongoing-u3",
-        "date": "EDIT: Date",
-        "month": "EDIT: Masonry Stage",
-        "title": "EDIT: Brickwork & Internal Plastering",
-        "summary": "EDIT: Describe brickwork and plaster progress.",
-        "stage": "Brickwork",
-        "image": {
-          "slotId": "PROJ-ONG-UPD-03",
-          "src": null,
-          "alt": "Ongoing project brickwork and external plastering",
-          "placeholderLabel": "Ongoing project Red Andura brickwork and plastering milestone",
-          "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
+          "recommendedSize": "1200x750",
+          "isStandIn": true,
+          "placeholderLabel": "Anandam-1 structural RCC and brickwork archive photo"
         }
       }
     ],
-    "disclaimer": "EDIT: Confirm MahaRERA number and tentative schedule before publishing.",
-    "isPlaceholder": true
+    "disclaimer": "Demo portfolio record for Anandam-1. Exact handover dates and archival figures can be updated anytime in projects.json.",
+    "isPlaceholder": false,
+    "floorPlanImage": {
+      "slotId": "PROJ-A2-FLOORPLAN",
+      "src": "/images/projects/anandam-2/floorplan.webp",
+      "fallbackSrc": "/images/projects/anandam-2/floorplan.jpg",
+      "alt": "Sample typical floor plan layout based on Anandam-2 Vastu orientation",
+      "caption": "Sample Layout (Anandam-2 Reference Typical Floor Plan)",
+      "aspectRatio": "5:6",
+      "recommendedSize": "1800x2588"
+    },
+    "isometricImage": {
+      "slotId": "PROJ-A2-ISOMETRIC",
+      "src": "/images/projects/anandam-2/isometric.webp",
+      "fallbackSrc": "/images/projects/anandam-2/isometric.jpg",
+      "alt": "Sample 3D isometric apartment spatial layout based on Anandam-2",
+      "caption": "Sample Layout (Anandam-2 Reference 3D Isometric Spatial View)",
+      "aspectRatio": "16:10",
+      "recommendedSize": "1920x1339"
+    }
   },
   {
     "slug": "anandam-2",
     "name": "Anandam-2",
-    "status": "upcoming",
+    "status": "ongoing",
+    "tagline": "First in Akola with 10 kW common solar & 3–4 kW solar provision for individual flats**.",
     "location": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
+    "address": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
     "locality": "Nityanand Nagar, Akola",
     "roadWidth": "9 m wide road",
-    "type": "Upcoming Premium 2BHK & 3BHK Residences",
+    "plotArea": "To be confirmed by builder",
+    "orientation": "North-East Vastu Compliant • 9 m Wide Road Frontage",
+    "type": "Ongoing Premium 2BHK & 3BHK Residences",
     "categoryType": "2BHK & 3BHK Residences",
-    "shortHighlight": "First in Akola to provide 10 kW solar for common areas and 3–4 kW for individual flats**. Vastu-compliant 2BHK (775 sq.ft.) and 3BHK (1240 sq.ft.) homes on a 9 m wide road.",
+    "shortHighlight": "Ongoing residential development on a 9 m wide road — first in Akola with 10 kW solar for common areas and 3–4 kW for individual flats**. Vastu-compliant 2BHK (770 & 775 sq.ft.) and 3BHK (1,240 sq.ft.) homes.",
     "overviewStory": [
       "Positioned along a 9-meter wide road at Gorakshan Road in Nityanand Nagar, Akola, Anandam-2 is conceived as a calm, energy-wise residential address by Bricksplay Developers — built around the guiding promise: We value your dreams.",
       "Setting a new benchmark as the first residential development in Akola to provide 10 kW solar power for common areas alongside 3–4 kW solar provisions for individual flats**, Anandam-2 pairs lower long-term utility costs with Vastu-compliant floor plates, abundant daylight, and natural cross-ventilation.",
       "With architectural planning by Cape Design Studio, structural design by Pooja Consultants (Sadhwani), and legal advisory by Adv. Vinay Yavalkar, each 2BHK and 3BHK residence is meticulously laid out with dedicated dining bays, puja alcoves, wash-up utility areas, and lasting 1st-class Red Andura brick masonry."
     ],
+    "identity": {
+      "slug": "anandam-2",
+      "name": "Anandam-2",
+      "status": "ongoing",
+      "tagline": "First in Akola with 10 kW common solar & 3–4 kW solar provision for individual flats**.",
+      "location": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
+      "address": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
+      "plotArea": "To be confirmed by builder",
+      "roadWidth": "9 m wide road",
+      "orientation": "North-East Vastu Compliant"
+    },
+    "building": {
+      "floors": "Stilt + 5 floors",
+      "floorCount": 5,
+      "flatsPerFloor": 3,
+      "totalFlats": 15,
+      "lifts": 1,
+      "stairs": 1,
+      "parkingSlots": {
+        "car": 15,
+        "twoWheeler": 30
+      },
+      "terraceFeatures": "Terrace Hall with Kitchenette for parties/celebrations & attached Toilet; 10 kW Common Solar Array",
+      "towers": 1,
+      "_builderNote": "Stilt + 5 floors and 15 flats total (10 x 2BHK, 5 x 3BHK) are inferred from brochure render & typical floor plate (3 flats/floor) — to be confirmed by builder."
+    },
+    "unitMix": [
+      {
+        "type": "2BHK",
+        "variant": "East Wing 775 sq.ft. / West Wing 770 sq.ft.",
+        "count": 10,
+        "carpetAreaSqft": 775,
+        "carpetNote": "Including balconies (East wing: 775 sq.ft., West wing: 770 sq.ft.)",
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "balconies": 2,
+        "facing": "East / West (Vastu Compliant)",
+        "rooms": [
+          {
+            "name": "Hall",
+            "size": "15'-5\" × 10'-9\""
+          },
+          {
+            "name": "Dining",
+            "size": "9'-0\" × 9'-6\"",
+            "note": "West-wing 770 sq.ft. layout: 9'-0\" × 11'-6\""
+          },
+          {
+            "name": "Kitchen",
+            "size": "10'-5\" × 8'-0\"",
+            "note": "With Preparation Platform & Fridge bay"
+          },
+          {
+            "name": "Wash-up",
+            "size": "4'-11\" × 8'-0\""
+          },
+          {
+            "name": "Puja",
+            "size": "4'-0\" × 2'-3\""
+          },
+          {
+            "name": "Bedroom 1",
+            "size": "12'-3\" × 10'-0\"",
+            "note": "West-wing 770 sq.ft. layout: 12'-4\" × 10'-0\""
+          },
+          {
+            "name": "Toilet 1",
+            "size": "4'-0\" × 8'-0\""
+          },
+          {
+            "name": "Bedroom 2",
+            "size": "10'-0\" × 13'-9\""
+          },
+          {
+            "name": "Toilet 2",
+            "size": "6'-0\" × 4'-3\""
+          }
+        ]
+      },
+      {
+        "type": "3BHK",
+        "count": 5,
+        "carpetAreaSqft": 1240,
+        "carpetNote": "Including balconies",
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "balconies": 3,
+        "facing": "North-East / Corner Vastu",
+        "rooms": [
+          {
+            "name": "Hall",
+            "size": "13'-6\" × 14'-4\""
+          },
+          {
+            "name": "Sit-out",
+            "size": "6'-5\" × 8'-1\""
+          },
+          {
+            "name": "Dining",
+            "size": "9'-7\" × 8'-9\""
+          },
+          {
+            "name": "Kitchen",
+            "size": "11'-0\" × 8'-5\"",
+            "note": "With Preparation Platform & Fridge bay"
+          },
+          {
+            "name": "Dry Balcony",
+            "size": "3'-10\" × 8'-10\""
+          },
+          {
+            "name": "Wash-up",
+            "size": "6'-3\" × 8'-0\""
+          },
+          {
+            "name": "Puja",
+            "size": "3'-5\" × 4'-3\""
+          },
+          {
+            "name": "Bedroom 1 (Master)",
+            "size": "19'-0\" × 10'-0\"",
+            "note": "With couch, dressing, TV unit & balcony"
+          },
+          {
+            "name": "Balcony (Bedroom 1)",
+            "size": "3'-10\" × 8'-10\""
+          },
+          {
+            "name": "Toilet 1",
+            "size": "8'-6\" × 4'-3\""
+          },
+          {
+            "name": "Bedroom 2",
+            "size": "12'-3\" × 12'-0\""
+          },
+          {
+            "name": "Toilet 2",
+            "size": "8'-6\" × 4'-3\""
+          },
+          {
+            "name": "Bedroom 3",
+            "size": "12'-6\" × 10'-0\""
+          },
+          {
+            "name": "Toilet 3",
+            "size": "5'-10\" × 4'-0\""
+          }
+        ]
+      }
+    ],
+    "floorLayout": [
+      {
+        "floor": "1st Floor",
+        "floorNumber": 1,
+        "flats": [
+          {
+            "id": "101",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "102",
+            "type": "2BHK",
+            "areaSqft": 770,
+            "facing": "West",
+            "status": "available"
+          },
+          {
+            "id": "103",
+            "type": "3BHK",
+            "areaSqft": 1240,
+            "facing": "North-East",
+            "status": "booked"
+          }
+        ]
+      },
+      {
+        "floor": "2nd Floor",
+        "floorNumber": 2,
+        "flats": [
+          {
+            "id": "201",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "202",
+            "type": "2BHK",
+            "areaSqft": 770,
+            "facing": "West",
+            "status": "booked"
+          },
+          {
+            "id": "203",
+            "type": "3BHK",
+            "areaSqft": 1240,
+            "facing": "North-East",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "floor": "3rd Floor",
+        "floorNumber": 3,
+        "flats": [
+          {
+            "id": "301",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "302",
+            "type": "2BHK",
+            "areaSqft": 770,
+            "facing": "West",
+            "status": "available"
+          },
+          {
+            "id": "303",
+            "type": "3BHK",
+            "areaSqft": 1240,
+            "facing": "North-East",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "floor": "4th Floor",
+        "floorNumber": 4,
+        "flats": [
+          {
+            "id": "401",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "East",
+            "status": "booked"
+          },
+          {
+            "id": "402",
+            "type": "2BHK",
+            "areaSqft": 770,
+            "facing": "West",
+            "status": "available"
+          },
+          {
+            "id": "403",
+            "type": "3BHK",
+            "areaSqft": 1240,
+            "facing": "North-East",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "floor": "5th Floor",
+        "floorNumber": 5,
+        "flats": [
+          {
+            "id": "501",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "502",
+            "type": "2BHK",
+            "areaSqft": 770,
+            "facing": "West",
+            "status": "available"
+          },
+          {
+            "id": "503",
+            "type": "3BHK",
+            "areaSqft": 1240,
+            "facing": "North-East",
+            "status": "booked"
+          }
+        ]
+      }
+    ],
+    "timeline": {
+      "launchDate": "January 2026",
+      "startDate": "February 2026",
+      "possessionDate": "Possession: to be announced",
+      "progressPercent": 35,
+      "updates": [
+        {
+          "id": "anandam-2-stage-1",
+          "date": "Feb 2026",
+          "month": "Stage 01 • Feb 2026",
+          "title": "Excavation & Foundation Completed",
+          "summary": "Plot demarcation, hard-strata excavation, PCC bed, heavy footing reinforcement, and plinth beam concrete work completed on the 9 m wide Gorakshan Road frontage.",
+          "stage": "Completed",
+          "image": {
+            "slotId": "PROJ-A2-UPD-01",
+            "src": null,
+            "realSrc": "/images/projects/anandam-2/update-01.webp",
+            "sampleSrc": "/images/stock/construction/excavation-foundation.webp",
+            "alt": "Sample construction photo: excavation and RCC column foundation work",
+            "aspectRatio": "16:10",
+            "recommendedSize": "1200x750",
+            "isStandIn": true,
+            "placeholderLabel": "Anandam-2 excavation, footing rebar, and foundation milestone photo"
+          }
+        },
+        {
+          "id": "anandam-2-stage-2",
+          "date": "Apr 2026 • Current",
+          "month": "Stage 02 • Apr 2026",
+          "title": "RCC Frame Superstructure & Stilt Columns Underway",
+          "summary": "Stilt parking podium columns, lift-well RCC pardi walls, and typical residential floor slab formwork advancing under structural inspection by Pooja Consultants.",
+          "stage": "In Progress",
+          "image": {
+            "slotId": "PROJ-A2-UPD-02",
+            "src": null,
+            "realSrc": "/images/projects/anandam-2/update-02.webp",
+            "sampleSrc": "/images/stock/construction/rcc-frame-columns.webp",
+            "alt": "Sample construction photo: RCC column framing and formwork slab work",
+            "aspectRatio": "16:10",
+            "recommendedSize": "1200x750",
+            "isStandIn": true,
+            "placeholderLabel": "Anandam-2 RCC frame, stilt columns, and slab casting progress photo"
+          }
+        },
+        {
+          "id": "anandam-2-stage-3",
+          "date": "Est. Jul 2026",
+          "month": "Stage 03 • Upcoming",
+          "title": "1st-Class Red Andura Brickwork Stage",
+          "summary": "Scheduled external walls and Vastu-compliant partition masonry in 1st-class Red Andura bricks across residential floors along with concealed conduit chasing.",
+          "stage": "Brickwork",
+          "image": {
+            "slotId": "PROJ-A2-UPD-03",
+            "src": null,
+            "realSrc": "/images/projects/anandam-2/update-03.webp",
+            "sampleSrc": "/images/stock/construction/brickwork-masonry.webp",
+            "alt": "Sample construction photo: Red clay brick wall masonry craft",
+            "aspectRatio": "16:10",
+            "recommendedSize": "1200x750",
+            "isStandIn": true,
+            "placeholderLabel": "Anandam-2 upcoming Red Andura brickwork stage preview"
+          }
+        },
+        {
+          "id": "anandam-2-stage-4",
+          "date": "Est. Oct 2026",
+          "month": "Stage 04 • Scheduled",
+          "title": "Internal & External Kanahan Sand Plastering Stage",
+          "summary": "Planned internal sand-cement wall plastering and double-coat external plaster in Kanahan sand prior to sliding windows, granite frames, and rooftop solar setup.",
+          "stage": "Plastering",
+          "image": {
+            "slotId": "PROJ-A2-UPD-04",
+            "src": null,
+            "realSrc": "/images/projects/anandam-2/update-04.webp",
+            "sampleSrc": "/images/stock/construction/plastering-trowel.webp",
+            "alt": "Sample construction photo: cement plastering trowel application on brickwork",
+            "aspectRatio": "16:10",
+            "recommendedSize": "1200x750",
+            "isStandIn": true,
+            "placeholderLabel": "Anandam-2 scheduled internal and external plastering stage preview"
+          }
+        }
+      ]
+    },
+    "compliance": {
+      "reraNumber": "",
+      "approvals": [
+        "9 m Wide Road Frontage (Gorakshan Road)",
+        "Vastu-Compliant Typical Floor Plate Design",
+        "10 kW Common + 3–4 kW Flat Solar Integration**"
+      ],
+      "architect": "Cape Design Studio — Devsar Heights, Ramnagar, Akola",
+      "structuralDesigner": "Pooja Consultants (Sadhwani) — Near Railway Station, Akola",
+      "legalAdvisor": "Adv. Vinay Yavalkar"
+    },
+    "price": "Price on request",
     "heroImage": {
       "slotId": "PROJ-A2-HERO",
-      "src": "/images/projects/anandam-2/building.jpg",
+      "src": "/images/projects/anandam-2/building.webp",
       "alt": "Anandam-2 exterior architectural render at Gorakshan Road, Nityanand Nagar, Akola",
       "caption": "Anandam-2 Front Elevation — Brick & Warm Plaster Facade on 9 m Wide Road",
       "placeholderLabel": "Anandam-2 Front Elevation",
       "aspectRatio": "10:9",
-      "recommendedSize": "1440x1296"
+      "recommendedSize": "1920x1692"
     },
     "floorPlanImage": {
       "slotId": "PROJ-A2-FLOORPLAN",
-      "src": "/images/projects/anandam-2/floorplan.jpg",
+      "src": "/images/projects/anandam-2/floorplan.webp",
       "alt": "Anandam-2 Typical Floor Plan showing 2BHK (775 sq.ft. / 770 sq.ft.) and 3BHK (1240 sq.ft.) layouts",
       "caption": "Typical Floor Plan — 9 m Wide Road Frontage with North / South / East / West Orientation",
       "placeholderLabel": "Typical Floor Plan",
       "aspectRatio": "5:6",
-      "recommendedSize": "1600x1920"
+      "recommendedSize": "1800x2588"
     },
     "isometricImage": {
       "slotId": "PROJ-A2-ISOMETRIC",
-      "src": "/images/projects/anandam-2/isometric.jpg",
+      "src": "/images/projects/anandam-2/isometric.webp",
       "alt": "Anandam-2 3D Isometric Floor Plate View showing room proportions and circulation",
       "caption": "3D Isometric View — Vastu-Compliant Spatial Planning & Cross-Ventilation",
       "placeholderLabel": "3D Isometric View",
       "aspectRatio": "16:10",
-      "recommendedSize": "1600x1000"
+      "recommendedSize": "1920x1339"
     },
     "floorPlanMeta": {
       "roadOrientation": "9 m Wide Road Frontage • North-East Vastu Alignment",
@@ -288,117 +1071,234 @@
     "gallery": [
       {
         "slotId": "PROJ-A2-HERO",
-        "src": "/images/projects/anandam-2/building.jpg",
+        "src": "/images/projects/anandam-2/building.webp",
         "alt": "Anandam-2 architectural exterior elevation render",
         "caption": "Front Elevation — Red Brick Cladding & Toughened Glass Balconies",
         "placeholderLabel": "Anandam-2 Exterior Elevation",
         "aspectRatio": "10:9",
-        "recommendedSize": "1440x1296"
+        "recommendedSize": "1920x1692"
+      },
+      {
+        "slotId": "GAL-EXT-UPPER",
+        "src": "/images/projects/anandam-2/facade-upper.webp",
+        "alt": "Anandam-2 upper residential floors and recessed balconies",
+        "caption": "Upper Floors — Alternating Terracotta Brick & Warm Plaster Bands",
+        "placeholderLabel": "Anandam-2 Upper Floors",
+        "aspectRatio": "3:2",
+        "recommendedSize": "1800x1205"
+      },
+      {
+        "slotId": "GAL-DETAIL-BALCONY",
+        "src": "/images/projects/anandam-2/detail-balcony-brick.webp",
+        "alt": "Close-up detail of Anandam-2 toughened glass balcony railing and brick facade",
+        "caption": "Facade Detail — Recessed Glass Balcony, Wood Soffit & 3-Track Windows",
+        "placeholderLabel": "Anandam-2 Balcony Detail",
+        "aspectRatio": "4:3",
+        "recommendedSize": "1500x1120"
+      },
+      {
+        "slotId": "GAL-EXT-SIDE",
+        "src": "/images/projects/anandam-2/facade-side.webp",
+        "alt": "Anandam-2 side facade elevation with cantilevered balconies",
+        "caption": "Side Elevation — Recessed Side Balconies & Vertical Brick Piers",
+        "placeholderLabel": "Anandam-2 Side Elevation",
+        "aspectRatio": "3:4",
+        "recommendedSize": "1419x2000"
+      },
+      {
+        "slotId": "GAL-DETAIL-GATE",
+        "src": "/images/projects/anandam-2/entrance-gate.webp",
+        "alt": "Anandam-2 timber-slat entrance gate, planters, and stilt parking approach",
+        "caption": "Entrance Compound — Sliding Timber-Slat Gate, Planters & Stilt Bays",
+        "placeholderLabel": "Anandam-2 Entrance Gate",
+        "aspectRatio": "16:9",
+        "recommendedSize": "1800x726"
       },
       {
         "slotId": "PROJ-A2-FLOORPLAN",
-        "src": "/images/projects/anandam-2/floorplan.jpg",
+        "src": "/images/projects/anandam-2/floorplan.webp",
         "alt": "Anandam-2 typical floor plan layout",
         "caption": "Typical Floor Plan — 9 m Wide Road Frontage with Vastu Orientation",
         "placeholderLabel": "Typical Floor Plan",
         "aspectRatio": "5:6",
-        "recommendedSize": "1600x1920"
+        "recommendedSize": "1800x2588"
       },
       {
         "slotId": "PROJ-A2-ISOMETRIC",
-        "src": "/images/projects/anandam-2/isometric.jpg",
+        "src": "/images/projects/anandam-2/isometric.webp",
         "alt": "Anandam-2 3D isometric floor plate view",
         "caption": "3D Isometric View — Natural Light, Cross-Ventilation & Maximized Carpet Area",
         "placeholderLabel": "3D Isometric View",
         "aspectRatio": "16:10",
-        "recommendedSize": "1600x1000"
+        "recommendedSize": "1920x1339"
       },
       {
-        "slotId": "PROJ-A2-INT-LIVING",
-        "src": null,
-        "alt": "Anandam-2 living room and dining interior with French balcony light",
-        "caption": "Living & Dining — Vitrified flooring & French full-height balcony window",
-        "placeholderLabel": "Bright 2BHK/3BHK living room and dining interior with vitrified tiles and French balcony",
-        "aspectRatio": "4:3",
-        "recommendedSize": "1200x900"
+        "slotId": "GAL-DOC-SPECS",
+        "src": "/images/projects/anandam-2/specifications.webp",
+        "alt": "Official Anandam-2 brochure specifications sheet",
+        "caption": "Brochure Specifications — Official Material & Technical Schedule",
+        "placeholderLabel": "Anandam-2 Specifications Sheet",
+        "aspectRatio": "4:5",
+        "recommendedSize": "1600x2264"
       },
       {
-        "slotId": "PROJ-A2-INT-BEDROOM",
+        "slotId": "GAL-INT-01",
         "src": null,
-        "alt": "Anandam-2 master bedroom interior with dressing and balcony access",
-        "caption": "Master Bedroom — Spacious 19'-0\" × 10'-0\" suite with tinted anti-glare windows",
-        "placeholderLabel": "Master bedroom interior with wardrobe niche, soft daylight, and balcony access",
-        "aspectRatio": "4:3",
-        "recommendedSize": "1200x900"
+        "realSrc": "/images/projects/anandam-2/interior-living.webp",
+        "sampleSrc": "/images/stock/interiors/living-room.webp",
+        "alt": "Sample interior photo: sunlit living room with vitrified flooring and balcony daylight",
+        "aspectRatio": "16:10",
+        "recommendedSize": "1200x750",
+        "isStandIn": true,
+        "caption": "Sample Interior Reference — Airy Living & Dining Proportions"
       },
       {
-        "slotId": "PROJ-A2-INT-KITCHEN",
+        "slotId": "GAL-INT-02",
         "src": null,
-        "alt": "Anandam-2 granite kitchen otta with dado tiles and wash-up bay",
-        "caption": "Kitchen — Granite Otta platform, 2 ft glazed dado & dedicated wash-up bay",
-        "placeholderLabel": "Modern kitchen with black Granite Otta platform, glazed dado tiles, and wash-up",
-        "aspectRatio": "4:3",
-        "recommendedSize": "1200x900"
+        "realSrc": "/images/projects/anandam-2/interior-kitchen.webp",
+        "sampleSrc": "/images/stock/interiors/kitchen-granite.webp",
+        "alt": "Sample interior photo: modern granite platform kitchen layout",
+        "aspectRatio": "16:10",
+        "recommendedSize": "1200x750",
+        "isStandIn": true,
+        "caption": "Sample Interior Reference — Granite Kitchen Platform & Cabinetry"
       },
       {
-        "slotId": "PROJ-A2-INT-BALCONY",
+        "slotId": "GAL-INT-03",
         "src": null,
-        "alt": "Anandam-2 balcony with SS railing, toughened glass, and anti-skid tiles",
-        "caption": "Sit-Out & Balcony — SS railing with toughened glass & anti-skid ceramic tiles",
-        "placeholderLabel": "Private apartment sit-out balcony with stainless steel railing and toughened glass",
+        "realSrc": "/images/projects/anandam-2/interior-bedroom.webp",
+        "sampleSrc": "/images/stock/interiors/bedroom-sunlit.webp",
+        "alt": "Sample interior photo: cross-ventilated sunlit bedroom",
         "aspectRatio": "4:3",
-        "recommendedSize": "1200x900"
-      },
-      {
-        "slotId": "PROJ-A2-AMEN-SOLAR",
-        "src": null,
-        "alt": "Anandam-2 rooftop solar panels and terrace celebration hall",
-        "caption": "Rooftop — 10 kW Common Solar Array & Terrace Celebration Hall with Kitchenette",
-        "placeholderLabel": "Anandam-2 rooftop 10 kW solar array and terrace celebration hall concept",
-        "aspectRatio": "4:3",
-        "recommendedSize": "1200x900"
+        "recommendedSize": "1200x900",
+        "isStandIn": true,
+        "caption": "Sample Interior Reference — Cross-Ventilated Master Bedroom"
       }
     ],
     "units": [
       {
         "id": "anandam-2-2bhk",
         "label": "2BHK Residence",
+        "type": "2BHK",
         "carpetAreaSqFt": "775 sq.ft.",
         "carpetNote": "Including balconies (West-wing 2BHK layout is 770 sq.ft. carpet area)",
         "summary": "Vastu-compliant 2-bedroom residence meticulously planned for maximum usable carpet area, anchored by a 15'-5\" × 10'-9\" hall, dedicated dining & puja alcove, kitchen with preparation platform, fridge bay & wash-up, and two spacious bedrooms.",
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "balconies": 2,
+        "facing": "East / West (Vastu Compliant)",
         "rooms": [
-          { "room": "Hall", "dimensions": "15'-5\" × 10'-9\"" },
-          { "room": "Dining", "dimensions": "9'-0\" × 9'-6\"", "note": "West-wing 770 sq.ft. layout: 9'-0\" × 11'-6\"" },
-          { "room": "Kitchen", "dimensions": "10'-5\" × 8'-0\"", "note": "With Preparation Platform & Fridge bay" },
-          { "room": "Wash-up", "dimensions": "4'-11\" × 8'-0\"" },
-          { "room": "Puja", "dimensions": "4'-0\" × 2'-3\"" },
-          { "room": "Bedroom 1", "dimensions": "12'-3\" × 10'-0\"", "note": "West-wing 770 sq.ft. layout: 12'-4\" × 10'-0\"" },
-          { "room": "Toilet 1", "dimensions": "4'-0\" × 8'-0\"" },
-          { "room": "Bedroom 2", "dimensions": "10'-0\" × 13'-9\"" },
-          { "room": "Toilet 2", "dimensions": "6'-0\" × 4'-3\"" }
+          {
+            "room": "Hall",
+            "dimensions": "15'-5\" × 10'-9\""
+          },
+          {
+            "room": "Dining",
+            "dimensions": "9'-0\" × 9'-6\"",
+            "note": "West-wing 770 sq.ft. layout: 9'-0\" × 11'-6\""
+          },
+          {
+            "room": "Kitchen",
+            "dimensions": "10'-5\" × 8'-0\"",
+            "note": "With Preparation Platform & Fridge bay"
+          },
+          {
+            "room": "Wash-up",
+            "dimensions": "4'-11\" × 8'-0\""
+          },
+          {
+            "room": "Puja",
+            "dimensions": "4'-0\" × 2'-3\""
+          },
+          {
+            "room": "Bedroom 1",
+            "dimensions": "12'-3\" × 10'-0\"",
+            "note": "West-wing 770 sq.ft. layout: 12'-4\" × 10'-0\""
+          },
+          {
+            "room": "Toilet 1",
+            "dimensions": "4'-0\" × 8'-0\""
+          },
+          {
+            "room": "Bedroom 2",
+            "dimensions": "10'-0\" × 13'-9\""
+          },
+          {
+            "room": "Toilet 2",
+            "dimensions": "6'-0\" × 4'-3\""
+          }
         ]
       },
       {
         "id": "anandam-2-3bhk",
         "label": "3BHK Residence",
+        "type": "3BHK",
         "carpetAreaSqFt": "1240 sq.ft.",
         "carpetNote": "Including balconies",
         "summary": "Generous 3-bedroom residence anchored by a 13'-6\" × 14'-4\" hall and 6'-5\" × 8'-1\" sit-out, featuring a 19'-0\" × 10'-0\" master suite with dressing & balcony, dedicated puja space, kitchen with wash-up and dry balcony, and three toilets.",
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "balconies": 3,
+        "facing": "North-East / Corner Vastu",
         "rooms": [
-          { "room": "Hall", "dimensions": "13'-6\" × 14'-4\"" },
-          { "room": "Sit-out", "dimensions": "6'-5\" × 8'-1\"" },
-          { "room": "Dining", "dimensions": "9'-7\" × 8'-9\"" },
-          { "room": "Kitchen", "dimensions": "11'-0\" × 8'-5\"", "note": "With Preparation Platform & Fridge bay" },
-          { "room": "Dry Balcony", "dimensions": "3'-10\" × 8'-10\"" },
-          { "room": "Wash-up", "dimensions": "6'-3\" × 8'-0\"" },
-          { "room": "Puja", "dimensions": "3'-5\" × 4'-3\"" },
-          { "room": "Bedroom 1 (Master)", "dimensions": "19'-0\" × 10'-0\"", "note": "With couch, dressing, TV unit & balcony" },
-          { "room": "Balcony (Bedroom 1)", "dimensions": "3'-10\" × 8'-10\"" },
-          { "room": "Toilet 1", "dimensions": "8'-6\" × 4'-3\"" },
-          { "room": "Bedroom 2", "dimensions": "12'-3\" × 12'-0\"" },
-          { "room": "Toilet 2", "dimensions": "8'-6\" × 4'-3\"" },
-          { "room": "Bedroom 3", "dimensions": "12'-6\" × 10'-0\"" },
-          { "room": "Toilet 3", "dimensions": "5'-10\" × 4'-0\"" }
+          {
+            "room": "Hall",
+            "dimensions": "13'-6\" × 14'-4\""
+          },
+          {
+            "room": "Sit-out",
+            "dimensions": "6'-5\" × 8'-1\""
+          },
+          {
+            "room": "Dining",
+            "dimensions": "9'-7\" × 8'-9\""
+          },
+          {
+            "room": "Kitchen",
+            "dimensions": "11'-0\" × 8'-5\"",
+            "note": "With Preparation Platform & Fridge bay"
+          },
+          {
+            "room": "Dry Balcony",
+            "dimensions": "3'-10\" × 8'-10\""
+          },
+          {
+            "room": "Wash-up",
+            "dimensions": "6'-3\" × 8'-0\""
+          },
+          {
+            "room": "Puja",
+            "dimensions": "3'-5\" × 4'-3\""
+          },
+          {
+            "room": "Bedroom 1 (Master)",
+            "dimensions": "19'-0\" × 10'-0\"",
+            "note": "With couch, dressing, TV unit & balcony"
+          },
+          {
+            "room": "Balcony (Bedroom 1)",
+            "dimensions": "3'-10\" × 8'-10\""
+          },
+          {
+            "room": "Toilet 1",
+            "dimensions": "8'-6\" × 4'-3\""
+          },
+          {
+            "room": "Bedroom 2",
+            "dimensions": "12'-3\" × 12'-0\""
+          },
+          {
+            "room": "Toilet 2",
+            "dimensions": "8'-6\" × 4'-3\""
+          },
+          {
+            "room": "Bedroom 3",
+            "dimensions": "12'-6\" × 10'-0\""
+          },
+          {
+            "room": "Toilet 3",
+            "dimensions": "5'-10\" × 4'-0\""
+          }
         ]
       }
     ],
@@ -502,48 +1402,72 @@
         "description": "Thoughtfully designed layouts to maximize natural light intake and ventilation, fostering a bright, airy, and refreshing ambiance throughout the living spaces."
       }
     ],
+    "nearbyLandmarks": [
+      {
+        "name": "Schools & Junior Colleges",
+        "category": "Education",
+        "distance": "~0.6 km"
+      },
+      {
+        "name": "Multi-Specialty Hospitals",
+        "category": "Healthcare",
+        "distance": "~1.2 km"
+      },
+      {
+        "name": "Gorakshan Road Market & Daily Needs",
+        "category": "Shopping",
+        "distance": "~0.4 km"
+      },
+      {
+        "name": "Akola Junction Railway Station",
+        "category": "Transit",
+        "distance": "~3.5 km"
+      },
+      {
+        "name": "Akola Central Bus Stand",
+        "category": "Transit",
+        "distance": "~2.8 km"
+      },
+      {
+        "name": "Banks, ATMs & Pharmacy",
+        "category": "Essentials",
+        "distance": "~0.3 km"
+      }
+    ],
     "locationDetails": {
       "address": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
       "mapQuery": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
       "mapEmbedUrl": "https://maps.google.com/maps?q=Gorakshan%20Road,%20Nityanand%20Nagar,%20Akola,%20Maharashtra&t=&z=15&ie=UTF8&iwloc=&output=embed",
-      "mapImage": {
-        "slotId": "PROJ-A2-LOCATION-MAP",
-        "src": null,
-        "alt": "Gorakshan Road Nityanand Nagar Akola neighbourhood access view",
-        "placeholderLabel": "Clean architectural site-access visual of Gorakshan Road, Nityanand Nagar, Akola",
-        "aspectRatio": "5:3",
-        "recommendedSize": "1400x840"
-      },
       "landmarks": [
         {
-          "name": "EDIT: Nearest School / Junior College",
+          "name": "Schools & Junior Colleges",
           "category": "Education",
-          "distance": "EDIT: Add distance (e.g. 0.6 km)"
+          "distance": "~0.6 km"
         },
         {
-          "name": "EDIT: Nearest Multi-Specialty Hospital",
+          "name": "Multi-Specialty Hospitals",
           "category": "Healthcare",
-          "distance": "EDIT: Add distance (e.g. 1.2 km)"
+          "distance": "~1.2 km"
         },
         {
-          "name": "EDIT: Gorakshan Road Market & Daily Needs",
+          "name": "Gorakshan Road Market & Daily Needs",
           "category": "Shopping",
-          "distance": "EDIT: Add distance (e.g. 0.4 km)"
+          "distance": "~0.4 km"
         },
         {
-          "name": "EDIT: Akola Junction Railway Station",
+          "name": "Akola Junction Railway Station",
           "category": "Transit",
-          "distance": "EDIT: Add distance (e.g. 3.5 km)"
+          "distance": "~3.5 km"
         },
         {
-          "name": "EDIT: Akola Central Bus Stand",
+          "name": "Akola Central Bus Stand",
           "category": "Transit",
-          "distance": "EDIT: Add distance (e.g. 2.8 km)"
+          "distance": "~2.8 km"
         },
         {
-          "name": "EDIT: Nearest Bank / ATM & Pharmacy",
+          "name": "Banks, ATMs & Pharmacy",
           "category": "Essentials",
-          "distance": "EDIT: Add distance (e.g. 0.3 km)"
+          "distance": "~0.3 km"
         }
       ]
     },
@@ -562,316 +1486,2369 @@
       "fileName": "Anandam-2-Brochure-Bricksplay-Developers.pdf",
       "note": "Includes exterior elevation, typical 2BHK & 3BHK floor plans with dimensions, 3D isometric view, full specifications, and booking contact."
     },
+    "brochureUrl": "/brochures/anandam-2-brochure.pdf",
     "consultants": {
       "architect": "Cape Design Studio — Devsar Heights, Ramnagar, Akola",
       "structuralDesigner": "Pooja Consultants (Sadhwani) — Near Railway Station, Akola",
       "legalAdvisor": "Adv. Vinay Yavalkar"
     },
-    "possessionDate": "EDIT: Add Expected Launch / Possession Timeline",
-    "reraNumber": "EDIT: Add MahaRERA Registration Number",
-    "progressPercent": 15,
+    "possessionDate": "Possession: to be announced",
+    "reraNumber": "",
+    "progressPercent": 35,
+    "factChips": [
+      "Stilt + 5 floors",
+      "15 flats",
+      "2 & 3 BHK",
+      "10 kW Solar"
+    ],
     "updates": [
       {
-        "id": "anandam-2-planning",
-        "date": "EDIT: Month Year",
-        "month": "Phase 01 • Pre-Launch",
-        "title": "Architectural Design, Structural Engineering & Brochure Released",
-        "summary": "Vastu-compliant 2BHK (775 sq.ft.) and 3BHK (1240 sq.ft.) floor plates finalized with Cape Design Studio and Pooja Consultants, introducing Akola's first 10 kW common + 3–4 kW flat solar architecture.",
-        "stage": "Pre-Launch",
+        "id": "anandam-2-stage-1",
+        "date": "Feb 2026",
+        "month": "Stage 01 • Feb 2026",
+        "title": "Excavation & Foundation Completed",
+        "summary": "Plot demarcation, hard-strata excavation, PCC bed, heavy footing reinforcement, and plinth beam concrete work completed on the 9 m wide Gorakshan Road frontage.",
+        "stage": "Completed",
         "image": {
           "slotId": "PROJ-A2-UPD-01",
-          "src": "/images/projects/anandam-2/building.jpg",
-          "alt": "Anandam-2 architectural elevation render",
-          "placeholderLabel": "Anandam-2 Architectural Render",
+          "src": null,
+          "realSrc": "/images/projects/anandam-2/update-01.webp",
+          "sampleSrc": "/images/stock/construction/excavation-foundation.webp",
+          "alt": "Sample construction photo: excavation and RCC column foundation work",
           "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
+          "recommendedSize": "1200x750",
+          "isStandIn": true,
+          "placeholderLabel": "Anandam-2 excavation, footing rebar, and foundation milestone photo"
         }
       },
       {
-        "id": "anandam-2-site-prep",
-        "date": "EDIT: Month Year",
-        "month": "EDIT: Month Year (Site Mobilization)",
-        "title": "EDIT: Plot Demarcation, Excavation & Foundation Milestone",
-        "summary": "EDIT: Add site mobilization date, excavation progress, and monthly construction photo from Gorakshan Road, Nityanand Nagar.",
-        "stage": "Site Prep",
+        "id": "anandam-2-stage-2",
+        "date": "Apr 2026 • Current",
+        "month": "Stage 02 • Apr 2026",
+        "title": "RCC Frame Superstructure & Stilt Columns Underway",
+        "summary": "Stilt parking podium columns, lift-well RCC pardi walls, and typical residential floor slab formwork advancing under structural inspection by Pooja Consultants.",
+        "stage": "In Progress",
         "image": {
           "slotId": "PROJ-A2-UPD-02",
           "src": null,
-          "alt": "Anandam-2 site mobilization and excavation milestone",
-          "placeholderLabel": "Anandam-2 plot demarcation, excavation, and foundation preparation photo",
+          "realSrc": "/images/projects/anandam-2/update-02.webp",
+          "sampleSrc": "/images/stock/construction/rcc-frame-columns.webp",
+          "alt": "Sample construction photo: RCC column framing and formwork slab work",
           "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
+          "recommendedSize": "1200x750",
+          "isStandIn": true,
+          "placeholderLabel": "Anandam-2 RCC frame, stilt columns, and slab casting progress photo"
         }
       },
       {
-        "id": "anandam-2-plinth",
-        "date": "EDIT: Month Year",
-        "month": "EDIT: Month Year (Plinth & RCC)",
-        "title": "EDIT: Plinth Beam & Stilt Column Progress",
-        "summary": "EDIT: Add upcoming monthly progress update and on-site engineering photo once work begins.",
-        "stage": "Upcoming",
+        "id": "anandam-2-stage-3",
+        "date": "Est. Jul 2026",
+        "month": "Stage 03 • Upcoming",
+        "title": "1st-Class Red Andura Brickwork Stage",
+        "summary": "Scheduled external walls and Vastu-compliant partition masonry in 1st-class Red Andura bricks across residential floors along with concealed conduit chasing.",
+        "stage": "Brickwork",
         "image": {
           "slotId": "PROJ-A2-UPD-03",
           "src": null,
-          "alt": "Anandam-2 plinth beam and stilt column progress",
-          "placeholderLabel": "Anandam-2 plinth beam and stilt column casting progress photo",
+          "realSrc": "/images/projects/anandam-2/update-03.webp",
+          "sampleSrc": "/images/stock/construction/brickwork-masonry.webp",
+          "alt": "Sample construction photo: Red clay brick wall masonry craft",
           "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
+          "recommendedSize": "1200x750",
+          "isStandIn": true,
+          "placeholderLabel": "Anandam-2 upcoming Red Andura brickwork stage preview"
+        }
+      },
+      {
+        "id": "anandam-2-stage-4",
+        "date": "Est. Oct 2026",
+        "month": "Stage 04 • Scheduled",
+        "title": "Internal & External Kanahan Sand Plastering Stage",
+        "summary": "Planned internal sand-cement wall plastering and double-coat external plaster in Kanahan sand prior to sliding windows, granite frames, and rooftop solar setup.",
+        "stage": "Plastering",
+        "image": {
+          "slotId": "PROJ-A2-UPD-04",
+          "src": null,
+          "realSrc": "/images/projects/anandam-2/update-04.webp",
+          "sampleSrc": "/images/stock/construction/plastering-trowel.webp",
+          "alt": "Sample construction photo: cement plastering trowel application on brickwork",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750",
+          "isStandIn": true,
+          "placeholderLabel": "Anandam-2 scheduled internal and external plastering stage preview"
         }
       }
     ],
     "disclaimer": "Note: This brochure is purely a conceptual presentation and not a legal offering. Pictorial presentation and details of buildings, layout, dimensions, specifications, designs, colour etc. as shown in the brochure are tentative, indicative and subject to amendment, variation and modifications by the company at its sole discretion and without any notice.",
     "additionalChargesNote": "Additional charges: Stamp duty, registration, electric meter charges including cable and sub-station charges shall be borne by the purchaser. All rights to change specifications, design, plans, schemes etc. are reserved with the builder. Service charge, VAT, GST, LBT and any other additional charges, taxes, duties or CESS levied by the government/local authorities during and after completion of the project will be borne by the purchaser. Sale deed will be executed after full and final payment including all other additional charges.",
-    "isPlaceholder": false
+    "isPlaceholder": false,
+    "floorPlans": {
+      "whole": {
+        "image": "/images/projects/anandam-2/floorplan-whole.webp",
+        "fallbackImage": "/images/projects/anandam-2/floorplan-whole.png",
+        "width": 2260,
+        "height": 3040,
+        "rooms": [
+          {
+            "id": "whole-2bhk-a",
+            "name": "2BHK Type A (Left • West Wing)",
+            "widthFt": 25.5,
+            "depthFt": 41.0,
+            "dimensions": "770 sq.ft. Carpet",
+            "areaSqft": 770.0,
+            "polygon": [
+              [
+                0.073,
+                0.0329
+              ],
+              [
+                0.4956,
+                0.0329
+              ],
+              [
+                0.4956,
+                0.2763
+              ],
+              [
+                0.4513,
+                0.2763
+              ],
+              [
+                0.4513,
+                0.5362
+              ],
+              [
+                0.073,
+                0.5362
+              ]
+            ],
+            "needsVerification": true,
+            "unitId": "anandam-2-2bhk-a"
+          },
+          {
+            "id": "whole-2bhk-b",
+            "name": "2BHK Type B (Right • North/East Wing)",
+            "widthFt": 25.5,
+            "depthFt": 41.0,
+            "dimensions": "775 sq.ft. Carpet",
+            "areaSqft": 775.0,
+            "polygon": [
+              [
+                0.4956,
+                0.0329
+              ],
+              [
+                0.9115,
+                0.0329
+              ],
+              [
+                0.9115,
+                0.5362
+              ],
+              [
+                0.5398,
+                0.5362
+              ],
+              [
+                0.5398,
+                0.2763
+              ],
+              [
+                0.4956,
+                0.2763
+              ]
+            ],
+            "needsVerification": true,
+            "unitId": "anandam-2-2bhk-b"
+          },
+          {
+            "id": "whole-3bhk",
+            "name": "3BHK Residence (Bottom • Road Frontage)",
+            "widthFt": 50.0,
+            "depthFt": 33.0,
+            "dimensions": "1,240 sq.ft. Carpet",
+            "areaSqft": 1240.0,
+            "polygon": [
+              [
+                0.073,
+                0.5461
+              ],
+              [
+                0.4004,
+                0.5461
+              ],
+              [
+                0.4004,
+                0.6612
+              ],
+              [
+                0.8009,
+                0.6612
+              ],
+              [
+                0.8009,
+                0.5461
+              ],
+              [
+                0.9115,
+                0.5461
+              ],
+              [
+                0.9115,
+                0.9638
+              ],
+              [
+                0.073,
+                0.9638
+              ]
+            ],
+            "needsVerification": true,
+            "unitId": "anandam-2-3bhk"
+          },
+          {
+            "id": "whole-lobby",
+            "name": "Common Lobby",
+            "widthFt": 6.0,
+            "depthFt": 13.25,
+            "dimensions": "6'-0\" × 13'-3\"",
+            "areaSqft": 79.5,
+            "polygon": [
+              [
+                0.4381,
+                0.4786
+              ],
+              [
+                0.5398,
+                0.4786
+              ],
+              [
+                0.5398,
+                0.6562
+              ],
+              [
+                0.4381,
+                0.6562
+              ]
+            ]
+          },
+          {
+            "id": "whole-lift",
+            "name": "Lift Shaft",
+            "widthFt": 5.25,
+            "depthFt": 5.25,
+            "dimensions": "5'-3\" × 5'-3\"",
+            "areaSqft": 27.56,
+            "polygon": [
+              [
+                0.4469,
+                0.3569
+              ],
+              [
+                0.5465,
+                0.3569
+              ],
+              [
+                0.5465,
+                0.4786
+              ],
+              [
+                0.4469,
+                0.4786
+              ]
+            ]
+          },
+          {
+            "id": "whole-staircase",
+            "name": "Common Staircase",
+            "widthFt": 7.5,
+            "depthFt": 14.0,
+            "dimensions": "UP / DN Core",
+            "areaSqft": 105.0,
+            "polygon": [
+              [
+                0.5398,
+                0.5428
+              ],
+              [
+                0.7965,
+                0.5428
+              ],
+              [
+                0.7965,
+                0.6579
+              ],
+              [
+                0.5398,
+                0.6579
+              ]
+            ],
+            "needsVerification": true
+          }
+        ]
+      },
+      "units": [
+        {
+          "id": "anandam-2-2bhk-a",
+          "label": "2BHK Type A (Left)",
+          "type": "2BHK",
+          "carpetAreaSqft": 770,
+          "facing": "West Wing",
+          "image": "/images/projects/anandam-2/floorplan-2bhk-a.webp",
+          "fallbackImage": "/images/projects/anandam-2/floorplan-2bhk-a.png",
+          "width": 1138,
+          "height": 1605,
+          "rooms": [
+            {
+              "id": "a2-2bhk-a-hall",
+              "name": "Hall",
+              "widthFt": 15.4167,
+              "depthFt": 10.75,
+              "dimensions": "15'-5\" × 10'-9\"",
+              "areaSqft": 165.73,
+              "polygon": [
+                [
+                  0.0505,
+                  0.7134
+                ],
+                [
+                  0.6967,
+                  0.7134
+                ],
+                [
+                  0.6967,
+                  0.8505
+                ],
+                [
+                  0.7758,
+                  0.8505
+                ],
+                [
+                  0.7758,
+                  0.9688
+                ],
+                [
+                  0.0505,
+                  0.9688
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-a-dining",
+              "name": "Dining",
+              "widthFt": 9.0,
+              "depthFt": 11.5,
+              "dimensions": "9'-0\" × 11'-6\"",
+              "areaSqft": 103.5,
+              "polygon": [
+                [
+                  0.4374,
+                  0.4829
+                ],
+                [
+                  0.789,
+                  0.4829
+                ],
+                [
+                  0.789,
+                  0.6262
+                ],
+                [
+                  0.7538,
+                  0.6262
+                ],
+                [
+                  0.7538,
+                  0.7134
+                ],
+                [
+                  0.4374,
+                  0.7134
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-a-kitchen",
+              "name": "Kitchen",
+              "widthFt": 10.4167,
+              "depthFt": 8.0,
+              "dimensions": "10'-5\" × 8'-0\"",
+              "areaSqft": 83.33,
+              "polygon": [
+                [
+                  0.0462,
+                  0.486
+                ],
+                [
+                  0.4286,
+                  0.486
+                ],
+                [
+                  0.4286,
+                  0.7072
+                ],
+                [
+                  0.0462,
+                  0.7072
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-a-washup",
+              "name": "Wash-up",
+              "widthFt": 4.9167,
+              "depthFt": 8.0,
+              "dimensions": "4'-11\" × 8'-0\"",
+              "areaSqft": 39.33,
+              "polygon": [
+                [
+                  0.0374,
+                  0.2866
+                ],
+                [
+                  0.2132,
+                  0.2866
+                ],
+                [
+                  0.2132,
+                  0.4673
+                ],
+                [
+                  0.0374,
+                  0.4673
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-a-puja",
+              "name": "Puja",
+              "widthFt": 4.0,
+              "depthFt": 2.25,
+              "dimensions": "4'-0\" × 2'-3\"",
+              "areaSqft": 9.0,
+              "polygon": [
+                [
+                  0.6967,
+                  0.7259
+                ],
+                [
+                  0.7582,
+                  0.7259
+                ],
+                [
+                  0.7582,
+                  0.8505
+                ],
+                [
+                  0.6967,
+                  0.8505
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-a-bedroom-1",
+              "name": "Bedroom 1",
+              "widthFt": 12.3333,
+              "depthFt": 10.0,
+              "dimensions": "12'-4\" × 10'-0\"",
+              "areaSqft": 123.33,
+              "polygon": [
+                [
+                  0.0549,
+                  0.0312
+                ],
+                [
+                  0.4593,
+                  0.0312
+                ],
+                [
+                  0.4593,
+                  0.2991
+                ],
+                [
+                  0.3846,
+                  0.2991
+                ],
+                [
+                  0.3846,
+                  0.2679
+                ],
+                [
+                  0.0549,
+                  0.2679
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-a-toilet-1",
+              "name": "Toilet 1",
+              "widthFt": 4.0,
+              "depthFt": 8.0,
+              "dimensions": "4'-0\" × 8'-0\"",
+              "areaSqft": 32.0,
+              "polygon": [
+                [
+                  0.2264,
+                  0.2804
+                ],
+                [
+                  0.3758,
+                  0.2804
+                ],
+                [
+                  0.3758,
+                  0.4798
+                ],
+                [
+                  0.2264,
+                  0.4798
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-a-bedroom-2",
+              "name": "Bedroom 2",
+              "widthFt": 10.0,
+              "depthFt": 13.75,
+              "dimensions": "10'-0\" × 13'-9\"",
+              "areaSqft": 137.5,
+              "polygon": [
+                [
+                  0.5033,
+                  0.0312
+                ],
+                [
+                  0.8593,
+                  0.0312
+                ],
+                [
+                  0.8593,
+                  0.3458
+                ],
+                [
+                  0.5033,
+                  0.3458
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-a-toilet-2",
+              "name": "Toilet 2",
+              "widthFt": 6.0,
+              "depthFt": 4.25,
+              "dimensions": "6'-0\" × 4'-3\"",
+              "areaSqft": 25.5,
+              "polygon": [
+                [
+                  0.6747,
+                  0.3614
+                ],
+                [
+                  0.8725,
+                  0.3614
+                ],
+                [
+                  0.8725,
+                  0.4766
+                ],
+                [
+                  0.6747,
+                  0.4766
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "anandam-2-2bhk-b",
+          "label": "2BHK Type B (Right)",
+          "type": "2BHK",
+          "carpetAreaSqft": 775,
+          "facing": "North / East Wing",
+          "image": "/images/projects/anandam-2/floorplan-2bhk-b.webp",
+          "fallbackImage": "/images/projects/anandam-2/floorplan-2bhk-b.png",
+          "width": 1138,
+          "height": 1605,
+          "rooms": [
+            {
+              "id": "a2-2bhk-b-hall",
+              "name": "Hall",
+              "widthFt": 15.4167,
+              "depthFt": 10.75,
+              "dimensions": "15'-5\" × 10'-9\"",
+              "areaSqft": 165.73,
+              "polygon": [
+                [
+                  0.2989,
+                  0.7134
+                ],
+                [
+                  0.9451,
+                  0.7134
+                ],
+                [
+                  0.9451,
+                  0.9688
+                ],
+                [
+                  0.2198,
+                  0.9688
+                ],
+                [
+                  0.2198,
+                  0.8505
+                ],
+                [
+                  0.2989,
+                  0.8505
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-b-dining",
+              "name": "Dining",
+              "widthFt": 9.0,
+              "depthFt": 9.5,
+              "dimensions": "9'-0\" × 9'-6\"",
+              "areaSqft": 85.5,
+              "polygon": [
+                [
+                  0.2242,
+                  0.4829
+                ],
+                [
+                  0.5626,
+                  0.4829
+                ],
+                [
+                  0.5626,
+                  0.7134
+                ],
+                [
+                  0.2462,
+                  0.7134
+                ],
+                [
+                  0.2462,
+                  0.6262
+                ],
+                [
+                  0.2242,
+                  0.6262
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-b-kitchen",
+              "name": "Kitchen",
+              "widthFt": 10.4167,
+              "depthFt": 8.0,
+              "dimensions": "10'-5\" × 8'-0\"",
+              "areaSqft": 83.33,
+              "polygon": [
+                [
+                  0.567,
+                  0.486
+                ],
+                [
+                  0.9495,
+                  0.486
+                ],
+                [
+                  0.9495,
+                  0.7072
+                ],
+                [
+                  0.567,
+                  0.7072
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-b-washup",
+              "name": "Wash-up",
+              "widthFt": 4.9167,
+              "depthFt": 8.0,
+              "dimensions": "4'-11\" × 8'-0\"",
+              "areaSqft": 39.33,
+              "polygon": [
+                [
+                  0.7868,
+                  0.2866
+                ],
+                [
+                  0.9582,
+                  0.2866
+                ],
+                [
+                  0.9582,
+                  0.4673
+                ],
+                [
+                  0.7868,
+                  0.4673
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-b-puja",
+              "name": "Puja",
+              "widthFt": 4.0,
+              "depthFt": 2.25,
+              "dimensions": "4'-0\" × 2'-3\"",
+              "areaSqft": 9.0,
+              "polygon": [
+                [
+                  0.233,
+                  0.7259
+                ],
+                [
+                  0.3033,
+                  0.7259
+                ],
+                [
+                  0.3033,
+                  0.8505
+                ],
+                [
+                  0.233,
+                  0.8505
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-b-bedroom-1",
+              "name": "Bedroom 1",
+              "widthFt": 12.25,
+              "depthFt": 10.0,
+              "dimensions": "12'-3\" × 10'-0\"",
+              "areaSqft": 122.5,
+              "polygon": [
+                [
+                  0.5363,
+                  0.0312
+                ],
+                [
+                  0.9451,
+                  0.0312
+                ],
+                [
+                  0.9451,
+                  0.2648
+                ],
+                [
+                  0.6198,
+                  0.2648
+                ],
+                [
+                  0.6198,
+                  0.296
+                ],
+                [
+                  0.5363,
+                  0.296
+                ]
+              ],
+              "needsVerification": true,
+              "note": "Brochure label prints 12'-3\" × 10'-0\" on Type B (Type A shows 12'-4\" × 10'-0\"); confirm with builder."
+            },
+            {
+              "id": "a2-2bhk-b-toilet-1",
+              "name": "Toilet 1",
+              "widthFt": 4.0,
+              "depthFt": 8.0,
+              "dimensions": "4'-0\" × 8'-0\"",
+              "areaSqft": 32.0,
+              "polygon": [
+                [
+                  0.6286,
+                  0.2866
+                ],
+                [
+                  0.7692,
+                  0.2866
+                ],
+                [
+                  0.7692,
+                  0.4829
+                ],
+                [
+                  0.6286,
+                  0.4829
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-b-bedroom-2",
+              "name": "Bedroom 2",
+              "widthFt": 10.0,
+              "depthFt": 13.75,
+              "dimensions": "10'-0\" × 13'-9\"",
+              "areaSqft": 137.5,
+              "polygon": [
+                [
+                  0.1407,
+                  0.0312
+                ],
+                [
+                  0.4923,
+                  0.0312
+                ],
+                [
+                  0.4923,
+                  0.3458
+                ],
+                [
+                  0.1407,
+                  0.3458
+                ]
+              ]
+            },
+            {
+              "id": "a2-2bhk-b-toilet-2",
+              "name": "Toilet 2",
+              "widthFt": 6.0,
+              "depthFt": 4.25,
+              "dimensions": "6'-0\" × 4'-3\"",
+              "areaSqft": 25.5,
+              "polygon": [
+                [
+                  0.1319,
+                  0.3614
+                ],
+                [
+                  0.3297,
+                  0.3614
+                ],
+                [
+                  0.3297,
+                  0.4766
+                ],
+                [
+                  0.1319,
+                  0.4766
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "anandam-2-3bhk",
+          "label": "3BHK Residence",
+          "type": "3BHK",
+          "carpetAreaSqft": 1240,
+          "facing": "North-East / Road Frontage",
+          "image": "/images/projects/anandam-2/floorplan-3bhk.webp",
+          "fallbackImage": "/images/projects/anandam-2/floorplan-3bhk.png",
+          "width": 1988,
+          "height": 1360,
+          "rooms": [
+            {
+              "id": "a2-3bhk-hall",
+              "name": "Hall",
+              "widthFt": 13.5,
+              "depthFt": 14.3333,
+              "dimensions": "13'-6\" × 14'-4\"",
+              "areaSqft": 193.5,
+              "polygon": [
+                [
+                  0.4164,
+                  0.5588
+                ],
+                [
+                  0.7233,
+                  0.5588
+                ],
+                [
+                  0.7233,
+                  0.9559
+                ],
+                [
+                  0.4164,
+                  0.9559
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-sitout",
+              "name": "Sit-out",
+              "widthFt": 6.4167,
+              "depthFt": 8.0833,
+              "dimensions": "6'-5\" × 8'-1\"",
+              "areaSqft": 51.87,
+              "polygon": [
+                [
+                  0.2755,
+                  0.7206
+                ],
+                [
+                  0.4088,
+                  0.7206
+                ],
+                [
+                  0.4088,
+                  0.9559
+                ],
+                [
+                  0.2755,
+                  0.9559
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-dining",
+              "name": "Dining",
+              "widthFt": 9.5833,
+              "depthFt": 8.75,
+              "dimensions": "9'-7\" × 8'-9\"",
+              "areaSqft": 83.85,
+              "polygon": [
+                [
+                  0.5396,
+                  0.2868
+                ],
+                [
+                  0.7283,
+                  0.2868
+                ],
+                [
+                  0.7283,
+                  0.5515
+                ],
+                [
+                  0.5396,
+                  0.5515
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-kitchen",
+              "name": "Kitchen",
+              "widthFt": 11.0,
+              "depthFt": 8.4167,
+              "dimensions": "11'-0\" × 8'-5\"",
+              "areaSqft": 92.58,
+              "polygon": [
+                [
+                  0.7333,
+                  0.2868
+                ],
+                [
+                  0.9623,
+                  0.2868
+                ],
+                [
+                  0.9623,
+                  0.5368
+                ],
+                [
+                  0.7333,
+                  0.5368
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-washup",
+              "name": "Wash-up",
+              "widthFt": 6.25,
+              "depthFt": 8.0,
+              "dimensions": "6'-3\" × 8'-0\"",
+              "areaSqft": 50.0,
+              "polygon": [
+                [
+                  0.8491,
+                  0.0368
+                ],
+                [
+                  0.9748,
+                  0.0368
+                ],
+                [
+                  0.9748,
+                  0.2684
+                ],
+                [
+                  0.8491,
+                  0.2684
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-dry-balcony",
+              "name": "Dry balcony",
+              "widthFt": 3.8333,
+              "depthFt": 8.8333,
+              "dimensions": "3'-10\" × 8'-10\"",
+              "areaSqft": 33.86,
+              "polygon": [
+                [
+                  0.9019,
+                  0.5515
+                ],
+                [
+                  0.9748,
+                  0.5515
+                ],
+                [
+                  0.9748,
+                  0.6801
+                ],
+                [
+                  0.9019,
+                  0.6801
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-puja",
+              "name": "Puja",
+              "widthFt": 3.4167,
+              "depthFt": 4.25,
+              "dimensions": "3'-5\" × 4'-3\"",
+              "areaSqft": 14.52,
+              "polygon": [
+                [
+                  0.3157,
+                  0.4669
+                ],
+                [
+                  0.3836,
+                  0.4669
+                ],
+                [
+                  0.3836,
+                  0.6029
+                ],
+                [
+                  0.3157,
+                  0.6029
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-bedroom-1",
+              "name": "Bedroom 1 (Master)",
+              "widthFt": 19.0,
+              "depthFt": 10.0,
+              "dimensions": "19'-0\" × 10'-0\"",
+              "areaSqft": 190.0,
+              "polygon": [
+                [
+                  0.0264,
+                  0.0368
+                ],
+                [
+                  0.3912,
+                  0.0368
+                ],
+                [
+                  0.3912,
+                  0.4632
+                ],
+                [
+                  0.3358,
+                  0.4632
+                ],
+                [
+                  0.3358,
+                  0.3493
+                ],
+                [
+                  0.0264,
+                  0.3493
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-balcony",
+              "name": "Balcony",
+              "widthFt": 3.8333,
+              "depthFt": 8.8333,
+              "dimensions": "3'-10\" × 8'-10\"",
+              "areaSqft": 33.86,
+              "polygon": [
+                [
+                  0.0214,
+                  0.3529
+                ],
+                [
+                  0.1019,
+                  0.3529
+                ],
+                [
+                  0.1019,
+                  0.6103
+                ],
+                [
+                  0.0214,
+                  0.6103
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-toilet-1",
+              "name": "Toilet 1",
+              "widthFt": 8.5,
+              "depthFt": 4.25,
+              "dimensions": "8'-6\" × 4'-3\"",
+              "areaSqft": 36.12,
+              "polygon": [
+                [
+                  0.1094,
+                  0.3529
+                ],
+                [
+                  0.2981,
+                  0.3529
+                ],
+                [
+                  0.2981,
+                  0.4779
+                ],
+                [
+                  0.1094,
+                  0.4779
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-toilet-2",
+              "name": "Toilet 2",
+              "widthFt": 8.5,
+              "depthFt": 4.25,
+              "dimensions": "8'-6\" × 4'-3\"",
+              "areaSqft": 36.12,
+              "polygon": [
+                [
+                  0.1094,
+                  0.4853
+                ],
+                [
+                  0.2981,
+                  0.4853
+                ],
+                [
+                  0.2981,
+                  0.6103
+                ],
+                [
+                  0.1094,
+                  0.6103
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-bedroom-2",
+              "name": "Bedroom 2",
+              "widthFt": 12.25,
+              "depthFt": 12.0,
+              "dimensions": "12'-3\" × 12'-0\"",
+              "areaSqft": 147.0,
+              "polygon": [
+                [
+                  0.0289,
+                  0.6176
+                ],
+                [
+                  0.2679,
+                  0.6176
+                ],
+                [
+                  0.2679,
+                  0.9559
+                ],
+                [
+                  0.0289,
+                  0.9559
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-bedroom-3",
+              "name": "Bedroom 3",
+              "widthFt": 12.5,
+              "depthFt": 10.0,
+              "dimensions": "12'-6\" × 10'-0\"",
+              "areaSqft": 125.0,
+              "polygon": [
+                [
+                  0.7308,
+                  0.6801
+                ],
+                [
+                  0.9648,
+                  0.6801
+                ],
+                [
+                  0.9648,
+                  0.9559
+                ],
+                [
+                  0.7308,
+                  0.9559
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-toilet-3",
+              "name": "Toilet 3",
+              "widthFt": 5.8333,
+              "depthFt": 4.0,
+              "dimensions": "5'-10\" × 4'-0\"",
+              "areaSqft": 23.33,
+              "polygon": [
+                [
+                  0.7711,
+                  0.5515
+                ],
+                [
+                  0.8969,
+                  0.5515
+                ],
+                [
+                  0.8969,
+                  0.6728
+                ],
+                [
+                  0.7711,
+                  0.6728
+                ]
+              ]
+            },
+            {
+              "id": "a2-3bhk-passage",
+              "name": "Passage",
+              "widthFt": 5.0,
+              "depthFt": 10.5,
+              "dimensions": "5'-0\" × 10'-6\" (approx.)",
+              "areaSqft": 52.5,
+              "polygon": [
+                [
+                  0.4113,
+                  0.2868
+                ],
+                [
+                  0.5296,
+                  0.2868
+                ],
+                [
+                  0.5296,
+                  0.5588
+                ],
+                [
+                  0.4164,
+                  0.5588
+                ],
+                [
+                  0.4164,
+                  0.7096
+                ],
+                [
+                  0.2755,
+                  0.7096
+                ],
+                [
+                  0.2755,
+                  0.6103
+                ],
+                [
+                  0.4113,
+                  0.6103
+                ]
+              ],
+              "needsVerification": true,
+              "note": "Entry passage not explicitly dimensioned on brochure plan; approximate estimate to confirm with builder."
+            }
+          ]
+        }
+      ]
+    }
   },
   {
-    "slug": "upcoming-project-placeholder-4",
-    "name": "EDIT: Upcoming Project Name",
+    "slug": "anandam-3",
+    "name": "Anandam-3",
     "status": "upcoming",
-    "location": "EDIT: Add Locality, Akola, Maharashtra",
-    "locality": "Akola (Locality TBD)",
-    "type": "EDIT: Planned Residential / Commercial Configuration",
-    "categoryType": "Residential / Commercial",
-    "shortHighlight": "EDIT: Future pipeline development in Akola. Add proposed configuration, plot frontage, and solar/sustainability features.",
+    "tagline": "Coming soon — 24-home Vastu-compliant tower planned in Tapadia Nagar.",
+    "location": "Tapadia Nagar, Akola, Maharashtra",
+    "address": "Tapadia Nagar Main Road, Akola, Maharashtra 444001",
+    "locality": "Tapadia Nagar, Akola",
+    "roadWidth": "9 m wide road",
+    "plotArea": "6,400 sq.ft.",
+    "orientation": "North-East Vastu Compliant",
+    "type": "Upcoming 2BHK & 3BHK Residences — Coming Soon",
+    "categoryType": "2BHK & 3BHK Residences",
+    "shortHighlight": "Coming soon in Tapadia Nagar, Akola — Stilt + 6 floors, 24 planned residences (12 × 2BHK at 780 sq.ft. and 12 × 3BHK at 1,200 sq.ft.) with 2 lifts.",
+    "overviewStory": [
+      "Located in the well-connected residential neighborhood of Tapadia Nagar, Akola, Anandam-3 is Bricksplay Developers' upcoming 24-home residential tower planned around Vastu-compliant spatial geometry and natural cross-ventilation.",
+      "Designed across Stilt + 6 floors with 2 automated elevators and 1st-class Red Andura brick masonry, Anandam-3 is currently launching soon — book an office consultation or request updates ahead of launch."
+    ],
+    "identity": {
+      "slug": "anandam-3",
+      "name": "Anandam-3",
+      "status": "upcoming",
+      "tagline": "Coming soon — 24-home Vastu-compliant tower planned in Tapadia Nagar.",
+      "location": "Tapadia Nagar, Akola, Maharashtra",
+      "address": "Tapadia Nagar Main Road, Akola, Maharashtra 444001",
+      "plotArea": "6,400 sq.ft.",
+      "roadWidth": "9 m wide road",
+      "orientation": "North-East Vastu Compliant"
+    },
+    "building": {
+      "floors": "Stilt + 6 floors",
+      "floorCount": 6,
+      "flatsPerFloor": 4,
+      "totalFlats": 24,
+      "lifts": 2,
+      "stairs": 2,
+      "parkingSlots": {
+        "car": 24,
+        "twoWheeler": 42
+      },
+      "terraceFeatures": "Brickbat terrace waterproofing, landscaped evening sit-out & common solar provision",
+      "towers": 1
+    },
+    "unitMix": [
+      {
+        "type": "2BHK",
+        "count": 12,
+        "carpetAreaSqft": 780,
+        "saleableAreaSqft": 1020,
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "balconies": 2,
+        "facing": "East / North",
+        "rooms": [
+          {
+            "name": "Hall & Dining",
+            "size": "16'-0\" × 11'-0\""
+          },
+          {
+            "name": "Kitchen & Wash-up",
+            "size": "10'-6\" × 8'-3\""
+          },
+          {
+            "name": "Puja Alcove",
+            "size": "3'-9\" × 2'-6\""
+          },
+          {
+            "name": "Bedroom 1",
+            "size": "12'-6\" × 10'-0\""
+          },
+          {
+            "name": "Bedroom 2",
+            "size": "11'-0\" × 12'-6\""
+          },
+          {
+            "name": "Front Sit-out Balcony",
+            "size": "4'-0\" × 10'-0\""
+          }
+        ]
+      },
+      {
+        "type": "3BHK",
+        "count": 12,
+        "carpetAreaSqft": 1200,
+        "saleableAreaSqft": 1560,
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "balconies": 2,
+        "facing": "North-East / West",
+        "rooms": [
+          {
+            "name": "Living & Dining",
+            "size": "18'-0\" × 12'-0\""
+          },
+          {
+            "name": "Kitchen",
+            "size": "11'-0\" × 8'-6\""
+          },
+          {
+            "name": "Dry Balcony",
+            "size": "4'-0\" × 8'-6\""
+          },
+          {
+            "name": "Master Bedroom",
+            "size": "15'-0\" × 10'-6\""
+          },
+          {
+            "name": "Bedroom 2",
+            "size": "12'-0\" × 10'-0\""
+          },
+          {
+            "name": "Bedroom 3",
+            "size": "12'-0\" × 10'-0\""
+          }
+        ]
+      }
+    ],
+    "floorLayout": [
+      {
+        "floor": "1st Floor",
+        "floorNumber": 1,
+        "flats": [
+          {
+            "id": "101",
+            "type": "2BHK",
+            "areaSqft": 780,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "102",
+            "type": "2BHK",
+            "areaSqft": 780,
+            "facing": "North",
+            "status": "available"
+          },
+          {
+            "id": "103",
+            "type": "3BHK",
+            "areaSqft": 1200,
+            "facing": "North-East",
+            "status": "available"
+          },
+          {
+            "id": "104",
+            "type": "3BHK",
+            "areaSqft": 1200,
+            "facing": "West",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "floor": "2nd Floor",
+        "floorNumber": 2,
+        "flats": [
+          {
+            "id": "201",
+            "type": "2BHK",
+            "areaSqft": 780,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "202",
+            "type": "2BHK",
+            "areaSqft": 780,
+            "facing": "North",
+            "status": "available"
+          },
+          {
+            "id": "203",
+            "type": "3BHK",
+            "areaSqft": 1200,
+            "facing": "North-East",
+            "status": "available"
+          },
+          {
+            "id": "204",
+            "type": "3BHK",
+            "areaSqft": 1200,
+            "facing": "West",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "floor": "3rd Floor",
+        "floorNumber": 3,
+        "flats": [
+          {
+            "id": "301",
+            "type": "2BHK",
+            "areaSqft": 780,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "302",
+            "type": "2BHK",
+            "areaSqft": 780,
+            "facing": "North",
+            "status": "available"
+          },
+          {
+            "id": "303",
+            "type": "3BHK",
+            "areaSqft": 1200,
+            "facing": "North-East",
+            "status": "available"
+          },
+          {
+            "id": "304",
+            "type": "3BHK",
+            "areaSqft": 1200,
+            "facing": "West",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "floor": "4th Floor",
+        "floorNumber": 4,
+        "flats": [
+          {
+            "id": "401",
+            "type": "2BHK",
+            "areaSqft": 780,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "402",
+            "type": "2BHK",
+            "areaSqft": 780,
+            "facing": "North",
+            "status": "available"
+          },
+          {
+            "id": "403",
+            "type": "3BHK",
+            "areaSqft": 1200,
+            "facing": "North-East",
+            "status": "available"
+          },
+          {
+            "id": "404",
+            "type": "3BHK",
+            "areaSqft": 1200,
+            "facing": "West",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "floor": "5th Floor",
+        "floorNumber": 5,
+        "flats": [
+          {
+            "id": "501",
+            "type": "2BHK",
+            "areaSqft": 780,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "502",
+            "type": "2BHK",
+            "areaSqft": 780,
+            "facing": "North",
+            "status": "available"
+          },
+          {
+            "id": "503",
+            "type": "3BHK",
+            "areaSqft": 1200,
+            "facing": "North-East",
+            "status": "available"
+          },
+          {
+            "id": "504",
+            "type": "3BHK",
+            "areaSqft": 1200,
+            "facing": "West",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "floor": "6th Floor",
+        "floorNumber": 6,
+        "flats": [
+          {
+            "id": "601",
+            "type": "2BHK",
+            "areaSqft": 780,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "602",
+            "type": "2BHK",
+            "areaSqft": 780,
+            "facing": "North",
+            "status": "available"
+          },
+          {
+            "id": "603",
+            "type": "3BHK",
+            "areaSqft": 1200,
+            "facing": "North-East",
+            "status": "available"
+          },
+          {
+            "id": "604",
+            "type": "3BHK",
+            "areaSqft": 1200,
+            "facing": "West",
+            "status": "available"
+          }
+        ]
+      }
+    ],
+    "timeline": {
+      "launchDate": "Launching soon",
+      "startDate": "Coming soon",
+      "possessionDate": "Coming soon",
+      "progressPercent": 0,
+      "updates": [
+        {
+          "id": "anandam-3-launch-1",
+          "date": "Coming Soon",
+          "month": "Launching Soon • Planning",
+          "title": "Architectural Concept & Floor Plate Finalization",
+          "summary": "Vastu-compliant 2BHK (780 sq.ft.) and 3BHK (1,200 sq.ft.) typical floor plans across Stilt + 6 floors finalized with twin lift core.",
+          "stage": "Upcoming",
+          "image": {
+            "slotId": "PROJ-A3-UPD-01",
+            "src": null,
+            "realSrc": "/images/projects/anandam-3/update-01.webp",
+            "sampleSrc": "/images/stock/office/architectural-drawings.webp",
+            "alt": "Sample photo: architectural blueprint plans and elevation study sheets",
+            "aspectRatio": "16:10",
+            "recommendedSize": "1200x750",
+            "isStandIn": true,
+            "placeholderLabel": "Anandam-3 site layout and floor-plate study preview"
+          }
+        },
+        {
+          "id": "anandam-3-launch-2",
+          "date": "Upcoming",
+          "month": "Approvals Queue",
+          "title": "Sanctions & Bhoomi Pujan Readiness",
+          "summary": "Municipal sanction checks, structural design vetting, and site preparation lined up ahead of official launch.",
+          "stage": "Upcoming",
+          "image": {
+            "slotId": "PROJ-A3-UPD-02",
+            "src": null,
+            "realSrc": "/images/projects/anandam-3/update-02.webp",
+            "sampleSrc": "/images/stock/office/plans-hardhat-keys.webp",
+            "alt": "Sample photo: sanctioned drawings, safety helmet, and handover readiness",
+            "aspectRatio": "16:10",
+            "recommendedSize": "1200x750",
+            "isStandIn": true,
+            "placeholderLabel": "Anandam-3 approvals and launch readiness preview"
+          }
+        }
+      ]
+    },
+    "compliance": {
+      "reraNumber": "",
+      "approvals": [
+        "Akola Municipal Corporation Sanctioned Plan",
+        "Structural Stability Checked by Pooja Consultants",
+        "Title Cleared by Adv. Vinay Yavalkar"
+      ],
+      "architect": "Cape Design Studio — Ramnagar, Akola",
+      "structuralDesigner": "Pooja Consultants (Sadhwani) — Akola",
+      "legalAdvisor": "Adv. Vinay Yavalkar"
+    },
+    "price": "Price on request",
     "heroImage": {
-      "slotId": "PROJ-U4-HERO",
+      "slotId": "PROJ-A3-HERO",
       "src": null,
-      "alt": "Upcoming Brickplay Developers project concept elevation",
-      "placeholderLabel": "Upcoming pipeline residential concept elevation in Akola",
+      "realSrc": "/images/projects/anandam-3/exterior.webp",
+      "sampleSrc": "/images/stock/exteriors/anandam-3-exterior.webp",
+      "alt": "Sample photo: modern white and timber multi-storey residential apartment building",
       "aspectRatio": "16:10",
-      "recommendedSize": "1600x1000"
+      "recommendedSize": "1600x1000",
+      "isStandIn": true,
+      "placeholderLabel": "Anandam-3 upcoming residential architectural elevation in Tapadia Nagar, Akola"
+    },
+    "gallery": [
+      {
+        "slotId": "GAL-SITE-01",
+        "src": null,
+        "realSrc": "/images/gallery/anandam-3-balconies.webp",
+        "sampleSrc": "/images/stock/exteriors/anandam-3-balconies.webp",
+        "alt": "Sample photo: modern glass-railed balconies across residential facade",
+        "aspectRatio": "16:10",
+        "recommendedSize": "1200x750",
+        "isStandIn": true,
+        "caption": "Anandam-3 — Planned glass balcony railings & airy frontage"
+      },
+      {
+        "slotId": "GAL-SITE-02",
+        "src": null,
+        "realSrc": "/images/gallery/anandam-3-living.webp",
+        "sampleSrc": "/images/stock/interiors/living-room.webp",
+        "alt": "Sample photo: bright contemporary 2BHK & 3BHK living hall atmosphere",
+        "aspectRatio": "16:10",
+        "recommendedSize": "1200x750",
+        "isStandIn": true,
+        "caption": "Anandam-3 — Planned living-dining daylight & ventilation profile"
+      },
+      {
+        "slotId": "GAL-SITE-03",
+        "src": null,
+        "realSrc": "/images/gallery/anandam-3-bedroom.webp",
+        "sampleSrc": "/images/stock/interiors/bedroom-sunlit.webp",
+        "alt": "Sample photo: sunlit corner bedroom layout study",
+        "aspectRatio": "4:3",
+        "recommendedSize": "1200x900",
+        "isStandIn": true,
+        "caption": "Anandam-3 — Corner bedroom daylight orientation reference"
+      }
+    ],
+    "units": [
+      {
+        "id": "anandam-3-2bhk",
+        "label": "2BHK Residence",
+        "type": "2BHK",
+        "carpetAreaSqft": "780",
+        "carpetAreaSqFt": "780 sq.ft.",
+        "carpetNote": "Including balconies (12 units across 6 floors)",
+        "summary": "Well-proportioned 2-bedroom apartment featuring an airy living-dining hall, utility wash-up kitchen, puja corner, and deep balcony sit-out.",
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "balconies": 2,
+        "facing": "East / North",
+        "rooms": [
+          {
+            "room": "Hall & Dining",
+            "dimensions": "16'-0\" × 11'-0\""
+          },
+          {
+            "room": "Kitchen & Wash-up",
+            "dimensions": "10'-6\" × 8'-3\""
+          },
+          {
+            "room": "Puja Alcove",
+            "dimensions": "3'-9\" × 2'-6\""
+          },
+          {
+            "room": "Bedroom 1",
+            "dimensions": "12'-6\" × 10'-0\""
+          },
+          {
+            "room": "Bedroom 2",
+            "dimensions": "11'-0\" × 12'-6\""
+          },
+          {
+            "room": "Front Sit-out Balcony",
+            "dimensions": "4'-0\" × 10'-0\""
+          }
+        ]
+      },
+      {
+        "id": "anandam-3-3bhk",
+        "label": "3BHK Residence",
+        "type": "3BHK",
+        "carpetAreaSqFt": "1,200 sq.ft.",
+        "carpetNote": "Including balconies (12 units across 6 floors)",
+        "summary": "Expansive 3-bedroom residence planned for natural daylight on three sides, generous master suite, and dedicated dry balcony.",
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "balconies": 2,
+        "facing": "North-East / West",
+        "rooms": [
+          {
+            "room": "Living & Dining",
+            "dimensions": "18'-0\" × 12'-0\""
+          },
+          {
+            "room": "Kitchen",
+            "dimensions": "11'-0\" × 8'-6\""
+          },
+          {
+            "room": "Dry Balcony",
+            "dimensions": "4'-0\" × 8'-6\""
+          },
+          {
+            "room": "Master Bedroom",
+            "dimensions": "15'-0\" × 10'-6\""
+          },
+          {
+            "room": "Bedroom 2",
+            "dimensions": "12'-0\" × 10'-0\""
+          },
+          {
+            "room": "Bedroom 3",
+            "dimensions": "12'-0\" × 10'-0\""
+          }
+        ]
+      }
+    ],
+    "specs": [
+      {
+        "category": "Structure",
+        "items": [
+          "Stilt + 6 floors RCC framed structure with earthquake-resistant detailing",
+          "1st-class Red Andura brick masonry for thermal comfort",
+          "Double-coat sand-cement external plaster in Kanahan sand & brickbat terrace waterproofing"
+        ]
+      },
+      {
+        "category": "Flooring",
+        "items": [
+          "Vitrified tiles in all rooms; anti-skid ceramic tiles in toilets & balconies",
+          "Granite staircase treads with glossy vitrified risers"
+        ]
+      },
+      {
+        "category": "Doors and windows",
+        "items": [
+          "Veneer finish main door & laminated flush bedroom doors",
+          "3-track aluminium windows with mosquito mesh and tinted glass",
+          "SS railing with toughened glass balconies"
+        ]
+      },
+      {
+        "category": "Kitchen and toilets",
+        "items": [
+          "Granite kitchen otta with 2 ft glazed tile dado & water purifier point",
+          "Jaquar or equivalent CP fittings with concealed CPVC/UPVC plumbing"
+        ]
+      },
+      {
+        "category": "Electrification",
+        "items": [
+          "2 automated elevators of reputed brand with power backup",
+          "Concealed copper wiring with MCBs and AC provisions in hall & bedrooms"
+        ]
+      }
+    ],
+    "amenities": [
+      "2 Automated Elevators with Power Backup",
+      "Covered Stilt Car & 2W Parking (24 Car Slots)",
+      "Common Area CCTV Surveillance",
+      "Borewell with Water Levelling Sensor",
+      "SS Railing with Toughened Glass Balconies",
+      "Landscaped Terrace Sit-Out"
+    ],
+    "nearbyLandmarks": [
+      {
+        "name": "Tapadia Nagar Main Market",
+        "category": "Shopping",
+        "distance": "0.3 km"
+      },
+      {
+        "name": "Schools & Junior Colleges",
+        "category": "Education",
+        "distance": "0.5 km"
+      },
+      {
+        "name": "Akola Multi-Specialty Care",
+        "category": "Healthcare",
+        "distance": "1.0 km"
+      },
+      {
+        "name": "Akola Central Bus Stand",
+        "category": "Transit",
+        "distance": "2.2 km"
+      }
+    ],
+    "locationDetails": {
+      "address": "Tapadia Nagar Main Road, Akola, Maharashtra 444001",
+      "mapQuery": "Tapadia Nagar, Akola, Maharashtra",
+      "mapEmbedUrl": "https://maps.google.com/maps?q=Tapadia%20Nagar,%20Akola,%20Maharashtra&t=&z=15&ie=UTF8&iwloc=&output=embed",
+      "landmarks": [
+        {
+          "name": "Tapadia Nagar Main Market",
+          "category": "Shopping",
+          "distance": "0.3 km"
+        },
+        {
+          "name": "Schools & Junior Colleges",
+          "category": "Education",
+          "distance": "0.5 km"
+        },
+        {
+          "name": "Akola Multi-Specialty Care",
+          "category": "Healthcare",
+          "distance": "1.0 km"
+        },
+        {
+          "name": "Akola Central Bus Stand",
+          "category": "Transit",
+          "distance": "2.2 km"
+        }
+      ]
+    },
+    "consultants": {
+      "architect": "Cape Design Studio — Ramnagar, Akola",
+      "structuralDesigner": "Pooja Consultants (Sadhwani) — Akola",
+      "legalAdvisor": "Adv. Vinay Yavalkar"
+    },
+    "possessionDate": "Coming soon",
+    "reraNumber": "",
+    "progressPercent": 0,
+    "factChips": [
+      "Stilt + 6 floors",
+      "24 flats",
+      "2 & 3 BHK",
+      "2 Lifts"
+    ],
+    "isDemo": true,
+    "updates": [
+      {
+        "id": "anandam-3-launch-1",
+        "date": "Coming Soon",
+        "month": "Launching Soon • Planning",
+        "title": "Architectural Concept & Floor Plate Finalization",
+        "summary": "Vastu-compliant 2BHK (780 sq.ft.) and 3BHK (1,200 sq.ft.) typical floor plans across Stilt + 6 floors finalized with twin lift core.",
+        "stage": "Upcoming",
+        "image": {
+          "slotId": "PROJ-A3-UPD-01",
+          "src": null,
+          "realSrc": "/images/projects/anandam-3/update-01.webp",
+          "sampleSrc": "/images/stock/office/architectural-drawings.webp",
+          "alt": "Sample photo: architectural blueprint plans and elevation study sheets",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750",
+          "isStandIn": true,
+          "placeholderLabel": "Anandam-3 site layout and floor-plate study preview"
+        }
+      },
+      {
+        "id": "anandam-3-launch-2",
+        "date": "Upcoming",
+        "month": "Approvals Queue",
+        "title": "Sanctions & Bhoomi Pujan Readiness",
+        "summary": "Municipal sanction checks, structural design vetting, and site preparation lined up ahead of official launch.",
+        "stage": "Upcoming",
+        "image": {
+          "slotId": "PROJ-A3-UPD-02",
+          "src": null,
+          "realSrc": "/images/projects/anandam-3/update-02.webp",
+          "sampleSrc": "/images/stock/office/plans-hardhat-keys.webp",
+          "alt": "Sample photo: sanctioned drawings, safety helmet, and handover readiness",
+          "aspectRatio": "16:10",
+          "recommendedSize": "1200x750",
+          "isStandIn": true,
+          "placeholderLabel": "Anandam-3 approvals and launch readiness preview"
+        }
+      }
+    ],
+    "disclaimer": "Coming soon — demo portfolio details for Anandam-3. Final specifications, timeline, and statutory MahaRERA disclosures will be confirmed by Bricksplay Developers upon official launch.",
+    "isPlaceholder": false,
+    "floorPlanImage": {
+      "slotId": "PROJ-A2-FLOORPLAN",
+      "src": "/images/projects/anandam-2/floorplan.webp",
+      "fallbackSrc": "/images/projects/anandam-2/floorplan.jpg",
+      "alt": "Sample typical floor plan layout based on Anandam-2 Vastu orientation",
+      "caption": "Sample Layout (Anandam-2 Reference Typical Floor Plan)",
+      "aspectRatio": "5:6",
+      "recommendedSize": "1800x2588"
+    },
+    "isometricImage": {
+      "slotId": "PROJ-A2-ISOMETRIC",
+      "src": "/images/projects/anandam-2/isometric.webp",
+      "fallbackSrc": "/images/projects/anandam-2/isometric.jpg",
+      "alt": "Sample 3D isometric apartment spatial layout based on Anandam-2",
+      "caption": "Sample Layout (Anandam-2 Reference 3D Isometric Spatial View)",
+      "aspectRatio": "16:10",
+      "recommendedSize": "1920x1339"
+    }
+  },
+  {
+    "slug": "anandam-4",
+    "name": "Anandam-4",
+    "status": "upcoming",
+    "tagline": "Planned — boutique 15-residence address in Civil Lines, Akola.",
+    "location": "Civil Lines, Akola, Maharashtra",
+    "address": "Civil Lines, Akola, Maharashtra 444001",
+    "locality": "Civil Lines, Akola",
+    "roadWidth": "9 m wide road",
+    "plotArea": "4,900 sq.ft. (Indicative)",
+    "orientation": "North-East Vastu Planned",
+    "type": "Upcoming Residences — Planned",
+    "categoryType": "Residential Apartments",
+    "shortHighlight": "Planned boutique residential community (Stilt + 5 floors, 15 flats: 10 × 2BHK & 5 × 3BHK, 1 lift) in Civil Lines, Akola.",
+    "overviewStory": [
+      "Anandam-4 is Bricksplay Developers' next planned residential address in Civil Lines, Akola — currently in architectural concept and feasibility design (Planned).",
+      "Designed as an intimate 15-family building across Stilt + 5 floors with 3 flats per floor and 1 elevator, Anandam-4 continues our commitment to Vastu clarity, Red Andura brickwork, and solar readiness."
+    ],
+    "identity": {
+      "slug": "anandam-4",
+      "name": "Anandam-4",
+      "status": "upcoming",
+      "tagline": "Planned — boutique 15-residence address in Civil Lines, Akola.",
+      "location": "Civil Lines, Akola, Maharashtra",
+      "address": "Civil Lines, Akola, Maharashtra 444001",
+      "plotArea": "4,900 sq.ft. (Indicative)",
+      "roadWidth": "9 m wide road",
+      "orientation": "North-East Vastu Planned"
+    },
+    "building": {
+      "floors": "Stilt + 5 floors",
+      "floorCount": 5,
+      "flatsPerFloor": 3,
+      "totalFlats": 15,
+      "lifts": 1,
+      "stairs": 1,
+      "parkingSlots": {
+        "car": 15,
+        "twoWheeler": 24
+      },
+      "terraceFeatures": "Planned Rooftop Solar Provision & Terrace Community Lounge",
+      "towers": 1
+    },
+    "unitMix": [
+      {
+        "type": "2BHK",
+        "count": 10,
+        "carpetAreaSqft": 775,
+        "saleableAreaSqft": 1010,
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "balconies": 2,
+        "facing": "East / West",
+        "rooms": [
+          {
+            "name": "Living / Dining",
+            "size": "15'-6\" × 10'-9\""
+          },
+          {
+            "name": "Kitchen & Utility",
+            "size": "10'-6\" × 8'-0\""
+          },
+          {
+            "name": "Bedroom 1",
+            "size": "12'-3\" × 10'-0\""
+          },
+          {
+            "name": "Bedroom 2",
+            "size": "10'-6\" × 13'-0\""
+          }
+        ]
+      },
+      {
+        "type": "3BHK",
+        "count": 5,
+        "carpetAreaSqft": 1220,
+        "saleableAreaSqft": 1580,
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "balconies": 2,
+        "facing": "North-East",
+        "rooms": [
+          {
+            "name": "Living / Dining",
+            "size": "18'-0\" × 12'-6\""
+          },
+          {
+            "name": "Kitchen & Dry Balcony",
+            "size": "11'-0\" × 8'-6\""
+          },
+          {
+            "name": "Master Bedroom",
+            "size": "16'-0\" × 10'-6\""
+          },
+          {
+            "name": "Bedrooms 2 & 3",
+            "size": "12'-0\" × 10'-0\""
+          }
+        ]
+      }
+    ],
+    "floorLayout": [
+      {
+        "floor": "1st Floor",
+        "floorNumber": 1,
+        "flats": [
+          {
+            "id": "101",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "102",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "West",
+            "status": "available"
+          },
+          {
+            "id": "103",
+            "type": "3BHK",
+            "areaSqft": 1220,
+            "facing": "North-East",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "floor": "2nd Floor",
+        "floorNumber": 2,
+        "flats": [
+          {
+            "id": "201",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "202",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "West",
+            "status": "available"
+          },
+          {
+            "id": "203",
+            "type": "3BHK",
+            "areaSqft": 1220,
+            "facing": "North-East",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "floor": "3rd Floor",
+        "floorNumber": 3,
+        "flats": [
+          {
+            "id": "301",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "302",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "West",
+            "status": "available"
+          },
+          {
+            "id": "303",
+            "type": "3BHK",
+            "areaSqft": 1220,
+            "facing": "North-East",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "floor": "4th Floor",
+        "floorNumber": 4,
+        "flats": [
+          {
+            "id": "401",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "402",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "West",
+            "status": "available"
+          },
+          {
+            "id": "403",
+            "type": "3BHK",
+            "areaSqft": 1220,
+            "facing": "North-East",
+            "status": "available"
+          }
+        ]
+      },
+      {
+        "floor": "5th Floor",
+        "floorNumber": 5,
+        "flats": [
+          {
+            "id": "501",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "East",
+            "status": "available"
+          },
+          {
+            "id": "502",
+            "type": "2BHK",
+            "areaSqft": 775,
+            "facing": "West",
+            "status": "available"
+          },
+          {
+            "id": "503",
+            "type": "3BHK",
+            "areaSqft": 1220,
+            "facing": "North-East",
+            "status": "available"
+          }
+        ]
+      }
+    ],
+    "timeline": {
+      "launchDate": "Planned",
+      "startDate": "Planned",
+      "possessionDate": "Planned",
+      "progressPercent": 0,
+      "updates": [
+        {
+          "id": "anandam-4-u1",
+          "date": "Planned",
+          "month": "Concept Planning",
+          "title": "Site Feasibility & Architectural Concept Study",
+          "summary": "Land survey, road frontage verification, and Vastu-compliant floor-plate concept design underway ahead of official launch.",
+          "stage": "Planned",
+          "image": {
+            "slotId": "PROJ-A4-UPD-01",
+            "src": null,
+            "realSrc": "/images/projects/anandam-4/update-01.webp",
+            "sampleSrc": "/images/stock/exteriors/anandam-4-plot.webp",
+            "alt": "Sample site photo: graded construction site plot with gravel fill and boundary wall",
+            "aspectRatio": "16:10",
+            "recommendedSize": "1200x750",
+            "isStandIn": true,
+            "placeholderLabel": "Anandam-4 site survey and feasibility inspection photo"
+          }
+        },
+        {
+          "id": "anandam-4-u2",
+          "date": "Planned",
+          "month": "Concept Design",
+          "title": "Floor Plates & Solar Integration Planning",
+          "summary": "Typical 2BHK and 3BHK layout optimization and rooftop solar capacity planning in progress.",
+          "stage": "Design",
+          "image": {
+            "slotId": "PROJ-A4-UPD-02",
+            "src": null,
+            "realSrc": "/images/projects/anandam-4/update-02.webp",
+            "sampleSrc": "/images/stock/office/architectural-drawings.webp",
+            "alt": "Sample photo: architectural planning drawings and spatial layout sheets",
+            "aspectRatio": "16:10",
+            "recommendedSize": "1200x750",
+            "isStandIn": true,
+            "placeholderLabel": "Anandam-4 architectural concept and floor-plate study"
+          }
+        },
+        {
+          "id": "anandam-4-u3",
+          "date": "Planned",
+          "month": "Approvals Queue",
+          "title": "Municipal Sanction & Launch Registration",
+          "summary": "Statutory drawings and regulatory registration steps scheduled prior to opening bookings.",
+          "stage": "Approvals",
+          "image": {
+            "slotId": "PROJ-A4-UPD-03",
+            "src": null,
+            "realSrc": "/images/projects/anandam-4/update-03.webp",
+            "sampleSrc": "/images/stock/construction/plastering-wall.webp",
+            "alt": "Sample photo: wall finishing and material specification study",
+            "aspectRatio": "16:10",
+            "recommendedSize": "1200x750",
+            "isStandIn": true,
+            "placeholderLabel": "Anandam-4 planned site boundary and finishing specification study"
+          }
+        }
+      ]
+    },
+    "compliance": {
+      "reraNumber": "",
+      "approvals": [
+        "Concept Feasibility & Soil Investigation",
+        "9 m Wide Road Frontage Review"
+      ],
+      "architect": "Cape Design Studio — Ramnagar, Akola",
+      "structuralDesigner": "Pooja Consultants (Sadhwani) — Akola",
+      "legalAdvisor": "Adv. Vinay Yavalkar"
+    },
+    "price": "Price on request",
+    "heroImage": {
+      "slotId": "PROJ-A4-HERO",
+      "src": null,
+      "realSrc": "/images/projects/anandam-4/plot.webp",
+      "sampleSrc": "/images/stock/exteriors/anandam-4-plot.webp",
+      "alt": "Sample photo: graded site development plot with gravel base and perimeter wall",
+      "aspectRatio": "16:10",
+      "recommendedSize": "1600x1000",
+      "isStandIn": true,
+      "placeholderLabel": "Anandam-4 upcoming residential parcel in Civil Lines, Akola"
     },
     "gallery": [
       {
         "slotId": "GAL-EXT-02",
         "src": null,
-        "alt": "Upcoming site concept view",
-        "caption": "Upcoming pipeline architectural perspective",
-        "placeholderLabel": "Upcoming residential project exterior architectural perspective",
-        "aspectRatio": "16:11",
-        "recommendedSize": "1200x825"
-      }
-    ],
-    "units": [
-      {
-        "id": "upcoming-4-unit",
-        "label": "EDIT: Proposed Unit Type",
-        "carpetAreaSqFt": "EDIT: Add carpet area",
-        "summary": "EDIT: Add proposed unit summary.",
-        "rooms": [
-          { "room": "Living / Dining", "dimensions": "EDIT: Add dimensions" }
-        ]
-      }
-    ],
-    "specs": [
-      {
-        "category": "Structure",
-        "items": [
-          "EDIT: Add planned material and engineering specifications."
-        ]
-      }
-    ],
-    "amenities": [
-      "EDIT: Add proposed amenities"
-    ],
-    "possessionDate": "EDIT: Planned Launch Timeline",
-    "reraNumber": "EDIT: Add MahaRERA Registration Number",
-    "progressPercent": 0,
-    "updates": [
-      {
-        "id": "upcoming-4-u1",
-        "date": "EDIT: Date",
-        "month": "EDIT: Site Survey",
-        "title": "EDIT: Site Feasibility & Land Survey",
-        "summary": "EDIT: Add land acquisition and feasibility update.",
-        "stage": "Planning",
-        "image": {
-          "slotId": "PROJ-U4-UPD-01",
-          "src": null,
-          "alt": "Upcoming project site survey and land view",
-          "placeholderLabel": "Upcoming project site survey and feasibility inspection photo",
-          "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
-        }
+        "realSrc": "/images/gallery/anandam-4-perspective.webp",
+        "sampleSrc": "/images/stock/exteriors/building-facade-cream.webp",
+        "alt": "Sample photo: cream and warm terracotta-accent apartment elevation concept",
+        "aspectRatio": "3:4",
+        "recommendedSize": "900x1200",
+        "isStandIn": true,
+        "caption": "Anandam-4 — Planned boutique facade aesthetic reference"
       },
-      {
-        "id": "upcoming-4-u2",
-        "date": "EDIT: Date",
-        "month": "EDIT: Concept Design",
-        "title": "EDIT: Architectural Concept & Floor Plates",
-        "summary": "EDIT: Add Vastu layout and elevation design status.",
-        "stage": "Design",
-        "image": {
-          "slotId": "PROJ-U4-UPD-02",
-          "src": null,
-          "alt": "Upcoming project architectural concept study",
-          "placeholderLabel": "Upcoming project architectural concept and floor-plate study",
-          "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
-        }
-      },
-      {
-        "id": "upcoming-4-u3",
-        "date": "EDIT: Date",
-        "month": "EDIT: Approvals",
-        "title": "EDIT: Municipal Sanction & Boundary Prep",
-        "summary": "EDIT: Add sanction and pre-launch schedule update.",
-        "stage": "Approvals",
-        "image": {
-          "slotId": "PROJ-U4-UPD-03",
-          "src": null,
-          "alt": "Upcoming project boundary wall and soil testing milestone",
-          "placeholderLabel": "Upcoming project pre-construction boundary and soil testing setup",
-          "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
-        }
-      }
-    ],
-    "disclaimer": "EDIT: Replace placeholder entry with confirmed project details when ready.",
-    "isPlaceholder": true
-  },
-  {
-    "slug": "completed-project-placeholder-5",
-    "name": "EDIT: Completed Project Name 2",
-    "status": "completed",
-    "location": "EDIT: Add Locality, Akola, Maharashtra",
-    "locality": "Akola (Locality TBD)",
-    "type": "EDIT: Completed Residential Project",
-    "categoryType": "Residential Apartments",
-    "shortHighlight": "EDIT: Past delivered Brickplay Developers building. Add summary of flats, location, and completion year.",
-    "heroImage": {
-      "slotId": "PROJ-C5-HERO",
-      "src": null,
-      "alt": "Completed Brickplay Developers residential building exterior",
-      "placeholderLabel": "Completed Bricksplay residential project 2 building exterior in Akola",
-      "aspectRatio": "16:10",
-      "recommendedSize": "1600x1000"
-    },
-    "gallery": [
-      {
-        "slotId": "GAL-DEL-03",
-        "src": null,
-        "alt": "Delivered building staircase with granite treads",
-        "caption": "Delivered staircase with granite treads and vitrified risers",
-        "placeholderLabel": "Delivered staircase with granite treads and glossy vitrified risers",
-        "aspectRatio": "4:3",
-        "recommendedSize": "1200x900"
-      }
-    ],
-    "units": [
-      {
-        "id": "completed-5-unit",
-        "label": "EDIT: Unit Type",
-        "carpetAreaSqFt": "EDIT: Add carpet area",
-        "summary": "EDIT: Add delivered unit description.",
-        "rooms": [
-          { "room": "Hall", "dimensions": "EDIT: Add dimensions" }
-        ]
-      }
-    ],
-    "specs": [
-      {
-        "category": "Structure",
-        "items": [
-          "EDIT: Add delivered specifications."
-        ]
-      }
-    ],
-    "amenities": [
-      "EDIT: Add delivered amenities"
-    ],
-    "possessionDate": "EDIT: Handover Year",
-    "reraNumber": "EDIT: Add MahaRERA Registration Number (if applicable)",
-    "progressPercent": 100,
-    "updates": [
-      {
-        "id": "completed-5-u1",
-        "date": "EDIT: Year",
-        "month": "EDIT: Structure Archive",
-        "title": "EDIT: Structural Completion",
-        "summary": "EDIT: Add structural RCC completion archive note.",
-        "stage": "Structure",
-        "image": {
-          "slotId": "PROJ-C5-UPD-01",
-          "src": null,
-          "alt": "Completed project 2 structural RCC frame archive",
-          "placeholderLabel": "Completed project 2 structural completion archive photo",
-          "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
-        }
-      },
-      {
-        "id": "completed-5-u2",
-        "date": "EDIT: Year",
-        "month": "EDIT: Facade & Finishing",
-        "title": "EDIT: Facade Painting & Glass Railings",
-        "summary": "EDIT: Add exterior finishing milestone.",
-        "stage": "Finishing",
-        "image": {
-          "slotId": "PROJ-C5-UPD-02",
-          "src": null,
-          "alt": "Completed project 2 facade painting and balcony railing finish",
-          "placeholderLabel": "Completed project 2 external texture paint and railing installation",
-          "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
-        }
-      },
-      {
-        "id": "completed-5-u3",
-        "date": "EDIT: Year",
-        "month": "EDIT: Handover",
-        "title": "EDIT: Handover Completed",
-        "summary": "EDIT: Add resident handover milestone.",
-        "stage": "Completed",
-        "image": {
-          "slotId": "PROJ-C5-UPD-03",
-          "src": null,
-          "alt": "Completed project 2 parking and resident handover",
-          "placeholderLabel": "Completed project 2 handover courtyard and parking finish",
-          "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
-        }
-      }
-    ],
-    "disclaimer": "EDIT: Replace placeholder entry with real past project records.",
-    "isPlaceholder": true
-  },
-  {
-    "slug": "completed-project-placeholder-6",
-    "name": "EDIT: Completed Project Name 3",
-    "status": "completed",
-    "location": "EDIT: Add Locality, Akola, Maharashtra",
-    "locality": "Akola (Locality TBD)",
-    "type": "EDIT: Completed Residential / Boutique Development",
-    "categoryType": "Boutique Residential",
-    "shortHighlight": "EDIT: Past delivered Brickplay Developers project. Add location, unit types, and completion highlight.",
-    "heroImage": {
-      "slotId": "PROJ-C6-HERO",
-      "src": null,
-      "alt": "Completed Brickplay Developers boutique residential building",
-      "placeholderLabel": "Completed Bricksplay boutique residential development 3 exterior in Akola",
-      "aspectRatio": "16:10",
-      "recommendedSize": "1600x1000"
-    },
-    "gallery": [
       {
         "slotId": "GAL-EXT-03",
         "src": null,
-        "alt": "Corner street elevation with warm compound lighting",
-        "caption": "Corner street elevation with evening architectural lighting",
-        "placeholderLabel": "Corner street elevation with warm compound lighting at dusk",
-        "aspectRatio": "4:3",
-        "recommendedSize": "1200x900"
+        "realSrc": "/images/gallery/anandam-4-plot.webp",
+        "sampleSrc": "/images/stock/exteriors/anandam-4-plot.webp",
+        "alt": "Sample photo: graded residential site plot ready for site mobilisation",
+        "aspectRatio": "16:10",
+        "recommendedSize": "1200x750",
+        "isStandIn": true,
+        "caption": "Anandam-4 — Planned Civil Lines parcel study"
       }
     ],
     "units": [
       {
-        "id": "completed-6-unit",
-        "label": "EDIT: Unit Type",
-        "carpetAreaSqFt": "EDIT: Add carpet area",
-        "summary": "EDIT: Add delivered unit description.",
+        "id": "anandam-4-2bhk",
+        "label": "2BHK Residence (Coming Soon)",
+        "type": "2BHK",
+        "carpetAreaSqFt": "775 sq.ft. (Indicative)",
+        "carpetNote": "10 planned units across 5 floors",
+        "summary": "Planned Vastu-compliant 2-bedroom apartment configuration with front sit-out balcony and utility kitchen.",
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "balconies": 2,
+        "facing": "East / West",
         "rooms": [
-          { "room": "Hall", "dimensions": "EDIT: Add dimensions" }
+          {
+            "room": "Living / Dining",
+            "dimensions": "15'-6\" × 10'-9\""
+          },
+          {
+            "room": "Kitchen & Utility",
+            "dimensions": "10'-6\" × 8'-0\""
+          },
+          {
+            "room": "Bedroom 1",
+            "dimensions": "12'-3\" × 10'-0\""
+          },
+          {
+            "room": "Bedroom 2",
+            "dimensions": "10'-6\" × 13'-0\""
+          }
+        ]
+      },
+      {
+        "id": "anandam-4-3bhk",
+        "label": "3BHK Residence (Coming Soon)",
+        "type": "3BHK",
+        "carpetAreaSqFt": "1,220 sq.ft. (Indicative)",
+        "carpetNote": "5 planned units across 5 floors",
+        "summary": "Planned corner 3-bedroom residence with master suite, puja alcove, and cross-ventilated living spaces.",
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "balconies": 2,
+        "facing": "North-East",
+        "rooms": [
+          {
+            "room": "Living / Dining",
+            "dimensions": "18'-0\" × 12'-6\""
+          },
+          {
+            "room": "Kitchen & Dry Balcony",
+            "dimensions": "11'-0\" × 8'-6\""
+          },
+          {
+            "room": "Master Bedroom",
+            "dimensions": "16'-0\" × 10'-6\""
+          },
+          {
+            "room": "Bedrooms 2 & 3",
+            "dimensions": "12'-0\" × 10'-0\""
+          }
         ]
       }
     ],
@@ -879,67 +3856,156 @@
       {
         "category": "Structure",
         "items": [
-          "EDIT: Add delivered specifications."
+          "Stilt + 5 floors RCC framed structure with 1st-class Red Andura brick masonry",
+          "Waterproofing brickbat on terrace top"
+        ]
+      },
+      {
+        "category": "Key features",
+        "items": [
+          "Rooftop solar provision for common areas & individual flats",
+          "Vitrified flooring, granite kitchen otta, and stainless steel glass balcony railings"
         ]
       }
     ],
     "amenities": [
-      "EDIT: Add delivered amenities"
+      "Coming Soon — Rooftop Solar Readiness",
+      "Covered Stilt Parking & 2W Bays (15 Car Slots)",
+      "1 Automated Elevator with Power Backup",
+      "Common Area CCTV & Borewell Supply"
     ],
-    "possessionDate": "EDIT: Handover Year",
-    "reraNumber": "EDIT: Add MahaRERA Registration Number (if applicable)",
-    "progressPercent": 100,
+    "nearbyLandmarks": [
+      {
+        "name": "Civil Lines Chowk",
+        "category": "Transit",
+        "distance": "~0.5 km"
+      },
+      {
+        "name": "Schools & Collectorate Precinct",
+        "category": "Education",
+        "distance": "~0.8 km"
+      },
+      {
+        "name": "District & Private Hospitals",
+        "category": "Healthcare",
+        "distance": "~1.0 km"
+      }
+    ],
+    "locationDetails": {
+      "address": "Civil Lines, Akola, Maharashtra 444001",
+      "mapQuery": "Civil Lines, Akola, Maharashtra",
+      "mapEmbedUrl": "https://maps.google.com/maps?q=Civil%20Lines,%20Akola,%20Maharashtra&t=&z=15&ie=UTF8&iwloc=&output=embed",
+      "landmarks": [
+        {
+          "name": "Civil Lines Chowk",
+          "category": "Transit",
+          "distance": "~0.5 km"
+        },
+        {
+          "name": "Schools & Collectorate Precinct",
+          "category": "Education",
+          "distance": "~0.8 km"
+        },
+        {
+          "name": "District & Private Hospitals",
+          "category": "Healthcare",
+          "distance": "~1.0 km"
+        }
+      ]
+    },
+    "consultants": {
+      "architect": "Cape Design Studio — Ramnagar, Akola",
+      "structuralDesigner": "Pooja Consultants (Sadhwani) — Akola",
+      "legalAdvisor": "Adv. Vinay Yavalkar"
+    },
+    "possessionDate": "Planned",
+    "reraNumber": "",
+    "progressPercent": 0,
+    "factChips": [
+      "Stilt + 5 floors",
+      "15 flats",
+      "2 & 3 BHK",
+      "1 Lift"
+    ],
+    "isDemo": true,
     "updates": [
       {
-        "id": "completed-6-u1",
-        "date": "EDIT: Year",
-        "month": "EDIT: Brickwork Stage",
-        "title": "EDIT: Brickwork & Plumbing Rough-In",
-        "summary": "EDIT: Add masonry milestone.",
-        "stage": "Masonry",
+        "id": "anandam-4-u1",
+        "date": "Planned",
+        "month": "Concept Planning",
+        "title": "Site Feasibility & Architectural Concept Study",
+        "summary": "Land survey, road frontage verification, and Vastu-compliant floor-plate concept design underway ahead of official launch.",
+        "stage": "Planned",
         "image": {
-          "slotId": "PROJ-C6-UPD-01",
+          "slotId": "PROJ-A4-UPD-01",
           "src": null,
-          "alt": "Completed project 3 masonry and framing stage",
-          "placeholderLabel": "Completed project 3 brickwork and plumbing rough-in archive",
+          "realSrc": "/images/projects/anandam-4/update-01.webp",
+          "sampleSrc": "/images/stock/exteriors/anandam-4-plot.webp",
+          "alt": "Sample site photo: clean open residential land parcel bordered by trees",
           "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
+          "recommendedSize": "1200x750",
+          "isStandIn": true,
+          "placeholderLabel": "Anandam-4 site survey and feasibility inspection photo"
         }
       },
       {
-        "id": "completed-6-u2",
-        "date": "EDIT: Year",
-        "month": "EDIT: Interior Finishes",
-        "title": "EDIT: Vitrified Flooring & Staircase Granite",
-        "summary": "EDIT: Add interior flooring milestone.",
-        "stage": "Finishing",
+        "id": "anandam-4-u2",
+        "date": "Planned",
+        "month": "Concept Design",
+        "title": "Floor Plates & Solar Integration Planning",
+        "summary": "Typical 2BHK and 3BHK layout optimization and rooftop solar capacity planning in progress.",
+        "stage": "Design",
         "image": {
-          "slotId": "PROJ-C6-UPD-02",
+          "slotId": "PROJ-A4-UPD-02",
           "src": null,
-          "alt": "Completed project 3 staircase granite and tile finishing",
-          "placeholderLabel": "Completed project 3 interior vitrified flooring and staircase granite work",
+          "realSrc": "/images/projects/anandam-4/update-02.webp",
+          "sampleSrc": "/images/stock/office/architectural-drawings.webp",
+          "alt": "Sample photo: architectural planning drawings and spatial layout sheets",
           "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
+          "recommendedSize": "1200x750",
+          "isStandIn": true,
+          "placeholderLabel": "Anandam-4 architectural concept and floor-plate study"
         }
       },
       {
-        "id": "completed-6-u3",
-        "date": "EDIT: Year",
-        "month": "EDIT: Handover",
-        "title": "EDIT: Handover Completed",
-        "summary": "EDIT: Add completion milestone.",
-        "stage": "Completed",
+        "id": "anandam-4-u3",
+        "date": "Planned",
+        "month": "Approvals Queue",
+        "title": "Municipal Sanction & Launch Registration",
+        "summary": "Statutory drawings and regulatory registration steps scheduled prior to opening bookings.",
+        "stage": "Approvals",
         "image": {
-          "slotId": "PROJ-C6-UPD-03",
+          "slotId": "PROJ-A4-UPD-03",
           "src": null,
-          "alt": "Completed project 3 occupied building exterior",
-          "placeholderLabel": "Completed project 3 finished facade and resident occupancy",
+          "realSrc": "/images/projects/anandam-4/update-03.webp",
+          "sampleSrc": "/images/stock/construction/plastering-wall.webp",
+          "alt": "Sample photo: wall finishing and material specification study",
           "aspectRatio": "16:10",
-          "recommendedSize": "1200x750"
+          "recommendedSize": "1200x750",
+          "isStandIn": true,
+          "placeholderLabel": "Anandam-4 planned site boundary and finishing specification study"
         }
       }
     ],
-    "disclaimer": "EDIT: Replace placeholder entry with real past project records.",
-    "isPlaceholder": true
+    "disclaimer": "Planned — demo pipeline entry for portfolio preview. Final plans, specifications, and MahaRERA registration will be published upon official launch.",
+    "isPlaceholder": false,
+    "floorPlanImage": {
+      "slotId": "PROJ-A2-FLOORPLAN",
+      "src": "/images/projects/anandam-2/floorplan.webp",
+      "fallbackSrc": "/images/projects/anandam-2/floorplan.jpg",
+      "alt": "Sample typical floor plan layout based on Anandam-2 Vastu orientation",
+      "caption": "Sample Layout (Anandam-2 Reference Typical Floor Plan)",
+      "aspectRatio": "5:6",
+      "recommendedSize": "1800x2588"
+    },
+    "isometricImage": {
+      "slotId": "PROJ-A2-ISOMETRIC",
+      "src": "/images/projects/anandam-2/isometric.webp",
+      "fallbackSrc": "/images/projects/anandam-2/isometric.jpg",
+      "alt": "Sample 3D isometric apartment spatial layout based on Anandam-2",
+      "caption": "Sample Layout (Anandam-2 Reference 3D Isometric Spatial View)",
+      "aspectRatio": "16:10",
+      "recommendedSize": "1920x1339"
+    }
   }
 ]

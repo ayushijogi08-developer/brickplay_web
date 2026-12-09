@@ -1,20 +1,20 @@
 {
   "company": {
-    "name": "Brickplay Developers",
+    "name": "Bricksplay Developers",
     "displayName": "BRICKSPLAY DEVELOPERS",
     "tagline": "We value your dreams.",
     "city": "Akola",
     "state": "Maharashtra",
     "officeAddress": "Jatharpeth Road, Rautwadi, Akola, Maharashtra 444005",
-    "mahareraNote": "EDIT: Add company / active project MahaRERA registration numbers once issued.",
+    "mahareraNote": "Project-wise MahaRERA registration numbers are published on individual project pages and verified at our Akola office prior to booking.",
     "legalDisclaimer": "All architectural renders, floor plans, dimensions, specifications, and amenities shown on this website are purely conceptual presentations and indicative in nature, subject to amendment or modification without prior notice. Please verify statutory MahaRERA disclosures and final agreement terms directly at our Akola office before booking."
   },
   "contact": {
     "person": "Ravi Patil",
     "phones": ["9881022848", "7447724445"],
     "whatsappNumber": "919881022848",
-    "email": "EDIT: contact@bricksplaydevelopers.com",
-    "officeHours": "EDIT: Mon–Sat, 10:00 AM – 7:00 PM"
+    "email": "contact@bricksplaydevelopers.com",
+    "officeHours": "Mon–Sat, 10:00 AM – 7:00 PM"
   },
   "navigation": [
     { "label": "Home", "href": "/" },
@@ -25,8 +25,8 @@
     { "label": "Contact", "href": "/contact" }
   ],
   "socials": [
-    { "platform": "Instagram", "href": "#instagram-edit", "handle": "EDIT: @bricksplaydevelopers" },
-    { "platform": "Facebook", "href": "#facebook-edit", "handle": "EDIT: /bricksplaydevelopers" },
-    { "platform": "YouTube", "href": "#youtube-edit", "handle": "EDIT: @bricksplaydevelopers" }
+    { "platform": "Instagram", "href": "#instagram", "handle": "@bricksplaydevelopers" },
+    { "platform": "Facebook", "href": "#facebook", "handle": "/bricksplaydevelopers" },
+    { "platform": "YouTube", "href": "#youtube", "handle": "@bricksplaydevelopers" }
   ]
 }

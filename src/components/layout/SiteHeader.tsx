@@ -19,6 +19,9 @@ export function SiteHeader() {
   const [headerTone, setHeaderTone] = useState<"dark" | "light">("dark");
   const lastYRef = useRef(0);
   const rafRef = useRef<number | null>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const wasMenuOpenRef = useRef(false);
 
   const navItems = [
     { label: t.nav.home, href: "/" },
@@ -35,16 +38,54 @@ export function SiteHeader() {
     return () => window.cancelAnimationFrame(id);
   }, [pathname]);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll and trap focus inside full-screen mobile drawer
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen) {
+      if (wasMenuOpenRef.current) {
+        wasMenuOpenRef.current = false;
+        menuTriggerRef.current?.focus();
+      }
+      return;
+    }
+    wasMenuOpenRef.current = true;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    const getFocusables = () => {
+      if (!drawerRef.current) return [];
+      return Array.from(
+        drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+    };
+
+    const focusTimer = window.setTimeout(() => {
+      const first = getFocusables()[0];
+      first?.focus();
+    }, 40);
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusables = getFocusables();
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -167,7 +208,7 @@ export function SiteHeader() {
                     "link-underline-draw relative py-1 text-sm font-medium transition-colors duration-200",
                     isLightHeader
                       ? active
-                        ? "text-[#A6623A]"
+                        ? "text-[#824926]"
                         : "text-[#424041] hover:text-[#1F1C1B]"
                       : active
                         ? "text-[#DFB791]"
@@ -180,7 +221,7 @@ export function SiteHeader() {
                       aria-hidden="true"
                       className={[
                         "absolute inset-x-0 -bottom-0.5 h-[2px]",
-                        isLightHeader ? "bg-[#A6623A]" : "bg-[#DFB791]",
+                        isLightHeader ? "bg-[#824926]" : "bg-[#DFB791]",
                       ].join(" ")}
                     />
                   )}
@@ -199,7 +240,7 @@ export function SiteHeader() {
               className={[
                 "inline-flex items-center gap-1 rounded-[4px] border px-2.5 py-1.5 font-mono text-xs tracking-wider transition-colors",
                 isLightHeader
-                  ? "border-[#424041]/25 text-[#424041] hover:border-[#A6623A] hover:text-[#A6623A]"
+                  ? "border-[#424041]/25 text-[#424041] hover:border-[#824926] hover:text-[#824926]"
                   : "border-[#DFB791]/25 text-[#F6EFE6]/80 hover:border-[#DFB791]/60 hover:text-[#DFB791]",
               ].join(" ")}
             >
@@ -207,7 +248,7 @@ export function SiteHeader() {
                 className={
                   locale === "en"
                     ? isLightHeader
-                      ? "font-semibold text-[#A6623A]"
+                      ? "font-semibold text-[#824926]"
                       : "font-semibold text-[#DFB791]"
                     : ""
                 }
@@ -221,7 +262,7 @@ export function SiteHeader() {
                 className={
                   locale === "mr"
                     ? isLightHeader
-                      ? "font-semibold text-[#A6623A]"
+                      ? "font-semibold text-[#824926]"
                       : "font-semibold text-[#DFB791]"
                     : ""
                 }
@@ -244,12 +285,12 @@ export function SiteHeader() {
             </Link>
           </div>
 
-          {/* Mobile Controls */}
+          {/* Mobile Controls (>= 44px tap targets) */}
           <div className="flex items-center gap-2 lg:hidden">
             <Link
               href="/contact#enquire"
               className={[
-                "rounded-[4px] px-3 py-1.5 text-xs font-semibold transition-colors",
+                "inline-flex min-h-[44px] items-center rounded-[4px] px-3.5 text-xs font-semibold transition-colors active:scale-[0.98]",
                 isLightHeader
                   ? "bg-[#1F1C1B] text-[#DFB791]"
                   : "bg-[#DFB791] text-[#1F1C1B]",
@@ -258,15 +299,16 @@ export function SiteHeader() {
               {t.nav.enquire}
             </Link>
             <button
+              ref={menuTriggerRef}
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               className={[
-                "inline-flex h-10 w-10 items-center justify-center rounded-[4px] border transition-colors",
+                "inline-flex h-11 w-11 items-center justify-center rounded-[4px] border transition-colors active:scale-[0.96]",
                 isLightHeader
-                  ? "border-[#424041]/25 text-[#1F1C1B] hover:border-[#A6623A]"
+                  ? "border-[#424041]/25 text-[#1F1C1B] hover:border-[#824926]"
                   : "border-[#DFB791]/25 text-[#F6EFE6] hover:border-[#DFB791]",
               ].join(" ")}
             >
@@ -276,86 +318,108 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* Full-Screen Animated Mobile Menu */}
+      {/* Full-Screen Animated Mobile Menu (Self-contained focus trap + safe-area insets) */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            ref={drawerRef}
             id="mobile-navigation-drawer"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
             initial={{ opacity: 0, y: "-4%" }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: "-4%" }}
+            exit={{ opacity: 0, y: "-4%", transition: { duration: 0.16 } }}
             transition={{
               duration: MOTION.duration.base,
               ease: MOTION.ease.outExpo,
             }}
-            className="fixed inset-0 z-30 flex flex-col justify-between bg-[#1F1C1B] brick-grid-subtle pt-24 pb-24 px-6 lg:hidden overflow-y-auto"
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#1F1C1B] brick-grid-subtle pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(5.5rem,calc(4.25rem+env(safe-area-inset-bottom)))] pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] lg:hidden overflow-y-auto"
           >
-            <nav aria-label="Mobile Navigation Links" className="mt-6 flex flex-col gap-3">
-              {navItems.map((item, idx) => {
-                const active = isActive(item.href);
-                return (
-                  <motion.div
-                    key={item.href}
-                    initial={{ opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      delay: 0.04 * idx,
-                      duration: MOTION.duration.base,
-                      ease: MOTION.ease.outExpo,
-                    }}
-                  >
-                    <Link
-                      href={item.href}
-                      onClick={() => setMenuOpen(false)}
-                      className={[
-                        "flex items-baseline justify-between border-b border-[#DFB791]/12 py-3 font-display text-3xl tracking-tight transition-colors",
-                        active ? "text-[#DFB791]" : "text-[#F6EFE6]",
-                      ].join(" ")}
+            <div>
+              {/* Drawer Top Close Header */}
+              <div className="flex items-center justify-between border-b border-[#DFB791]/18 pb-4">
+                <Link
+                  href="/"
+                  onClick={() => setMenuOpen(false)}
+                  aria-label="Bricksplay Developers Home"
+                >
+                  <BrandLogo variant="full-light" className="h-10 w-auto" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#DFB791]/35 bg-[#2A2625] text-[#DFB791] active:scale-[0.96]"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <nav aria-label="Mobile Navigation Links" className="mt-5 flex flex-col gap-2">
+                {navItems.map((item, idx) => {
+                  const active = isActive(item.href);
+                  return (
+                    <motion.div
+                      key={item.href}
+                      initial={{ opacity: 0, x: -16 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        delay: 0.04 * idx,
+                        duration: MOTION.duration.base,
+                        ease: MOTION.ease.outExpo,
+                      }}
                     >
-                      <span>{item.label}</span>
-                      <span className="font-mono text-xs text-[#B98760]">
-                        0{idx + 1}
-                      </span>
-                    </Link>
-                  </motion.div>
-                );
-              })}
-            </nav>
+                      <Link
+                        href={item.href}
+                        onClick={() => setMenuOpen(false)}
+                        className={[
+                          "flex min-h-[52px] items-baseline justify-between border-b border-[#DFB791]/12 py-3 font-display text-2xl sm:text-3xl tracking-tight transition-colors active:opacity-80",
+                          active ? "text-[#DFB791]" : "text-[#F6EFE6]",
+                        ].join(" ")}
+                      >
+                        <span>{item.label}</span>
+                        <span className="font-mono text-xs text-[#DFB791]">
+                          0{idx + 1}
+                        </span>
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </nav>
+            </div>
 
             <div className="mt-8 space-y-5 border-t border-[#DFB791]/18 pt-6">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-[#F6EFE6]/65">
+                <span className="text-xs text-[#F6EFE6]/85">
                   Language ({locale.toUpperCase()})
                 </span>
                 <button
                   type="button"
                   onClick={toggleLocale}
-                  className="rounded-[4px] border border-[#DFB791]/30 px-3 py-1 font-mono text-xs text-[#DFB791]"
+                  className="min-h-[44px] rounded-[4px] border border-[#DFB791]/35 px-4 py-2 font-mono text-xs font-semibold text-[#DFB791] active:scale-[0.97]"
                 >
                   {locale === "en" ? "EN / MR" : "MR / EN"}
                 </button>
               </div>
 
-              <div className="space-y-1 text-sm text-[#F6EFE6]/80">
+              <div className="space-y-1 text-sm text-[#F6EFE6]/85">
                 <p className="font-semibold text-[#DFB791]">
-                  Booking: {siteConfig.contact.person}
+                  {t.forms.bookingContact}: {siteConfig.contact.person}
                 </p>
                 <div className="flex flex-wrap gap-4 pt-1">
                   {siteConfig.contact.phones.map((phone) => (
                     <a
                       key={phone}
-                      href={`tel:${phone}`}
-                      className="inline-flex items-center gap-1.5 text-[#F6EFE6] hover:text-[#DFB791]"
+                      href={`tel:+91${phone.replace(/\D/g, "").slice(-10)}`}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-[#F6EFE6] hover:text-[#DFB791]"
                     >
-                      <Phone className="h-3.5 w-3.5 text-[#B98760]" />
-                      {phone}
+                      <Phone className="h-3.5 w-3.5 text-[#DFB791]" />
+                      +91 {phone}
                     </a>
                   ))}
                 </div>
-                <p className="pt-1 text-xs text-[#F6EFE6]/60">
+                <p className="pt-1 text-xs text-[#F6EFE6]/82">
                   {siteConfig.company.officeAddress}
                 </p>
               </div>

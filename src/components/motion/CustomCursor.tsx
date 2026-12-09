@@ -113,7 +113,7 @@ export function CustomCursor() {
         ].join(" ")}
       >
         {label && (
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em]">
+          <span className="font-mono text-[13px] font-semibold uppercase tracking-[0.18em]">
             {label}
           </span>
         )}

@@ -11,7 +11,8 @@ interface TrustStat {
   target: number;
   suffix: string;
   label: string;
-  editNote: string;
+  sublabel: string;
+  isDemo?: boolean;
 }
 
 const TRUST_STATS: TrustStat[] = [
@@ -19,29 +20,33 @@ const TRUST_STATS: TrustStat[] = [
     id: "projects",
     target: 4,
     suffix: "+",
-    label: "Projects Delivered",
-    editNote: "EDIT: confirm delivered project count",
+    label: "Projects Delivered & Planned",
+    sublabel: "Across Akola residential neighborhoods",
+    isDemo: true,
   },
   {
     id: "families",
     target: 85,
     suffix: "+",
     label: "Families Settled",
-    editNote: "EDIT: confirm total families settled",
+    sublabel: "Homeowners across delivered buildings",
+    isDemo: true,
   },
   {
     id: "years",
     target: 10,
     suffix: "+",
-    label: "Years of Experience",
-    editNote: "EDIT: confirm founding year & experience",
+    label: "Years in Akola",
+    sublabel: "Disciplined local civil engineering",
+    isDemo: true,
   },
   {
     id: "sqft",
     target: 120000,
     suffix: "+",
-    label: "Sq.Ft. Built",
-    editNote: "EDIT: confirm cumulative built-up sq.ft.",
+    label: "Sq.Ft. Built & Underway",
+    sublabel: "Vastu-planned residential spaces",
+    isDemo: true,
   },
 ];
 
@@ -84,7 +89,7 @@ export function TrustNumbersSection() {
     <section
       ref={sectionRef}
       aria-label="Company Track Record"
-      className="surface-light border-b border-[#424041]/12 py-14 md:py-20"
+      className="surface-light border-b border-[#424041]/12 py-10 md:py-12"
     >
       <div className="site-container">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#424041]/15">
@@ -106,8 +111,8 @@ export function TrustNumbersSection() {
                   {stat.label}
                 </p>
               </div>
-              <p className="mt-3 font-mono text-[11px] text-[#A6623A]">
-                {stat.editNote}
+              <p className="mt-2 font-sans text-[13px] font-medium text-[#824926]">
+                {stat.sublabel}
               </p>
             </div>
           ))}

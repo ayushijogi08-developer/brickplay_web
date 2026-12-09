@@ -109,7 +109,7 @@ export function Preloader() {
       <div className="flex flex-col items-center gap-5 px-6">
         <LogoMarkPreloaderSVG className="h-28 w-28 sm:h-32 sm:w-32" />
         <div className="bp-wordmark text-center">
-          <p className="font-sans text-lg font-bold tracking-[0.22em] text-[#9B613B] sm:text-xl">
+          <p className="font-sans text-lg font-bold tracking-[0.22em] text-[#DFB791] sm:text-xl">
             BRICKSPLAY
           </p>
           <p className="mt-0.5 font-sans text-xs font-semibold tracking-[0.38em] text-[#F6EFE6]/90">

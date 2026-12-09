@@ -29,20 +29,20 @@ export function LocationSection({
   return (
     <section
       id="location"
-      className="surface-light py-16 md:py-24 border-t border-[#424041]/12"
+      className="surface-light py-12 md:py-16 border-t border-[#424041]/12"
     >
       <div className="site-container space-y-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-3 max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#9B613B]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#824926]">
               Neighbourhood &amp; Connectivity
             </p>
             <h2 className="type-h2 text-[#1F1C1B]">
-              Site <span className="text-[#A6623A]">Location</span>
+              Site <span className="text-[#824926]">Location</span>
             </h2>
             <p className="flex items-start gap-2 type-small text-[#424041]">
               <MapPin
-                className="mt-1 h-4 w-4 shrink-0 text-[#A6623A]"
+                className="mt-1 h-4 w-4 shrink-0 text-[#824926]"
                 aria-hidden="true"
               />
               <span>
@@ -58,7 +58,7 @@ export function LocationSection({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 self-start rounded-[4px] border border-[#424041]/25 bg-[#EFE5D8] px-4 py-2.5 text-xs font-semibold text-[#1F1C1B] transition-colors hover:border-[#A6623A] hover:text-[#A6623A]"
           >
-            <Navigation className="h-3.5 w-3.5 text-[#A6623A]" aria-hidden="true" />
+            <Navigation className="h-3.5 w-3.5 text-[#824926]" aria-hidden="true" />
             <span>Open in Google Maps</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
@@ -109,10 +109,10 @@ export function LocationSection({
               }
             >
               <div className="border-b border-[#424041]/14 pb-3">
-                <p className="font-mono text-xs uppercase tracking-wider text-[#9B613B]">
+                <p className="font-sans font-semibold text-xs text-[#824926]">
                   Nearby Landmarks &amp; Distances
                 </p>
-                <p className="mt-1 text-xs text-[#424041]/75">
+                <p className="mt-1 text-xs text-[#424041]/85">
                   Verified Akola neighbourhood access around {projectName}.
                 </p>
               </div>
@@ -127,11 +127,11 @@ export function LocationSection({
                       <p className="text-sm font-medium text-[#1F1C1B]">
                         {landmark.name}
                       </p>
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#9B613B]">
+                      <p className="font-sans font-medium text-[13px] text-[#824926]">
                         {landmark.category}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-[2px] border border-[#424041]/20 bg-[#F6EFE6] px-2.5 py-1 font-mono text-[11px] text-[#1F1C1B]">
+                    <span className="shrink-0 rounded-[2px] border border-[#424041]/20 bg-[#F6EFE6] px-2.5 py-1 font-mono text-[13px] text-[#1F1C1B]">
                       {landmark.distance}
                     </span>
                   </li>

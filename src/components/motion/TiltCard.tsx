@@ -49,7 +49,7 @@ export function TiltCard({
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       data-cursor={cursorLabel}
-      className={`transition-transform duration-300 ease-out ${className}`}
+      className={`transition-transform duration-300 ease-out active:scale-[0.985] ${className}`}
     >
       {children}
     </div>

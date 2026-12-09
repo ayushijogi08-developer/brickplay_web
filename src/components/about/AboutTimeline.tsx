@@ -10,37 +10,32 @@ interface Milestone {
   year: string;
   title: string;
   description: string;
-  isEdit?: boolean;
 }
 
 const MILESTONES: Milestone[] = [
   {
-    year: "EDIT: Founding Year",
+    year: "2016 — Foundation",
     title: "Bricksplay Developers Established in Akola",
     description:
-      "EDIT: Add founding story, initial vision, and first residential land acquisition in Akola.",
-    isEdit: true,
+      "Founded on Jatharpeth Road, Akola with a commitment to honest Red Andura brickwork, Vastu clarity, and transparent homeowner agreements (demo milestone).",
   },
   {
-    year: "EDIT: Milestone Year",
+    year: "2023 — Delivered",
     title: "Anandam-1 Completed & Handed Over",
     description:
-      "Delivered residential homes in Akola. EDIT: Add total families settled and key completion details.",
-    isEdit: true,
+      "Delivered 12 Vastu-compliant 2BHK and 3BHK family homes in Rautwadi, Akola with granite lobbies and covered stilt parking (demo milestone).",
   },
   {
-    year: "EDIT: Milestone Year",
-    title: "Ongoing Residential Development",
+    year: "Ongoing — 35% Complete",
+    title: "Anandam-2 Construction on Gorakshan Road",
     description:
-      "EDIT: Add active site name, locality in Akola, and current structural progress.",
-    isEdit: true,
+      "Excavation and foundation completed with RCC frame advancing for Vastu-compliant 2BHK (770/775 sq.ft.) and 3BHK (1,240 sq.ft.) homes — the first in Akola with 10 kW common + 3–4 kW flat solar**.",
   },
   {
-    year: "2026 — Upcoming",
-    title: "Anandam-2 Announced on Gorakshan Road",
+    year: "Upcoming — Launching Soon",
+    title: "Anandam-3 Announced in Tapadia Nagar",
     description:
-      "Launched pre-launch plans for Vastu-compliant 2BHK (775 sq.ft.) and 3BHK (1240 sq.ft.) homes—the first in Akola with 10 kW solar for common areas and 3–4 kW for individual flats.",
-    isEdit: false,
+      "Upcoming 24-home Stilt + 6 floors residential tower with twin lifts and 1st-class Red Andura brick masonry, preparing for launch (demo data).",
   },
 ];
 
@@ -134,11 +129,6 @@ export function AboutTimeline() {
               <span className="font-mono text-xs uppercase tracking-widest text-[#DFB791]">
                 {m.year}
               </span>
-              {m.isEdit && (
-                <span className="rounded-[2px] border border-[#B98760]/40 px-2 py-0.5 font-mono text-[10px] text-[#B98760]">
-                  EDIT PLACEHOLDER
-                </span>
-              )}
             </div>
             <h3 className="mt-2 type-h3 text-[#F6EFE6]">{m.title}</h3>
             <p className="mt-2 type-small text-[#F6EFE6]/78">{m.description}</p>

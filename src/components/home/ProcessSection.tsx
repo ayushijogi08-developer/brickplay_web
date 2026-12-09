@@ -27,8 +27,11 @@ const PROCESS_STEPS: ProcessStep[] = [
     media: {
       slotId: "HOME-PROC-01",
       src: null,
-      alt: "Site survey and legal title verification in Akola",
-      placeholderLabel: "Cleared urban residential plot along a 9-meter wide road in morning light",
+      realSrc: "/images/home/process-01.jpg",
+      sampleSrc: "/images/stock/exteriors/anandam-4-plot.webp",
+      alt: "Graded construction site parcel with gravel base and boundary wall prior to foundation",
+      placeholderLabel: "Prepared residential construction site parcel",
+      isStandIn: true,
     },
   },
   {
@@ -38,7 +41,7 @@ const PROCESS_STEPS: ProcessStep[] = [
       "Vastu-aligned floor plates, daylight shafts, and terrace utility planning crafted with Cape Design Studio.",
     media: {
       slotId: "HOME-PROC-02",
-      src: "/images/projects/anandam-2/floorplan.jpg",
+      src: "/images/projects/anandam-2/floorplan.webp",
       alt: "Vastu-compliant architectural floor plate blueprint",
       placeholderLabel: "Architectural Floor Plan",
     },
@@ -50,33 +53,39 @@ const PROCESS_STEPS: ProcessStep[] = [
       "RCC framing, Red Andura brickwork, and stage-wise reinforcement inspections overseen by Pooja Consultants.",
     media: {
       slotId: "HOME-PROC-03",
-      src: "/images/projects/anandam-2/isometric.jpg",
-      alt: "3D isometric structural & spatial view",
-      placeholderLabel: "3D Spatial & Structural View",
+      src: null,
+      realSrc: "/images/home/process-03.jpg",
+      sampleSrc: "/images/stock/construction/rcc-frame-columns.webp",
+      alt: "Reinforced concrete column and beam frame on site",
+      placeholderLabel: "RCC columns and structural beams under construction",
+      isStandIn: true,
     },
   },
   {
     step: "04",
     title: "Quality inspection",
     detail:
-      "Waterproofing brickbat tests, plumbing pressure checks, solar readiness, and finishing audits prior to possession.",
+      "Waterproofing brickbat tests, toughened glass balcony railings, solar readiness, and finishing audits prior to possession.",
     media: {
       slotId: "HOME-PROC-04",
-      src: "/images/projects/anandam-2/building.jpg",
-      alt: "Finished exterior facade and solar-ready inspection",
-      placeholderLabel: "Anandam-2 Exterior & Solar Audit",
+      src: "/images/projects/anandam-2/detail-balcony-brick.webp",
+      alt: "Glass balcony railing, Red brick facade, and window frame finish",
+      placeholderLabel: "Exterior Brick & Balcony Quality Audit",
     },
   },
   {
     step: "05",
     title: "Handover & registration",
     detail:
-      "Transparent closing formalities, sale deed execution, society setup, and ongoing Akola support.",
+      "Transparent closing formalities, documented specifications, sale deed execution, and ongoing Akola support.",
     media: {
       slotId: "HOME-PROC-05",
       src: null,
-      alt: "Homeowner key handover and registration",
-      placeholderLabel: "Minimalist apartment foyer with wooden veneer main door and warm sunlight",
+      realSrc: "/images/home/process-05.jpg",
+      sampleSrc: "/images/stock/office/plans-hardhat-keys.webp",
+      alt: "Apartment keys, hard hat, and architectural plans prepared for handover",
+      placeholderLabel: "Home handover keys and plans",
+      isStandIn: true,
     },
   },
 ];
@@ -145,7 +154,7 @@ export function ProcessSection() {
     <section
       ref={sectionRef}
       aria-label="Our Construction Process"
-      className="surface-dark py-20 md:py-28"
+      className="surface-dark py-12 md:py-16"
     >
       <div className="site-container grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Pinned Storytelling Visual Stage (Left Column) */}
@@ -154,7 +163,7 @@ export function ProcessSection() {
             <SplitHeading
               as="h2"
               mode="words"
-              text="How a Brickplay home"
+              text="How a Bricksplay home"
               accentText="comes together."
               className="type-h1 text-[#F6EFE6]"
             />
@@ -190,13 +199,17 @@ export function ProcessSection() {
                 </motion.div>
               </AnimatePresence>
 
-              <span className="absolute left-4 top-4 z-10 rounded-[2px] bg-[#1F1C1B]/90 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#DFB791] backdrop-blur-sm">
-                Stage {currentStage.step} / 05
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#1F1C1B]/55 to-transparent"
+              />
+              <span className="absolute left-4 top-4 z-10 rounded-[3px] border border-[#DFB791]/30 bg-[#1F1C1B]/90 px-3 py-1 text-[13px] font-semibold text-[#DFB791] backdrop-blur-sm">
+                Stage {currentStage.step} of 05
               </span>
             </div>
 
-            <div className="border-t border-[#DFB791]/15 bg-[#1F1C1B]/70 px-5 py-4">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#B98760]">
+            <div className="border-t border-[#DFB791]/18 bg-[#1F1C1B]/85 px-5 py-4">
+              <p className="font-mono text-[13px] uppercase tracking-wider text-[#DFB791]">
                 Active Step
               </p>
               <p className="mt-0.5 font-display text-lg text-[#F6EFE6]">

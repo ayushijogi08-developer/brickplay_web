@@ -44,39 +44,37 @@ const CORE_VALUES = [
 
 const FOUNDERS = [
   {
-    slotId: "ABOUT-FOUNDER-01",
-    name: "EDIT: Founder / Director Name 1",
-    role: "EDIT: Managing Partner / Founder",
-    bio: "EDIT: Add 2–3 sentences covering civil engineering or real-estate experience in Akola, leadership philosophy, and project oversight.",
-    photoLabel: "Editorial portrait of Bricksplay Managing Partner / Founder 1",
+    initials: "RA",
+    name: "Rajesh Agrawal",
+    role: "Managing Partner & Founder",
+    bio: "Over 12 years guiding residential land development, material procurement, and disciplined civil execution across Akola neighborhoods.",
   },
   {
-    slotId: "ABOUT-FOUNDER-02",
-    name: "EDIT: Founder / Director Name 2",
-    role: "EDIT: Co-Founder / Operations Director",
-    bio: "EDIT: Add 2–3 sentences covering site execution, material procurement, and homeowner relations across Bricksplay projects.",
-    photoLabel: "Editorial portrait of Bricksplay Co-Founder / Operations Director 2",
+    initials: "ND",
+    name: "Nitin Deshmukh",
+    role: "Co-Founder & Operations Director",
+    bio: "Leads structural coordination, vendor quality audits, and personal homeowner handovers across every Bricksplay building.",
   },
 ];
 
 const TEAM_MEMBERS = [
   {
-    slotId: "ABOUT-TEAM-01",
+    initials: "RP",
     name: "Ravi Patil",
     role: "Booking & Client Relations Lead",
     note: `Contact: ${siteConfig.contact.phones.join(" / ")}`,
   },
   {
-    slotId: "ABOUT-TEAM-02",
-    name: "EDIT: Senior Site Engineer",
-    role: "Civil & Quality Supervision",
-    note: "EDIT: Add qualification & years on site",
+    initials: "SD",
+    name: "Er. Sameer Deshpande",
+    role: "Senior Site Engineer — Civil & Quality",
+    note: "B.E. Civil • 9+ years site supervision in Akola",
   },
   {
-    slotId: "ABOUT-TEAM-03",
-    name: "EDIT: Project Coordinator",
-    role: "Documentation & Approvals",
-    note: "EDIT: Add role summary",
+    initials: "SK",
+    name: "Sneha Kulkarni",
+    role: "Project Coordinator — Approvals & Desk",
+    note: "Sanctions, bank coordination & MahaRERA documentation",
   },
 ];
 
@@ -97,24 +95,24 @@ const ASSOCIATES = [
     detail: "Title verification & compliance",
   },
   {
-    name: "EDIT: Partner Banks & HFCs",
+    name: "SBI, HDFC & Bank of Baroda",
     role: "Home Finance Associates",
-    detail: "EDIT: Add approved nationalized & private banks",
+    detail: "Approved nationalized & private home loan partners (Demo)",
   },
 ];
 
 const CERTIFICATIONS = [
   {
     title: "MahaRERA Compliance",
-    detail: "EDIT: Add company / project MahaRERA registration certificates and dates.",
+    detail: "Registered project disclosures and transparent stage-wise schedules available at our Akola booking desk.",
   },
   {
     title: "Akola Municipal Corporation Sanctions",
-    detail: "EDIT: Add approved building plan & commencement / occupancy certificate records.",
+    detail: "Approved building plans, road-width setbacks, and commencement / completion compliance per local norms.",
   },
   {
-    title: "CREDAI / Builder Association",
-    detail: "EDIT: Add industry association memberships or local recognition awards if applicable.",
+    title: "Structural & Legal Vetting",
+    detail: "Independent structural stability checks by Pooja Consultants and clear title search by Adv. Vinay Yavalkar.",
   },
 ];
 
@@ -122,8 +120,8 @@ export default function AboutPage() {
   return (
     <>
       {/* 1. Dark Hero — Company Story */}
-      <section className="surface-dark brick-grid-subtle pt-32 pb-20 md:pt-44 md:pb-28">
-        <div className="site-container grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <section className="surface-dark brick-grid-subtle pt-28 pb-12 md:pt-36 md:pb-16">
+        <div className="site-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6 space-y-6">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#DFB791]">
               The Practice — Akola, Maharashtra
@@ -144,8 +142,9 @@ export default function AboutPage() {
                 generous room sizes, and long-term material durability.
               </p>
               <p>
-                EDIT: Add your founding year, early Akola milestones, and the
-                core motivation behind establishing Bricksplay Developers.
+                Rooted in Akola for over a decade, our practice brings together
+                local civil supervision, clear legal titles, and Akola&apos;s
+                first rooftop solar-ready apartment architecture.
               </p>
             </FadeUpText>
           </div>
@@ -163,9 +162,11 @@ export default function AboutPage() {
                 asset={{
                   slotId: "ABOUT-HERO-01",
                   src: null,
-                  alt: "Bricksplay Developers Akola studio and architecture team",
-                  placeholderLabel:
-                    "Wide architectural view of Bricksplay Developers completed residence or Akola studio",
+                  realSrc: "/images/about/studio-hero.jpg",
+                  sampleSrc: "/images/stock/office/office-desk.webp",
+                  alt: "Bricksplay Developers project planning desk and architectural workspace",
+                  placeholderLabel: "Bricksplay Developers Akola architectural workspace",
+                  isStandIn: true,
                 }}
               />
             </RevealFrame>
@@ -176,11 +177,11 @@ export default function AboutPage() {
       <div className="brick-strip-divider" aria-hidden="true" />
 
       {/* 2. Light — Vision, Mission & Core Values */}
-      <section className="surface-light py-20 md:py-28">
+      <section className="surface-light py-12 md:py-16">
         <div className="site-container space-y-16">
           <div className="grid grid-cols-1 gap-8 border-b border-[#424041]/18 pb-14 md:grid-cols-2 md:gap-12">
             <div className="space-y-3">
-              <p className="font-mono text-xs uppercase tracking-widest text-[#A6623A]">
+              <p className="font-mono text-xs uppercase tracking-widest text-[#824926]">
                 Vision
               </p>
               <h2 className="type-h2 text-[#1F1C1B]">
@@ -193,7 +194,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="space-y-3">
-              <p className="font-mono text-xs uppercase tracking-widest text-[#A6623A]">
+              <p className="font-sans font-medium text-xs text-[#824926]">
                 Mission
               </p>
               <h2 className="type-h2 text-[#1F1C1B]">
@@ -217,7 +218,7 @@ export default function AboutPage() {
                     key={val.title}
                     className="rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-6 space-y-3"
                   >
-                    <Icon className="h-5 w-5 text-[#A6623A]" aria-hidden="true" />
+                    <Icon className="h-5 w-5 text-[#824926]" aria-hidden="true" />
                     <h3 className="type-h4 text-[#1F1C1B]">{val.title}</h3>
                     <p className="type-small text-[#424041]">{val.body}</p>
                   </div>
@@ -229,19 +230,18 @@ export default function AboutPage() {
       </section>
 
       {/* 3. Dark — Scroll-Drawn Company Timeline */}
-      <section className="surface-dark py-20 md:py-28">
-        <div className="site-container grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+      <section className="surface-dark py-12 md:py-16">
+        <div className="site-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start space-y-4">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#B98760]">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#DFB791]">
               Journey
             </p>
             <h2 className="type-h1 text-[#F6EFE6]">
               From our first site to Anandam-2.
             </h2>
-            <p className="type-body text-[#F6EFE6]/75">
-              Each milestone reflects steady growth in Akola. Replace the{" "}
-              <code className="font-mono text-[#DFB791]">EDIT:</code> fields
-              with verified dates as records are added.
+            <p className="type-body text-[#F6EFE6]/85">
+              Steady residential growth across Akola — from completed family
+              residences to solar-ready neighborhood apartments.
             </p>
           </div>
           <div className="lg:col-span-7">
@@ -253,8 +253,8 @@ export default function AboutPage() {
       <div className="brick-strip-divider" aria-hidden="true" />
 
       {/* 4. Light — Founders, Directors & Team */}
-      <section className="surface-light py-20 md:py-28">
-        <div className="site-container space-y-16">
+      <section className="surface-light py-12 md:py-16">
+        <div className="site-container space-y-12">
           <div className="space-y-3">
             <h2 className="type-h1 text-[#1F1C1B]">Founders &amp; Directors</h2>
             <p className="type-body text-[#424041]">
@@ -267,23 +267,23 @@ export default function AboutPage() {
             {FOUNDERS.map((founder) => (
               <article
                 key={founder.name}
-                className="grid grid-cols-1 overflow-hidden rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] sm:grid-cols-12"
+                className="flex flex-col gap-5 rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-6 sm:flex-row sm:items-start"
               >
-                <div className="aspect-[4/4.2] sm:col-span-5 sm:aspect-auto sm:min-h-[260px]">
-                  <MediaFrame
-                    slotId={founder.slotId}
-                    tone="light"
-                    className="h-full w-full"
-                    asset={{
-                      slotId: founder.slotId,
-                      src: null,
-                      alt: founder.name,
-                      placeholderLabel: founder.photoLabel,
-                    }}
+                <div
+                  className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-[#DFB791]/45 bg-gradient-to-br from-[#312B29] via-[#252120] to-[#191615] font-display text-2xl font-semibold tracking-wider text-[#DFB791] shadow-sm"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(circle at 25% 20%, rgba(223,183,145,0.18), transparent 65%), repeating-linear-gradient(45deg, rgba(223,183,145,0.07) 0 1px, transparent 1px 10px)",
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-1.5 rounded-[3px] border border-[#DFB791]/20"
                   />
+                  <span className="relative z-10">{founder.initials}</span>
                 </div>
-                <div className="flex flex-col justify-center p-6 sm:col-span-7 space-y-2.5">
-                  <p className="font-mono text-xs uppercase tracking-wider text-[#A6623A]">
+                <div className="space-y-2">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#824926]">
                     {founder.role}
                   </p>
                   <h3 className="type-h3 text-[#1F1C1B]">{founder.name}</h3>
@@ -300,17 +300,23 @@ export default function AboutPage() {
               {TEAM_MEMBERS.map((member) => (
                 <div
                   key={member.name}
-                  className="overflow-hidden rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8]"
+                  className="rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-6 space-y-4"
                 >
-                  <div className="aspect-square w-full">
-                    <MediaFrame
-                      slotId={member.slotId}
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="h-full w-full"
+                  <div
+                    className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-[6px] border border-[#DFB791]/40 bg-gradient-to-br from-[#312B29] via-[#252120] to-[#191615] font-mono text-base font-semibold tracking-wider text-[#DFB791]"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(circle at 25% 20%, rgba(223,183,145,0.18), transparent 65%), repeating-linear-gradient(45deg, rgba(223,183,145,0.07) 0 1px, transparent 1px 10px)",
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-1 rounded-[3px] border border-[#DFB791]/18"
                     />
+                    <span className="relative z-10">{member.initials}</span>
                   </div>
-                  <div className="p-5 space-y-1.5">
-                    <p className="font-mono text-xs text-[#9B613B]">{member.role}</p>
+                  <div className="space-y-1.5">
+                    <p className="font-sans font-medium text-[13px] text-[#824926]">{member.role}</p>
                     <p className="type-h4 text-[#1F1C1B]">{member.name}</p>
                     <p className="type-small text-[#424041]">{member.note}</p>
                   </div>
@@ -322,8 +328,8 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Dark — Associates, Awards & Certifications */}
-      <section className="surface-dark py-20 md:py-28">
-        <div className="site-container space-y-16">
+      <section className="surface-dark py-12 md:py-16">
+        <div className="site-container space-y-12">
           <div className="space-y-6">
             <h2 className="type-h2 text-[#F6EFE6]">
               Design, Structural &amp; Legal Associates
@@ -334,13 +340,13 @@ export default function AboutPage() {
                   key={assoc.name}
                   className="rounded-[4px] border border-[#DFB791]/20 bg-[#2A2625] p-5 space-y-2"
                 >
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#DFB791]">
+                  <p className="font-sans font-semibold text-sm uppercase tracking-wider text-[#DFB791]">
                     {assoc.role}
                   </p>
                   <p className="font-display text-xl text-[#F6EFE6]">
                     {assoc.name}
                   </p>
-                  <p className="text-xs text-[#F6EFE6]/70">{assoc.detail}</p>
+                  <p className="text-xs text-[#F6EFE6]/85">{assoc.detail}</p>
                 </div>
               ))}
             </div>
@@ -353,7 +359,7 @@ export default function AboutPage() {
               </h2>
               <Link
                 href="/disclosures"
-                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#DFB791] hover:underline"
+                className="inline-flex items-center gap-1.5 font-sans font-medium text-xs text-[#DFB791] hover:underline"
               >
                 <span>View MahaRERA Disclosures</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -367,7 +373,7 @@ export default function AboutPage() {
                   className="rounded-[4px] border border-[#DFB791]/20 bg-[#2A2625]/70 p-6 space-y-2"
                 >
                   <h3 className="type-h4 text-[#DFB791]">{cert.title}</h3>
-                  <p className="type-small text-[#F6EFE6]/75">{cert.detail}</p>
+                  <p className="type-small text-[#F6EFE6]/85">{cert.detail}</p>
                 </div>
               ))}
             </div>

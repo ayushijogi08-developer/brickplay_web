@@ -44,6 +44,18 @@ export function getStatusLabel(status: ProjectStatus): string {
   }
 }
 
+export function getProgressBadgeLabel(project: Pick<Project, "status" | "progressPercent" | "possessionDate" | "timeline">): string {
+  const pct = project.timeline?.progressPercent ?? project.progressPercent;
+  if (project.status === "completed") {
+    return "100% Complete";
+  }
+  if (typeof pct === "number" && pct > 0) {
+    return `${pct}% Complete`;
+  }
+  const possession = (project.timeline?.possessionDate ?? project.possessionDate ?? "").toLowerCase();
+  return possession.includes("planned") ? "Planned" : "Launching soon";
+}
+
 export function getStatusBadgeClasses(status: ProjectStatus): {
   badge: string;
   dot: string;

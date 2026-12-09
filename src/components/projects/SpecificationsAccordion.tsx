@@ -122,23 +122,23 @@ export function SpecificationsAccordion({
   return (
     <section
       id="specifications"
-      className="surface-light py-16 md:py-24 border-t border-[#424041]/12"
+      className="surface-light py-12 md:py-16 border-t border-[#424041]/12"
     >
       <div className="site-container space-y-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-3 max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#9B613B]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#824926]">
               Materials &amp; Engineering Standards
             </p>
             <h2 className="type-h2 text-[#1F1C1B]">
-              Technical <span className="text-[#A6623A]">Specifications</span>
+              Technical <span className="text-[#824926]">Specifications</span>
             </h2>
           </div>
 
           <button
             type="button"
             onClick={toggleAll}
-            className="self-start rounded-[4px] border border-[#424041]/25 bg-[#EFE5D8] px-4 py-2 font-mono text-xs font-medium text-[#1F1C1B] transition-colors hover:border-[#A6623A] hover:text-[#A6623A]"
+            className="min-h-[44px] self-start rounded-[4px] border border-[#424041]/25 bg-[#EFE5D8] px-4 py-2 font-mono text-xs font-medium text-[#1F1C1B] transition-colors hover:border-[#824926] hover:text-[#824926]"
           >
             {allExpanded ? "Collapse All" : "Expand All"}
           </button>
@@ -172,7 +172,7 @@ export function SpecificationsAccordion({
                       <h3 className="type-h4 text-[#1F1C1B]">
                         {group.category}
                       </h3>
-                      <p className="font-mono text-[11px] text-[#9B613B]">
+                      <p className="font-sans text-[13px] font-medium text-[#824926]">
                         {group.items.length} specification
                         {group.items.length === 1 ? "" : "s"}
                       </p>

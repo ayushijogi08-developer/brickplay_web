@@ -4,7 +4,10 @@ import { useMemo, useState } from "react";
 import { Expand } from "lucide-react";
 import { MediaFrame } from "@/components/shared/MediaFrame";
 import { useImageManifest } from "@/components/providers/ImageManifestProvider";
-import { getStaticManifestSlot } from "@/lib/imageManifest";
+import {
+  getStaticManifestSlot,
+  resolveMediaSource,
+} from "@/lib/imageManifest";
 import {
   ImageLightbox,
   type LightboxImageItem,
@@ -39,7 +42,7 @@ export function ProjectGallerySection({
       const slot = item.slotId
         ? manifestSlots[item.slotId] ?? getStaticManifestSlot(item.slotId)
         : undefined;
-      const resolvedSrc = item.src || (slot?.exists ? slot.publicPath : null);
+      const { src: resolvedSrc } = resolveMediaSource(item, slot);
       return { item, resolvedSrc };
     });
   }, [gallery, manifestSlots]);
@@ -56,7 +59,7 @@ export function ProjectGallerySection({
       }));
   }, [resolvedEntries]);
 
-  if (!gallery || gallery.length === 0) return null;
+  if (!gallery || gallery.length === 0 || realItems.length === 0) return null;
 
   const openAssetInLightbox = (src: string) => {
     const idx = realItems.findIndex((item) => item.src === src);
@@ -68,7 +71,7 @@ export function ProjectGallerySection({
   return (
     <section
       id="gallery"
-      className="surface-dark py-16 md:py-24 border-t border-[#DFB791]/12"
+      className="surface-dark py-12 md:py-16 border-t border-[#DFB791]/12"
     >
       <div className="site-container space-y-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

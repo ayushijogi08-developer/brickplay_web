@@ -75,6 +75,8 @@ export function SplitHeading({
   }, [immediate, delay, mode, text, accentText]);
 
   const fullText = accentText ? `${text} ${accentText}` : text;
+  const hasIndicScript = /[\u0900-\u097F]/.test(fullText);
+  const splitByChar = mode === "chars" && !hasIndicScript;
 
   const renderSegment = (segment: string, isAccent = false) => {
     const words = segment.trim().split(/\s+/);
@@ -83,7 +85,7 @@ export function SplitHeading({
         key={`${isAccent ? "acc" : "main"}-w-${wIdx}`}
         className="inline-block whitespace-nowrap mr-[0.26em] last:mr-0"
       >
-        {mode === "chars" ? (
+        {splitByChar ? (
           word.split("").map((char, cIdx) => (
             <span
               key={`${wIdx}-${cIdx}`}

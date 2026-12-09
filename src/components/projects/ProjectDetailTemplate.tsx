@@ -31,7 +31,10 @@ import {
   SharedProjectMedia,
   SharedProjectTitle,
 } from "@/components/projects/SharedProjectElement";
-import { FloorPlansSection } from "@/components/projects/FloorPlansSection";
+import { ProjectAtAGlanceStrip } from "@/components/projects/ProjectAtAGlanceStrip";
+import { ProjectSectionNav, type SectionNavItem } from "@/components/projects/ProjectSectionNav";
+import { ReadMoreStory } from "@/components/projects/ReadMoreStory";
+import { ProjectStackPlansAvailability } from "@/components/projects/ProjectStackPlansAvailability";
 import { SpecificationsAccordion } from "@/components/projects/SpecificationsAccordion";
 import { SolarSavingsCalculator } from "@/components/projects/SolarSavingsCalculator";
 import { ProjectGallerySection } from "@/components/projects/ProjectGallerySection";
@@ -78,14 +81,39 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
         ? [project.shortHighlight]
         : [];
 
+  const reraDisplay =
+    project.compliance?.reraNumber?.trim() ||
+    project.reraNumber?.trim() ||
+    "MahaRERA number to be added";
+  const priceDisplay = project.price?.trim() || "Price on request";
+  const possessionDisplay =
+    project.timeline?.possessionDate || project.possessionDate;
+  const progressValue =
+    project.timeline?.progressPercent ?? project.progressPercent;
+  const projectUpdates =
+    project.timeline?.updates && project.timeline.updates.length > 0
+      ? project.timeline.updates
+      : project.updates;
+  const resolvedConsultants = {
+    architect:
+      project.compliance?.architect || project.consultants?.architect,
+    structuralDesigner:
+      project.compliance?.structuralDesigner ||
+      project.consultants?.structuralDesigner,
+    legalAdvisor:
+      project.compliance?.legalAdvisor || project.consultants?.legalAdvisor,
+  };
+
   const hasConsultants = Boolean(
-    project.consultants &&
-      (project.consultants.architect ||
-        project.consultants.structuralDesigner ||
-        project.consultants.legalAdvisor)
+    resolvedConsultants.architect ||
+      resolvedConsultants.structuralDesigner ||
+      resolvedConsultants.legalAdvisor
   );
 
-  const hasOverview = storyParagraphs.length > 0 || hasConsultants;
+  const hasOverview =
+    storyParagraphs.length > 0 ||
+    hasConsultants ||
+    Boolean(project.compliance?.approvals?.length);
   const hasAmenities = project.amenities && project.amenities.length > 0;
   const hasHighlights = project.highlights && project.highlights.length > 0;
   const hasAmenitiesOrHighlights = hasAmenities || hasHighlights;
@@ -93,46 +121,69 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
     project.disclaimer || project.additionalChargesNote
   );
 
+  const navItems: SectionNavItem[] = [
+    ...(hasOverview ? [{ id: "overview", label: "Overview" }] : []),
+    ...(project.floorPlans || project.units.length > 0 || project.floorPlanImage
+      ? [{ id: "floor-plans", label: "Floor plans" }]
+      : []),
+    ...(project.floorLayout && project.floorLayout.length > 0
+      ? [{ id: "availability-table", label: "Availability" }]
+      : []),
+    ...(hasAmenitiesOrHighlights
+      ? [{ id: "amenities", label: "Amenities" }]
+      : []),
+    ...(project.specs && project.specs.length > 0
+      ? [{ id: "specifications", label: "Specifications" }]
+      : []),
+    ...(project.locationDetails
+      ? [{ id: "location", label: "Location" }]
+      : []),
+    ...(projectUpdates && projectUpdates.length > 0
+      ? [{ id: "construction-progress", label: "Updates" }]
+      : []),
+    { id: "enquire-and-brochure", label: "Enquire" },
+  ];
+
   return (
     <>
       {/* 1. HERO + QUICK-FACTS BAR */}
-      <section className="surface-dark brick-grid-subtle pt-28 pb-16 md:pt-36 md:pb-20">
+      <section className="surface-dark brick-grid-subtle pt-28 pb-12 md:pt-32 md:pb-14">
         <div className="site-container space-y-10">
           {/* Top Brand & Breadcrumb Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DFB791]/15 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DFB791]/18 pb-4">
             <nav
               aria-label="Breadcrumb"
-              className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#DFB791]/80"
+              className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#DFB791]"
             >
               <Link
                 href="/"
-                className="link-underline-draw hover:text-[#DFB791] transition-colors"
+                className="link-underline-draw inline-flex min-h-[44px] items-center px-1 hover:text-[#F6EFE6] transition-colors"
               >
                 Home
               </Link>
-              <span className="text-[#DFB791]/40">/</span>
+              <span className="text-[#DFB791]/50">/</span>
               <Link
                 href="/projects"
-                className="link-underline-draw hover:text-[#DFB791] transition-colors"
+                className="link-underline-draw inline-flex min-h-[44px] items-center px-1 hover:text-[#F6EFE6] transition-colors"
               >
                 Projects
               </Link>
-              <span className="text-[#DFB791]/40">/</span>
+              <span className="text-[#DFB791]/50">/</span>
               <span className="text-[#F6EFE6]">{project.name}</span>
             </nav>
 
             <div className="flex items-center gap-4">
-              <div className="hidden sm:flex items-center gap-2 text-xs text-[#F6EFE6]/70">
+              <div className="hidden sm:flex items-center gap-2 text-[13px] text-[#F6EFE6]/85">
                 <BrandLogo variant="mark-light" className="h-5 w-5" />
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#DFB791]/85">
+                <span className="font-sans text-[13px] font-semibold tracking-wide text-[#DFB791]">
                   A Unit by {siteConfig.company.displayName}
                 </span>
               </div>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#DFB791]/30 px-3 py-1.5 font-mono text-xs text-[#DFB791] transition-colors hover:border-[#DFB791] hover:bg-[#DFB791] hover:text-[#1F1C1B]"
+                className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#DFB791]/35 px-3.5 py-1.5 text-[13px] font-medium text-[#DFB791] transition-colors hover:border-[#DFB791] hover:bg-[#DFB791] hover:text-[#1F1C1B]"
               >
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 <span>All Projects</span>
               </Link>
             </div>
@@ -144,13 +195,13 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
               <div className="flex flex-wrap items-center gap-2.5">
                 <StatusBadge status={project.status} />
                 {project.roadWidth && (
-                  <span className="rounded-[2px] border border-[#DFB791]/30 bg-[#2A2625] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#DFB791]">
+                  <span className="rounded-[3px] border border-[#DFB791]/35 bg-[#2A2625] px-3 py-1 text-[13px] font-medium text-[#DFB791]">
                     {project.roadWidth}
                   </span>
                 )}
                 {project.solar?.enabled && (
-                  <span className="inline-flex items-center gap-1 rounded-[2px] border border-[#DFB791]/30 bg-[#2A2625] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#DFB791]">
-                    <Sun className="h-3 w-3" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#DFB791]/35 bg-[#2A2625] px-3 py-1 text-[13px] font-medium text-[#DFB791]">
+                    <Sun className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Solar Ready</span>
                   </span>
                 )}
@@ -163,10 +214,68 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                 >
                   {project.name}
                 </SharedProjectTitle>
-                <p className="type-body text-[#F6EFE6]/82">
+                {(project.identity?.tagline || project.tagline) && (
+                  <p className="font-display text-lg text-[#DFB791] sm:text-xl">
+                    {project.identity?.tagline || project.tagline}
+                  </p>
+                )}
+                <p className="type-body text-[#F6EFE6]/88">
                   {project.shortHighlight}
                 </p>
               </div>
+
+              {/* Hero Progress Bar for Ongoing Developments (e.g. Anandam-2) */}
+              {project.status === "ongoing" &&
+                typeof progressValue === "number" && (
+                  <div className="space-y-2.5 rounded-[6px] border border-[#DFB791]/30 bg-[#2A2625] p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold">
+                      <span className="text-[#F6EFE6]">
+                        Construction Progress
+                      </span>
+                      <span className="text-[#DFB791]">
+                        {progressValue}% Complete
+                      </span>
+                    </div>
+                    <div
+                      role="progressbar"
+                      aria-valuenow={progressValue}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`${project.name} construction completion ${progressValue} percent`}
+                      className="h-2.5 w-full overflow-hidden rounded-full bg-[#1F1C1B]"
+                    >
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#A6623A] to-[#DFB791]"
+                        style={{
+                          width: `${Math.max(0, Math.min(100, progressValue))}%`,
+                        }}
+                      />
+                    </div>
+                    {projectUpdates[1]?.title || projectUpdates[0]?.title ? (
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#F6EFE6]/80">
+                        <span>
+                          Current stage:{" "}
+                          <strong className="font-medium text-[#DFB791]">
+                            {
+                              (
+                                projectUpdates.find(
+                                  (u) =>
+                                    u.stage?.toLowerCase() === "in progress"
+                                ) || projectUpdates[0]
+                              )?.title
+                            }
+                          </strong>
+                        </span>
+                        <a
+                          href="#construction-progress"
+                          className="link-underline-draw font-medium text-[#DFB791]"
+                        >
+                          See timeline
+                        </a>
+                      </div>
+                    ) : null}
+                  </div>
+                )}
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <MagneticButton>
@@ -175,9 +284,11 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                     className="inline-flex items-center gap-2 rounded-[4px] bg-[#DFB791] px-5 py-3 text-sm font-semibold text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
                   >
                     <span>
-                      {project.brochure
-                        ? "Download Brochure & Enquire"
-                        : `Enquire About ${project.name}`}
+                      {project.slug === "anandam-2"
+                        ? "Book a Site Visit"
+                        : project.brochure
+                          ? "Download Brochure & Book a Site Visit"
+                          : `Book a Site Visit — ${project.name}`}
                     </span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
@@ -186,7 +297,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                 {(project.units.length > 0 || project.floorPlanImage) && (
                   <a
                     href="#floor-plans"
-                    className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/35 px-5 py-3 text-sm font-semibold text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
+                    className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/40 px-5 py-3 text-sm font-semibold text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
                   >
                     <span>View Floor Plans</span>
                   </a>
@@ -210,8 +321,8 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                   />
                 </RevealFrame>
                 {project.heroImage.caption && (
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#1F1C1B]/90 via-[#1F1C1B]/45 to-transparent px-5 py-4">
-                    <p className="font-mono text-xs text-[#DFB791]">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#1F1C1B]/92 via-[#1F1C1B]/50 to-transparent px-5 py-4">
+                    <p className="text-[13px] font-medium text-[#F6EFE6]">
                       {project.heroImage.caption}
                     </p>
                   </div>
@@ -220,133 +331,233 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
             </div>
           </div>
 
-          {/* Quick-Facts Bar */}
-          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[6px] border border-[#DFB791]/20 bg-[#DFB791]/18 sm:grid-cols-2 lg:grid-cols-5">
-            <div className="bg-[#2A2625] p-4 sm:p-5 space-y-1">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#B98760]">
-                <MapPin className="h-3 w-3" aria-hidden="true" />
+          {/* Quick-Facts Bar (WCAG AA contrast, >= 13px labels) */}
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[6px] border border-[#DFB791]/25 bg-[#DFB791]/20 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="bg-[#2A2625] p-4 sm:p-5 space-y-1.5">
+              <p className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#DFB791]">
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Location</span>
               </p>
-              <p className="text-xs font-medium leading-relaxed text-[#F6EFE6]">
+              <p className="text-sm font-medium leading-relaxed text-[#F6EFE6]">
                 {project.location}
               </p>
             </div>
 
-            <div className="bg-[#2A2625] p-4 sm:p-5 space-y-1">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#B98760]">
-                <Building2 className="h-3 w-3" aria-hidden="true" />
+            <div className="bg-[#2A2625] p-4 sm:p-5 space-y-1.5">
+              <p className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#DFB791]">
+                <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Configuration</span>
               </p>
-              <p className="text-xs font-medium leading-relaxed text-[#F6EFE6]">
+              <p className="text-sm font-medium leading-relaxed text-[#F6EFE6]">
                 {project.type}
               </p>
             </div>
 
-            <div className="bg-[#2A2625] p-4 sm:p-5 space-y-1">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#B98760]">
-                <Maximize2 className="h-3 w-3" aria-hidden="true" />
+            <div className="bg-[#2A2625] p-4 sm:p-5 space-y-1.5">
+              <p className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#DFB791]">
+                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Carpet Areas</span>
               </p>
-              <p className="font-mono text-xs font-medium leading-relaxed text-[#DFB791]">
+              <p className="text-sm font-semibold leading-relaxed text-[#DFB791]">
                 {carpetSummary}
               </p>
             </div>
 
-            <div className="bg-[#2A2625] p-4 sm:p-5 space-y-1">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#B98760]">
-                <Calendar className="h-3 w-3" aria-hidden="true" />
+            <div className="bg-[#2A2625] p-4 sm:p-5 space-y-1.5">
+              <p className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#DFB791]">
+                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Possession</span>
               </p>
-              <p className="text-xs font-medium leading-relaxed text-[#F6EFE6]">
-                {project.possessionDate}
+              <p className="text-sm font-medium leading-relaxed text-[#F6EFE6]">
+                {possessionDisplay}
               </p>
             </div>
 
-            <div className="bg-[#2A2625] p-4 sm:p-5 space-y-1 sm:col-span-2 lg:col-span-1">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-[#B98760]">
-                <FileCheck2 className="h-3 w-3" aria-hidden="true" />
-                <span>MahaRERA</span>
+            <div className="bg-[#2A2625] p-4 sm:p-5 space-y-1.5 sm:col-span-2 lg:col-span-1">
+              <p className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#DFB791]">
+                <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>MahaRERA &amp; Pricing</span>
               </p>
-              <p className="font-mono text-xs font-medium leading-relaxed text-[#F6EFE6]">
-                {project.reraNumber}
+              <p className="text-sm font-medium leading-relaxed text-[#F6EFE6]">
+                {reraDisplay}
+              </p>
+              <p className="text-[13px] font-medium text-[#DFB791]">
+                {priceDisplay}
               </p>
             </div>
           </div>
+
+          {/* Latest Site Updates Photo Strip with Dates (Anandam-2 / Ongoing Hero) */}
+          {project.status === "ongoing" && projectUpdates.length > 0 && (
+            <div className="space-y-4 rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h2 className="font-display text-lg font-medium text-[#F6EFE6]">
+                    Latest site updates
+                  </h2>
+                  <span className="rounded-[3px] border border-[#DFB791]/30 bg-[#1F1C1B] px-2.5 py-0.5 text-[13px] font-medium text-[#DFB791]">
+                    {projectUpdates.length} stages logged
+                  </span>
+                </div>
+                <a
+                  href="#construction-progress"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#DFB791] transition-colors hover:text-[#F6EFE6]"
+                >
+                  <span className="link-underline-draw">
+                    View full construction timeline
+                  </span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {projectUpdates.slice(0, 4).map((upd) => (
+                  <a
+                    key={upd.id}
+                    href="#construction-progress"
+                    className="group overflow-hidden rounded-[6px] border border-[#DFB791]/20 bg-[#1F1C1B] transition-colors hover:border-[#DFB791]/60"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden">
+                      <MediaFrame
+                        slotId={upd.image?.slotId}
+                        asset={upd.image}
+                        tone="dark"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 24vw"
+                        className="h-full w-full"
+                        imageClassName="transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#1F1C1B]/70 to-transparent"
+                      />
+                      <span className="absolute left-2.5 top-2.5 z-10 rounded-[3px] border border-[#DFB791]/35 bg-[#1F1C1B]/88 px-2.5 py-0.5 text-[13px] font-medium text-[#DFB791] backdrop-blur-sm">
+                        {upd.date}
+                      </span>
+                    </div>
+                    <div className="space-y-1 p-3.5">
+                      <p className="text-[13px] font-medium text-[#DFB791]">
+                        {upd.stage}
+                      </p>
+                      <p className="line-clamp-2 text-sm font-semibold leading-snug text-[#F6EFE6] transition-colors group-hover:text-[#DFB791]">
+                        {upd.title}
+                      </p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
+      {/* Sticky Section Navigation */}
+      <ProjectSectionNav items={navItems} />
+
       <div className="brick-strip-divider" aria-hidden="true" />
 
-      {/* 2. OVERVIEW WITH SHORT STORY (hidden if no data) */}
+      {/* 2. PROJECT AT A GLANCE STRIP (Animated Counters) */}
+      <ProjectAtAGlanceStrip project={project} />
+
+      {/* 3. INTERACTIVE BUILDING STACK, 4. UNIT CONFIGS & FLOOR PLANS, 5. AVAILABILITY TABLE */}
+      <ProjectStackPlansAvailability project={project} />
+
+      {/* 6a. OVERVIEW WITH SHORT STORY, COMPLIANCE & CONSULTANTS (hidden if no data) */}
       {hasOverview && (
-        <section id="overview" className="surface-light py-16 md:py-24">
-          <div className="site-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+        <section id="overview" className="surface-dark scroll-mt-16 py-12 md:py-16 border-t border-[#DFB791]/12">
+          <div className="site-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-3">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#9B613B]">
-                  Architectural Narrative
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#DFB791]">
+                  Architectural Narrative &amp; Compliance
                 </p>
                 <SplitHeading
                   as="h2"
                   mode="words"
                   text="About"
                   accentText={project.name}
-                  accentClassName="text-[#A6623A]"
-                  className="type-h2 text-[#1F1C1B]"
+                  className="type-h2 text-[#F6EFE6]"
                 />
               </div>
 
-              <div className="space-y-4">
-                {storyParagraphs.map((paragraph, idx) => (
-                  <p
-                    key={idx}
-                    className="type-body text-[#424041] leading-relaxed"
-                  >
-                    {paragraph}
+              <ReadMoreStory paragraphs={storyParagraphs} />
+
+              <div className="grid grid-cols-1 gap-4 rounded-[6px] border border-[#DFB791]/20 bg-[#2A2625] p-5 sm:grid-cols-2">
+                <div>
+                  <p className="font-sans font-medium text-[13px] text-[#B98760]">
+                    MahaRERA Registration
                   </p>
-                ))}
+                  <p className="mt-1 font-mono text-xs text-[#DFB791]">
+                    {reraDisplay}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-sans font-medium text-[13px] text-[#B98760]">
+                    Pricing
+                  </p>
+                  <p className="mt-1 font-mono text-xs text-[#F6EFE6]">
+                    {priceDisplay}
+                  </p>
+                </div>
+                {project.compliance?.approvals &&
+                  project.compliance.approvals.length > 0 && (
+                    <div className="sm:col-span-2 border-t border-[#DFB791]/12 pt-3">
+                      <p className="font-sans font-medium text-[13px] text-[#B98760]">
+                        Approvals &amp; Highlights
+                      </p>
+                      <ul className="mt-2 flex flex-wrap gap-2">
+                        {project.compliance.approvals.map((appr) => (
+                          <li
+                            key={appr}
+                            className="rounded-[3px] border border-[#DFB791]/25 bg-[#1F1C1B] px-2.5 py-1 font-mono text-[13px] text-[#F6EFE6]/85"
+                          >
+                            {appr}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
               </div>
             </div>
 
             {/* Project Team / Consultants Card (auto-hidden if absent) */}
-            {hasConsultants && project.consultants && (
+            {hasConsultants && (
               <div className="lg:col-span-5">
-                <div className="rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-6 sm:p-7 space-y-5">
-                  <div className="flex items-center justify-between border-b border-[#424041]/14 pb-3">
-                    <p className="font-mono text-xs uppercase tracking-wider text-[#9B613B]">
+                <div className="rounded-[6px] border border-[#DFB791]/20 bg-[#2A2625] p-6 sm:p-7 space-y-5">
+                  <div className="flex items-center justify-between border-b border-[#DFB791]/14 pb-3">
+                    <p className="font-sans font-medium text-xs text-[#DFB791]">
                       Project Consultants
                     </p>
-                    <BrandLogo variant="mark-dark" className="h-6 w-6" />
+                    <BrandLogo variant="mark-light" className="h-6 w-6" />
                   </div>
 
                   <dl className="space-y-4 text-sm">
-                    {project.consultants.architect && (
+                    {resolvedConsultants.architect && (
                       <div>
-                        <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9B613B]">
+                        <dt className="font-sans font-medium text-[13px] text-[#B98760]">
                           Architect
                         </dt>
-                        <dd className="mt-1 font-medium text-[#1F1C1B]">
-                          {project.consultants.architect}
+                        <dd className="mt-1 font-medium text-[#F6EFE6]">
+                          {resolvedConsultants.architect}
                         </dd>
                       </div>
                     )}
-                    {project.consultants.structuralDesigner && (
+                    {resolvedConsultants.structuralDesigner && (
                       <div>
-                        <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9B613B]">
+                        <dt className="font-sans font-medium text-[13px] text-[#B98760]">
                           Structural Designer
                         </dt>
-                        <dd className="mt-1 font-medium text-[#1F1C1B]">
-                          {project.consultants.structuralDesigner}
+                        <dd className="mt-1 font-medium text-[#F6EFE6]">
+                          {resolvedConsultants.structuralDesigner}
                         </dd>
                       </div>
                     )}
-                    {project.consultants.legalAdvisor && (
+                    {resolvedConsultants.legalAdvisor && (
                       <div>
-                        <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9B613B]">
+                        <dt className="font-sans font-medium text-[13px] text-[#B98760]">
                           Legal Advisor
                         </dt>
-                        <dd className="mt-1 font-medium text-[#1F1C1B]">
-                          {project.consultants.legalAdvisor}
+                        <dd className="mt-1 font-medium text-[#F6EFE6]">
+                          {resolvedConsultants.legalAdvisor}
                         </dd>
                       </div>
                     )}
@@ -358,23 +569,14 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
         </section>
       )}
 
-      {/* 3. FLOOR PLANS + ROOM TABLE + 3D ISOMETRIC (auto-hidden if empty) */}
-      <FloorPlansSection
-        projectName={project.name}
-        units={project.units}
-        floorPlanImage={project.floorPlanImage}
-        isometricImage={project.isometricImage}
-        floorPlanMeta={project.floorPlanMeta}
-      />
-
-      {/* 4. SPECIFICATIONS ACCORDION (auto-hidden if empty) */}
+      {/* 6b. SPECIFICATIONS ACCORDION (auto-hidden if empty) */}
       <SpecificationsAccordion specs={project.specs} />
 
-      {/* 5. AMENITIES & HIGHLIGHTS VISUAL GRID (auto-hidden if empty) */}
+      {/* 6c. AMENITIES & HIGHLIGHTS VISUAL GRID (auto-hidden if empty) */}
       {hasAmenitiesOrHighlights && (
         <section
           id="amenities"
-          className="surface-dark py-16 md:py-24 border-t border-[#DFB791]/12"
+          className="surface-dark scroll-mt-16 py-12 md:py-16 border-t border-[#DFB791]/12"
         >
           <div className="site-container space-y-12">
             <div className="space-y-3 max-w-2xl">
@@ -438,27 +640,39 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
               </div>
             )}
 
-            {/* Visual Amenity Frames (Anandam-2 rooftop solar & stilt parking) */}
+            {/* Visual Elevation & Gate Frames (Anandam-2 real brochure crops) */}
             {project.slug === "anandam-2" && (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 pt-2">
                 <div className="overflow-hidden rounded-[6px] border border-[#DFB791]/20 bg-[#2A2625]">
                   <MediaFrame
                     slotId="PROJ-A2-AMEN-SOLAR"
+                    asset={{
+                      slotId: "PROJ-A2-AMEN-SOLAR",
+                      src: "/images/projects/anandam-2/facade-upper.webp",
+                      alt: "Anandam-2 upper residential floors and roofline with recessed balconies",
+                      placeholderLabel: "Anandam-2 upper floors and roofline",
+                    }}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="aspect-[4/3] w-full"
                   />
                   <p className="border-t border-[#DFB791]/12 px-4 py-3 text-xs text-[#F6EFE6]/80">
-                    10 kW Common Solar Array &amp; Terrace Celebration Hall
+                    Upper Residential Floors, Recessed Balconies &amp; Solar-Ready Rooftop
                   </p>
                 </div>
                 <div className="overflow-hidden rounded-[6px] border border-[#DFB791]/20 bg-[#2A2625]">
                   <MediaFrame
                     slotId="PROJ-A2-AMEN-PARKING"
+                    asset={{
+                      slotId: "PROJ-A2-AMEN-PARKING",
+                      src: "/images/projects/anandam-2/entrance-gate.webp",
+                      alt: "Anandam-2 sliding entrance gate, landscaped planters, and covered stilt parking bay",
+                      placeholderLabel: "Anandam-2 entrance gate and stilt bay",
+                    }}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="aspect-[4/3] w-full"
                   />
                   <p className="border-t border-[#DFB791]/12 px-4 py-3 text-xs text-[#F6EFE6]/80">
-                    Covered Stilt Car &amp; 2W Parking with Entrance Gate
+                    Covered Stilt Car &amp; 2W Parking with Sliding Compound Gate
                   </p>
                 </div>
               </div>
@@ -483,8 +697,10 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
       {/* 8. CONSTRUCTION PROGRESS TIMELINE (auto-hidden if empty) */}
       <ConstructionTimelineSection
         projectName={project.name}
-        progressPercent={project.progressPercent}
-        updates={project.updates}
+        status={project.status}
+        possessionDate={possessionDisplay}
+        progressPercent={progressValue}
+        updates={projectUpdates}
       />
 
       {/* 9. SOLAR SAVINGS CALCULATOR (shown ONLY for projects with solar) */}
@@ -498,13 +714,14 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
         projectSlug={project.slug}
         projectName={project.name}
         units={project.units}
+        floorPlanUnits={project.floorPlans?.units}
         brochure={project.brochure}
       />
 
       {/* Project Disclaimers (if present) */}
       {hasLegalNotes && (
-        <section className="surface-dark border-t border-[#DFB791]/12 py-8">
-          <div className="site-container space-y-2 text-xs leading-relaxed text-[#F6EFE6]/60">
+        <section className="surface-dark border-t border-[#DFB791]/18 py-8">
+          <div className="site-container space-y-2 text-[13px] leading-relaxed text-[#F6EFE6]/82">
             {project.disclaimer && <p>{project.disclaimer}</p>}
             {project.additionalChargesNote && (
               <p>{project.additionalChargesNote}</p>
@@ -515,11 +732,11 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
 
       {/* 11. OTHER PROJECTS ROW */}
       {otherProjects.length > 0 && (
-        <section className="surface-light py-16 md:py-20 border-t border-[#424041]/12">
+        <section className="surface-light py-12 md:py-16 border-t border-[#424041]/14">
           <div className="site-container space-y-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="space-y-2">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#9B613B]">
+                <p className="font-mono text-[13px] uppercase tracking-[0.18em] text-[#824926]">
                   Continue Exploring
                 </p>
                 <SplitHeading
@@ -527,17 +744,17 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                   mode="words"
                   text="Other"
                   accentText="Projects"
-                  accentClassName="text-[#A6623A]"
+                  accentClassName="text-[#824926]"
                   className="type-h2 text-[#1F1C1B]"
                 />
               </div>
 
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 self-start rounded-[4px] border border-[#424041]/25 px-4 py-2.5 text-xs font-semibold text-[#1F1C1B] transition-colors hover:border-[#A6623A] hover:text-[#A6623A]"
+                className="inline-flex items-center gap-2 self-start rounded-[4px] border border-[#424041]/25 px-4 py-2.5 text-sm font-semibold text-[#1F1C1B] transition-colors hover:border-[#824926] hover:text-[#824926]"
               >
                 <span>View All Projects</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
@@ -546,7 +763,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                 <TiltCard key={other.slug} cursorLabel="View" className="h-full">
                   <Link
                     href={`/projects/${other.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] transition-colors hover:border-[#A6623A]"
+                    className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] transition-colors hover:border-[#A6623A]"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2A2625]">
                       <MediaFrame
@@ -556,25 +773,41 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                         imageClassName="transition-transform duration-700 group-hover:scale-[1.04]"
                         sizes="(max-width: 768px) 100vw, 33vw"
                       />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#1F1C1B]/55 to-transparent"
+                      />
                       <div className="absolute left-3 top-3 z-10">
                         <StatusBadge status={other.status} />
                       </div>
                     </div>
 
                     <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
-                      <div className="space-y-2">
-                        <p className="font-mono text-[11px] uppercase tracking-wider text-[#9B613B]">
+                      <div className="space-y-2.5">
+                        <p className="text-[13px] font-semibold text-[#824926]">
                           {getProjectCategoryType(other)}
                         </p>
-                        <h3 className="type-h4 text-[#1F1C1B] transition-colors group-hover:text-[#A6623A]">
+                        <h3 className="type-h4 text-[#1F1C1B] transition-colors group-hover:text-[#824926]">
                           {other.name}
                         </h3>
-                        <p className="text-xs text-[#424041]/80">
+                        <p className="text-sm text-[#424041]">
                           {other.location}
                         </p>
+                        {other.factChips && other.factChips.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {other.factChips.map((chip) => (
+                              <span
+                                key={`${other.slug}-${chip}`}
+                                className="rounded-[4px] border border-[#424041]/20 bg-[#F6EFE6] px-2.5 py-0.5 text-[13px] font-medium text-[#1F1C1B]"
+                              >
+                                {chip}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
-                      <div className="flex items-center justify-between border-t border-[#424041]/14 pt-3 font-mono text-xs text-[#A6623A]">
+                      <div className="flex items-center justify-between border-t border-[#424041]/15 pt-3 text-sm font-semibold text-[#824926]">
                         <span className="link-underline-draw">
                           Explore Project
                         </span>

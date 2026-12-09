@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
 import { getAllProjects, getStatusLabel, siteConfig } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -18,7 +20,7 @@ export default function DisclosuresPage() {
 
   return (
     <>
-      <section className="surface-dark brick-grid-subtle pt-32 pb-16 md:pt-44 md:pb-20">
+      <section className="surface-dark brick-grid-subtle pt-28 pb-12 md:pt-32 md:pb-14">
         <div className="site-container space-y-5">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#DFB791]">
             Statutory Registry — Maharashtra
@@ -35,7 +37,7 @@ export default function DisclosuresPage() {
 
       <div className="brick-strip-divider" aria-hidden="true" />
 
-      <section className="surface-light py-16 md:py-24">
+      <section className="surface-light py-12 md:py-16">
         <div className="site-container space-y-8 text-[#1F1C1B]">
           <div className="rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-6 md:p-8 space-y-4">
             <h2 className="type-h3">Project MahaRERA Registry</h2>
@@ -46,13 +48,19 @@ export default function DisclosuresPage() {
                   className="flex flex-col justify-between gap-2 py-4 sm:flex-row sm:items-center"
                 >
                   <div>
-                    <p className="font-semibold text-sm">{p.name}</p>
-                    <p className="text-xs text-[#424041]/75">
+                    <Link
+                      href={`/projects/${p.slug}`}
+                      className="inline-flex items-center gap-1.5 font-semibold text-sm text-[#1F1C1B] hover:text-[#824926]"
+                    >
+                      <span>{p.name}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                    <p className="text-xs text-[#424041]/85">
                       {getStatusLabel(p.status)} • {p.location}
                     </p>
                   </div>
-                  <span className="font-mono text-xs text-[#A6623A]">
-                    {p.reraNumber}
+                  <span className="font-mono text-xs font-medium text-[#824926]">
+                    {p.compliance?.reraNumber || p.reraNumber || "MahaRERA number to be added"}
                   </span>
                 </div>
               ))}

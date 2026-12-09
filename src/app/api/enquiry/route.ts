@@ -52,7 +52,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       ok: true,
       mode: "placeholder",
-      note: "EDIT: Set GOOGLE_SHEETS_WEBHOOK_URL or ENQUIRY_WEBHOOK_URL in .env.local to persist leads.",
+      note: "Configure GOOGLE_SHEETS_WEBHOOK_URL or ENQUIRY_WEBHOOK_URL in .env.local to forward leads automatically.",
     });
   } catch {
     return NextResponse.json(

@@ -17,21 +17,21 @@
   --surface-light: var(--color-offwhite);
   --surface-light-elevated: #EFE5D8;
   --ink-on-dark: var(--color-offwhite);
-  --ink-on-dark-muted: rgba(246, 239, 230, 0.72);
+  --ink-on-dark-muted: rgba(246, 239, 230, 0.84);
   --ink-on-light: var(--color-charcoal-deep);
-  --ink-on-light-muted: rgba(31, 28, 27, 0.72);
-  --border-on-dark: rgba(223, 183, 145, 0.22);
-  --border-on-light: rgba(66, 64, 65, 0.18);
+  --ink-on-light-muted: rgba(31, 28, 27, 0.84);
+  --border-on-dark: rgba(223, 183, 145, 0.24);
+  --border-on-light: rgba(66, 64, 65, 0.2);
 
-  /* === Type Scale === */
-  --text-display: clamp(2.85rem, 7.2vw, 6.5rem);
-  --text-h1: clamp(2.25rem, 4.8vw, 4.25rem);
-  --text-h2: clamp(1.75rem, 3.4vw, 3.125rem);
-  --text-h3: clamp(1.35rem, 2.1vw, 1.95rem);
-  --text-h4: clamp(1.1rem, 1.4vw, 1.35rem);
+  /* === Type Scale (fluid 320px -> 2560px) === */
+  --text-display: clamp(2.15rem, 6.6vw, 6.25rem);
+  --text-h1: clamp(1.85rem, 4.6vw, 4.125rem);
+  --text-h2: clamp(1.55rem, 3.2vw, 3.05rem);
+  --text-h3: clamp(1.25rem, 2.1vw, 1.9rem);
+  --text-h4: clamp(1.125rem, 1.4vw, 1.35rem);
   --text-body: clamp(1rem, 1.05vw, 1.125rem);
-  --text-small: 0.875rem;
-  --text-xs: 0.75rem;
+  --text-small: clamp(0.9375rem, 0.98vw, 1rem);
+  --text-xs: 0.8125rem;
 
   /* === Spacing Scale === */
   --space-1: 0.25rem;
@@ -44,9 +44,9 @@
   --space-16: 4rem;
   --space-20: 5rem;
   --space-24: 6rem;
-  --space-section-sm: clamp(3.5rem, 6vw, 5.5rem);
-  --space-section-md: clamp(4.5rem, 8vw, 7.5rem);
-  --space-section-lg: clamp(6rem, 11vw, 10rem);
+  --space-section-sm: clamp(2.5rem, 4vw, 3.5rem);
+  --space-section-md: clamp(3rem, 5vw, 4.25rem);
+  --space-section-lg: clamp(3.5rem, 6vw, 5rem);
   --space-gutter: clamp(1.25rem, 4vw, 3.5rem);
 
   /* === Container Widths === */
@@ -93,12 +93,18 @@
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
+
+  /* Minimum readable chip/label scale (13px) */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
 }
 
 html {
   background-color: var(--surface-dark);
   color: var(--ink-on-dark);
   scroll-behavior: auto; /* Controlled by Lenis */
+  scroll-padding-top: 5.75rem;
+  overflow-x: clip;
 }
 
 body {
@@ -107,7 +113,7 @@ body {
   line-height: 1.65;
   background-color: var(--surface-dark);
   color: var(--ink-on-dark);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -279,6 +285,24 @@ body {
 .link-underline-draw:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left center;
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: 5.75rem;
+}
+
+#overview,
+#floor-plans,
+#building-stack,
+#availability,
+#specifications,
+#amenities,
+#location,
+#construction-progress,
+#enquire-and-brochure,
+#enquire {
+  scroll-margin-top: 8.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

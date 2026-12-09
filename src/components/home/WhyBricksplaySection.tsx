@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MediaFrame } from "@/components/shared/MediaFrame";
 import { SplitHeading } from "@/components/motion/SplitTextReveal";
+import { useLocale } from "@/components/providers/LocaleProvider";
 import type { MediaAsset } from "@/types/project";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -25,8 +26,11 @@ const STRENGTHS: StrengthPanel[] = [
     media: {
       slotId: "HOME-WHY-01",
       src: null,
-      alt: "Red Andura brick and masonry finish",
-      placeholderLabel: "Macro material study of 1st-class Red Andura brick course, plaster finish, and granite trim",
+      realSrc: "/images/home/why-materials.jpg",
+      sampleSrc: "/images/stock/construction/brickwork-masonry.webp",
+      alt: "Red clay brick laying and mortar craft",
+      placeholderLabel: "Red brick course and cement mortar masonry",
+      isStandIn: true,
     },
   },
   {
@@ -36,7 +40,7 @@ const STRENGTHS: StrengthPanel[] = [
       "Floor plates oriented for morning daylight, cross-ventilation, and calm room proportions.",
     media: {
       slotId: "HOME-WHY-02",
-      src: "/images/projects/anandam-2/isometric.jpg",
+      src: "/images/projects/anandam-2/isometric.webp",
       alt: "Vastu-compliant 3D isometric floor plate",
       placeholderLabel: "3D Isometric Floor Plate",
     },
@@ -48,50 +52,57 @@ const STRENGTHS: StrengthPanel[] = [
       "10 kW common-area solar plus 3–4 kW flat solar provisions—built for lower monthly bills.",
     media: {
       slotId: "HOME-WHY-03",
-      src: "/images/projects/anandam-2/building.jpg",
-      alt: "Solar-forward residential elevation in Akola",
-      placeholderLabel: "Anandam-2 Solar-Ready Elevation",
+      src: "/images/projects/anandam-2/facade-upper.webp",
+      alt: "Anandam-2 upper residential elevation and roofline",
+      placeholderLabel: "Anandam-2 Upper Elevation & Roofline",
     },
   },
   {
     word: "CLARITY",
-    title: "Transparent legal process",
+    title: "Transparent specifications",
     description:
-      "Vetted title documentation with Adv. Vinay Yavalkar and clear statutory disclosures.",
+      "Documented material standards from structure to electrical fittings plus vetted legal title.",
     media: {
       slotId: "HOME-WHY-04",
-      src: "/images/projects/anandam-2/floorplan.jpg",
-      alt: "Measured typical floor plan with dimensions",
-      placeholderLabel: "Measured Typical Floor Plan",
+      src: "/images/projects/anandam-2/specifications.webp",
+      alt: "Official Anandam-2 brochure specifications sheet",
+      placeholderLabel: "Anandam-2 Specifications Sheet",
     },
   },
   {
-    word: "TIMELY",
+    word: "STRUCTURE",
     title: "Timely delivery",
     description:
-      "Disciplined slab-by-slab engineering supervised with Pooja Consultants structural checks.",
+      "Disciplined slab-by-slab RCC execution supervised with Pooja Consultants structural checks.",
     media: {
       slotId: "HOME-WHY-05",
       src: null,
-      alt: "Active construction site milestone",
-      placeholderLabel: "Clean residential RCC slab and formwork stage under warm morning sky",
+      realSrc: "/images/home/why-delivery.jpg",
+      sampleSrc: "/images/stock/construction/rcc-frame-columns.webp",
+      alt: "Reinforced concrete columns, beams, and slab formwork on construction site",
+      placeholderLabel: "RCC columns and beams superstructure under clear sky",
+      isStandIn: true,
     },
   },
   {
     word: "CARE",
-    title: "After-sales care",
+    title: "Handover & local support",
     description:
-      "Accessible local team at Jatharpeth Road, Rautwadi for smooth handover and support.",
+      "Smooth key handover, registered paperwork, and direct team support at Jatharpeth Road, Akola.",
     media: {
       slotId: "HOME-WHY-06",
       src: null,
-      alt: "Homeowner handover and support",
-      placeholderLabel: "Completed entrance lobby with warm vitrified flooring, granite lift frame, and brass keys",
+      realSrc: "/images/home/why-care.jpg",
+      sampleSrc: "/images/stock/office/plans-hardhat-keys.webp",
+      alt: "Home keys, hard hat, and architectural floor plan sheets",
+      placeholderLabel: "Apartment handover keys and measured floor plans",
+      isStandIn: true,
     },
   },
 ];
 
-export function WhyBrickplaySection() {
+export function WhyBricksplaySection() {
+  const { t } = useLocale();
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -104,7 +115,7 @@ export function WhyBrickplaySection() {
     const mm = gsap.matchMedia();
 
     mm.add(
-      "(hover: hover) and (pointer: fine) and (min-width: 1024px)",
+      "(hover: hover) and (pointer: fine) and (min-width: 900px)",
       () => {
         const track = trackRef.current;
         const section = sectionRef.current;
@@ -161,38 +172,38 @@ export function WhyBrickplaySection() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Why Brickplay"
-      className="surface-light relative overflow-hidden py-20 lg:py-0 lg:min-h-screen lg:flex lg:flex-col lg:justify-center"
+      aria-label="Why Bricksplay"
+      className="surface-light relative overflow-hidden py-12 md:py-14 lg:flex lg:flex-col lg:justify-center"
     >
       <div className="site-container mb-8 lg:mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <SplitHeading
             as="h2"
             mode="words"
-            text="Why Brickplay"
+            text={t.home.whyHeading}
             className="type-h1 text-[#1F1C1B]"
           />
         </div>
-        <p className="font-mono text-xs uppercase tracking-wider text-[#9B613B]">
-          Scroll or drag across our 6 commitments →
+        <p className="font-mono text-[13px] uppercase tracking-wider text-[#824926]">
+          {t.home.whyHint}
         </p>
       </div>
 
-      {/* Horizontal Track (Pinned scrub + velocity skew on desktop, native swipe on touch) */}
+      {/* Horizontal Track (Pinned scrub on >= 900px desktop mouse, native snap swipe under 900px) */}
       <div
         data-cursor="Drag"
-        className="overflow-x-auto lg:overflow-visible px-5 sm:px-8 lg:px-[var(--space-gutter)] pb-4 lg:pb-0 snap-x snap-mandatory lg:snap-none"
+        className="overflow-x-auto min-[900px]:overflow-visible px-5 sm:px-8 lg:px-[var(--space-gutter)] pb-4 min-[900px]:pb-0 snap-x snap-mandatory min-[900px]:snap-none"
       >
-        <div ref={trackRef} className="flex w-max gap-6 lg:gap-8">
+        <div ref={trackRef} className="flex w-max gap-5 sm:gap-6 lg:gap-8">
           {STRENGTHS.map((item, idx) => (
             <article
               key={item.word}
-              className="why-skew-card snap-start flex w-[82vw] max-w-[440px] shrink-0 flex-col justify-between rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-6 sm:w-[68vw] lg:w-[440px] lg:p-7"
+              className="why-skew-card snap-start flex w-[84vw] max-w-[360px] shrink-0 flex-col justify-between rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-5 sm:w-[68vw] sm:max-w-[420px] sm:p-6 min-[900px]:w-[440px] lg:p-7"
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between font-mono text-xs text-[#9B613B]">
+                <div className="flex items-center justify-between text-[13px] font-semibold text-[#824926]">
                   <span>0{idx + 1}</span>
-                  <span>BRICKSPLAY STANDARD</span>
+                  <span>Bricksplay Standard</span>
                 </div>
 
                 {/* Huge outlined word */}

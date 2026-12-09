@@ -21,10 +21,17 @@ export function PageTransitionProvider({
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
-    if (prevPathRef.current === pathname) return;
+    const prev = prevPathRef.current;
+    if (prev === pathname) return;
     prevPathRef.current = pathname;
 
     if (prefersReduced) return;
+
+    // Allow shared-element layoutId transitions to morph cleanly between
+    // project cards and project detail pages without an opaque full-screen wipe.
+    const isProjectDetailTransition =
+      pathname.startsWith("/projects/") || prev.startsWith("/projects/");
+    if (isProjectDetailTransition) return;
 
     const raf = window.requestAnimationFrame(() => {
       setWipeKey((k) => (k === null ? 1 : k + 1));

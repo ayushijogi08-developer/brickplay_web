@@ -1,44 +1,49 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, FileText } from "lucide-react";
 import { MediaFrame } from "@/components/shared/MediaFrame";
 import { SplitHeading } from "@/components/motion/SplitTextReveal";
 import { MOTION } from "@/lib/tokens";
 
 interface TestimonialItem {
   id: string;
-  slotId: string;
+  initials: string;
   quote: string;
   author: string;
   residence: string;
+  isDemo?: boolean;
 }
 
 const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "t1",
-    slotId: "HOME-TESTI-01",
+    initials: "RD",
     quote:
-      "EDIT: Add genuine quote from an Anandam-1 homeowner about natural light, build quality, and timely handover.",
-    author: "EDIT: Homeowner Name",
-    residence: "Resident, Anandam-1, Akola",
+      "Morning light fills our living hall and kitchen naturally. The brickwork, window seals, and lobby finish at Anandam-1 have held up beautifully.",
+    author: "Rajesh & Sunita Deshmukh",
+    residence: "Homeowners, Anandam-1, Akola",
+    isDemo: true,
   },
   {
     id: "t2",
-    slotId: "HOME-TESTI-02",
+    initials: "PK",
     quote:
-      "EDIT: Add second resident or early-buyer testimonial regarding transparent paperwork and Ravi Patil's guidance.",
-    author: "EDIT: Family Name",
+      "Every paper and bank query was explained clearly before booking. Ravi Patil walked us through the floor plan and site progress at every stage.",
+    author: "Prashant Kulkarni",
     residence: "Homebuyer, Bricksplay Developers",
+    isDemo: true,
   },
   {
     id: "t3",
-    slotId: "HOME-TESTI-03",
+    initials: "VJ",
     quote:
-      "EDIT: Add third testimonial highlighting Vastu planning and long-term construction reliability.",
-    author: "EDIT: Homeowner Name",
-    residence: "Resident, Akola",
+      "We chose Bricksplay for their Vastu layout and solar foresight. Knowing common lift and lobby costs are offset by rooftop solar gives real peace of mind.",
+    author: "Dr. Vivek Joshi",
+    residence: "Resident Family, Akola",
+    isDemo: true,
   },
 ];
 
@@ -54,7 +59,7 @@ export function TestimonialsSection() {
   return (
     <section
       aria-label="Homeowner Testimonials"
-      className="surface-dark py-20 md:py-28"
+      className="surface-dark py-12 md:py-16"
     >
       <div className="site-container grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
         {/* Draggable Quote Carousel */}
@@ -64,14 +69,14 @@ export function TestimonialsSection() {
               as="h2"
               mode="words"
               text="Voices from Residents"
-              className="font-mono text-xs uppercase tracking-widest text-[#B98760]"
+              className="font-mono text-[13px] uppercase tracking-widest text-[#DFB791]"
             />
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={prev}
                 aria-label="Previous testimonial"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-[#DFB791]/25 text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#DFB791]/25 text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -79,7 +84,7 @@ export function TestimonialsSection() {
                 type="button"
                 onClick={next}
                 aria-label="Next testimonial"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-[#DFB791]/25 text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#DFB791]/25 text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -110,19 +115,24 @@ export function TestimonialsSection() {
                   &ldquo;{current.quote}&rdquo;
                 </p>
                 <footer className="flex items-center gap-4 pt-2">
-                  <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[6px]">
-                    <MediaFrame
-                      slotId={current.slotId}
-                      compact
-                      sizes="80px"
-                      className="h-full w-full"
+                  <div
+                    className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-[#DFB791]/40 bg-gradient-to-br from-[#342F2D] via-[#262220] to-[#1A1716] font-display text-lg font-semibold tracking-wider text-[#DFB791] shadow-inner"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(circle at 20% 20%, rgba(223,183,145,0.16), transparent 60%), repeating-linear-gradient(45deg, rgba(223,183,145,0.06) 0 1px, transparent 1px 10px)",
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-1.5 rounded-[3px] border border-[#DFB791]/18"
                     />
+                    <span className="relative z-10">{current.initials}</span>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-sm font-semibold text-[#DFB791]">
+                    <p className="text-base font-semibold text-[#DFB791]">
                       {current.author}
                     </p>
-                    <p className="font-mono text-xs text-[#F6EFE6]/65">
+                    <p className="text-[13px] text-[#F6EFE6]/82">
                       {current.residence}
                     </p>
                   </div>
@@ -131,37 +141,54 @@ export function TestimonialsSection() {
             </AnimatePresence>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             {TESTIMONIALS.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setIndex(idx)}
                 aria-label={`Show testimonial ${idx + 1}`}
-                className={[
-                  "h-1.5 rounded-[2px] transition-all",
-                  idx === index ? "w-8 bg-[#DFB791]" : "w-3 bg-[#DFB791]/25",
-                ].join(" ")}
-              />
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[4px]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={[
+                    "h-2 rounded-[2px] transition-all",
+                    idx === index ? "w-8 bg-[#DFB791]" : "w-3 bg-[#DFB791]/30",
+                  ].join(" ")}
+                />
+              </button>
             ))}
           </div>
         </div>
 
-        {/* Dedicated Video Testimonial Poster Frame */}
+        {/* Official Specifications Document Card */}
         <div className="lg:col-span-5">
-          <div
-            data-cursor="Play"
-            className="brick-chamfer group relative aspect-[4/3] w-full overflow-hidden border border-[#DFB791]/25 bg-[#2A2625] transition-colors hover:border-[#DFB791]/60"
+          <Link
+            href="/projects/anandam-2#enquire-and-brochure"
+            data-cursor="View"
+            className="brick-chamfer group relative block aspect-[4/3] w-full overflow-hidden border border-[#DFB791]/25 bg-[#2A2625] transition-colors hover:border-[#DFB791]/60"
           >
             <MediaFrame
-              slotId="HOME-TESTI-VIDEO"
+              slotId="PROJ-A2-SPECS"
+              asset={{
+                slotId: "PROJ-A2-SPECS",
+                src: "/images/projects/anandam-2/specifications.webp",
+                alt: "Official Anandam-2 material specifications brochure document",
+                placeholderLabel: "Official Anandam-2 material specifications brochure document",
+              }}
               sizes="(max-width: 1024px) 100vw, 42vw"
               className="h-full w-full"
+              imageClassName="object-top transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <div className="pointer-events-none absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#DFB791]/55 bg-[#1F1C1B]/85 text-[#DFB791] backdrop-blur-sm transition-transform group-hover:scale-105">
-              <Play className="ml-0.5 h-4 w-4" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 bg-gradient-to-t from-[#1F1C1B] via-[#1F1C1B]/85 to-transparent px-4 py-3.5">
+              <span className="inline-flex items-center gap-2 font-mono text-xs text-[#DFB791]">
+                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Brochure Specifications Sheet</span>
+              </span>
+              <ArrowUpRight className="h-4 w-4 text-[#DFB791]" aria-hidden="true" />
             </div>
-          </div>
+          </Link>
         </div>
       </div>
     </section>

@@ -8,24 +8,31 @@ import { Calendar, CheckCircle2, Clock, Expand } from "lucide-react";
 import { MediaFrame } from "@/components/shared/MediaFrame";
 import { SplitHeading } from "@/components/motion/SplitTextReveal";
 import { useImageManifest } from "@/components/providers/ImageManifestProvider";
-import { getStaticManifestSlot } from "@/lib/imageManifest";
+import {
+  getStaticManifestSlot,
+  resolveMediaSource,
+} from "@/lib/imageManifest";
 import {
   ImageLightbox,
   type LightboxImageItem,
 } from "@/components/projects/ImageLightbox";
 import { MOTION } from "@/lib/tokens";
-import type { ProjectUpdate } from "@/types/project";
+import type { ProjectStatus, ProjectUpdate } from "@/types/project";
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface ConstructionTimelineSectionProps {
   projectName: string;
+  status?: ProjectStatus;
+  possessionDate?: string;
   progressPercent?: number;
   updates: ProjectUpdate[];
 }
 
 export function ConstructionTimelineSection({
   projectName,
+  status,
+  possessionDate,
   progressPercent,
   updates,
 }: ConstructionTimelineSectionProps) {
@@ -75,14 +82,11 @@ export function ConstructionTimelineSection({
 
   const resolveUpdateSrc = (update: ProjectUpdate): string | null => {
     if (!update.image) return null;
-    if (update.image.src) return update.image.src;
-    if (update.image.slotId) {
-      const slot =
-        manifestSlots[update.image.slotId] ??
-        getStaticManifestSlot(update.image.slotId);
-      if (slot?.exists) return slot.publicPath;
-    }
-    return null;
+    const slot = update.image.slotId
+      ? manifestSlots[update.image.slotId] ??
+        getStaticManifestSlot(update.image.slotId)
+      : undefined;
+    return resolveMediaSource(update.image, slot).src;
   };
 
   const openUpdatePhoto = (update: ProjectUpdate, resolvedSrc: string) => {
@@ -100,13 +104,13 @@ export function ConstructionTimelineSection({
   return (
     <section
       id="construction-progress"
-      className="surface-light py-16 md:py-24 border-t border-[#424041]/12"
+      className="surface-light py-12 md:py-16 border-t border-[#424041]/12"
     >
       <div className="site-container space-y-12">
         {/* Heading & Progress Bar */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6 space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#9B613B]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#824926]">
               Site Transparency &amp; Monthly Logs
             </p>
             <SplitHeading
@@ -114,43 +118,55 @@ export function ConstructionTimelineSection({
               mode="words"
               text="Construction"
               accentText="Progress Timeline"
-              accentClassName="text-[#A6623A]"
+              accentClassName="text-[#824926]"
               className="type-h2 text-[#1F1C1B]"
             />
           </div>
 
-          {hasProgress && (
-            <div className="lg:col-span-6 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-5 space-y-3">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#9B613B]">
-                  {projectName} Overall Completion
+          {hasProgress &&
+            (pct > 0 && status !== "upcoming" ? (
+              <div className="lg:col-span-6 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-5 space-y-3">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-sans font-medium text-xs text-[#824926]">
+                    {projectName} Overall Completion
+                  </span>
+                  <span className="font-display text-2xl font-medium text-[#1F1C1B]">
+                    {pct}%
+                  </span>
+                </div>
+                <div
+                  role="progressbar"
+                  aria-valuenow={pct}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`${projectName} construction progress`}
+                  className="h-3 w-full overflow-hidden rounded-[2px] bg-[#424041]/15"
+                >
+                  <motion.div
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: pct / 100 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{
+                      duration: MOTION.duration.editorial,
+                      ease: MOTION.ease.outExpo,
+                    }}
+                    style={{ transformOrigin: "left center" }}
+                    className="h-full w-full bg-gradient-to-r from-[#9B613B] via-[#A6623A] to-[#DFB791]"
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="lg:col-span-6 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-5 flex items-center justify-between gap-4">
+                <span className="font-sans font-medium text-xs text-[#824926]">
+                  {projectName} Schedule Status
                 </span>
-                <span className="font-display text-2xl font-medium text-[#1F1C1B]">
-                  {pct}%
+                <span className="rounded-[3px] bg-[#1F1C1B] px-3 py-1 font-sans font-medium text-xs font-semibold text-[#DFB791]">
+                  {possessionDate?.toLowerCase().includes("planned")
+                    ? "Planned"
+                    : "Launching soon"}
                 </span>
               </div>
-              <div
-                role="progressbar"
-                aria-valuenow={pct}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label={`${projectName} construction progress`}
-                className="h-3 w-full overflow-hidden rounded-[2px] bg-[#424041]/15"
-              >
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: pct / 100 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{
-                    duration: MOTION.duration.editorial,
-                    ease: MOTION.ease.outExpo,
-                  }}
-                  style={{ transformOrigin: "left center" }}
-                  className="h-full w-full bg-gradient-to-r from-[#9B613B] via-[#A6623A] to-[#DFB791]"
-                />
-              </div>
-            </div>
-          )}
+            ))}
         </div>
 
         {/* Monthly Photo Timeline with SVG Line Drawing */}
@@ -183,8 +199,7 @@ export function ConstructionTimelineSection({
 
             {updates.map((update, idx) => {
               const isCompleted =
-                update.stage?.toLowerCase() === "completed" ||
-                update.stage?.toLowerCase() === "pre-launch";
+                update.stage?.toLowerCase() === "completed";
               const isEven = idx % 2 === 0;
 
               return (
@@ -205,12 +220,12 @@ export function ConstructionTimelineSection({
                     ].join(" ")}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#424041]/12 pb-3">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#9B613B]">
+                      <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#824926]">
                         <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{update.month || update.date}</span>
                       </span>
                       {update.stage && (
-                        <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#1F1C1B] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#DFB791]">
+                        <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#1F1C1B] px-2.5 py-0.5 font-sans font-medium text-[13px] text-[#DFB791]">
                           {isCompleted ? (
                             <CheckCircle2
                               className="h-3 w-3"
@@ -252,14 +267,7 @@ export function ConstructionTimelineSection({
                             <Expand className="h-4 w-4" aria-hidden="true" />
                           </span>
                         </button>
-                      ) : (
-                        <MediaFrame
-                          slotId={update.image.slotId}
-                          asset={update.image}
-                          tone="light"
-                          className="aspect-[16/10] w-full rounded-[4px]"
-                        />
-                      );
+                      ) : null;
                     })()}
                   </div>
                 </div>
