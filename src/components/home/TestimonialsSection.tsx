@@ -59,7 +59,7 @@ export function TestimonialsSection() {
   return (
     <section
       aria-label="Homeowner Testimonials"
-      className="surface-dark py-12 md:py-16"
+      className="surface-dark flex min-h-[100svh] flex-col justify-center py-20 md:py-24"
     >
       <div className="site-container grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
         {/* Draggable Quote Carousel */}

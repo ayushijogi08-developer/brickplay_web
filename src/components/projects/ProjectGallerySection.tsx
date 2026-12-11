@@ -71,7 +71,7 @@ export function ProjectGallerySection({
   return (
     <section
       id="gallery"
-      className="surface-dark py-12 md:py-16 border-t border-[#DFB791]/12"
+      className="surface-dark py-8 md:py-10 border-t border-[#DFB791]/12"
     >
       <div className="site-container space-y-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -93,7 +93,10 @@ export function ProjectGallerySection({
         {/* Masonry Layout */}
         <div className="columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
           {resolvedEntries.map(({ item, resolvedSrc }, idx) => {
-            const aspectClass = MASONRY_ASPECTS[idx % MASONRY_ASPECTS.length];
+            const aspectClass =
+              item.aspectRatio === "4:3"
+                ? "aspect-[4/3]"
+                : MASONRY_ASPECTS[idx % MASONRY_ASPECTS.length];
             return (
               <figure
                 key={`${item.alt}-${idx}`}

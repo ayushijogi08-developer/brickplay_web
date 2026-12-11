@@ -37,7 +37,7 @@ export default function DisclosuresPage() {
 
       <div className="brick-strip-divider" aria-hidden="true" />
 
-      <section className="surface-light py-12 md:py-16">
+      <section className="surface-light py-8 md:py-10">
         <div className="site-container space-y-8 text-[#1F1C1B]">
           <div className="rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-6 md:p-8 space-y-4">
             <h2 className="type-h3">Project MahaRERA Registry</h2>

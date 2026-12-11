@@ -120,7 +120,7 @@ export default function AboutPage() {
   return (
     <>
       {/* 1. Dark Hero — Company Story */}
-      <section className="surface-dark brick-grid-subtle pt-28 pb-12 md:pt-36 md:pb-16">
+      <section className="surface-dark brick-grid-subtle pt-24 pb-8 md:pt-28 md:pb-10">
         <div className="site-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6 space-y-6">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#DFB791]">
@@ -177,9 +177,9 @@ export default function AboutPage() {
       <div className="brick-strip-divider" aria-hidden="true" />
 
       {/* 2. Light — Vision, Mission & Core Values */}
-      <section className="surface-light py-12 md:py-16">
-        <div className="site-container space-y-16">
-          <div className="grid grid-cols-1 gap-8 border-b border-[#424041]/18 pb-14 md:grid-cols-2 md:gap-12">
+      <section className="surface-light py-6 md:py-8">
+        <div className="site-container space-y-6">
+          <div className="grid grid-cols-1 gap-6 border-b border-[#424041]/18 pb-6 md:grid-cols-2 md:gap-10">
             <div className="space-y-3">
               <p className="font-mono text-xs uppercase tracking-widest text-[#824926]">
                 Vision
@@ -208,15 +208,15 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-4">
             <h2 className="type-h2 text-[#1F1C1B]">Core Values</h2>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {CORE_VALUES.map((val) => {
                 const Icon = val.icon;
                 return (
                   <div
                     key={val.title}
-                    className="rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-6 space-y-3"
+                    className="rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-5 space-y-2"
                   >
                     <Icon className="h-5 w-5 text-[#824926]" aria-hidden="true" />
                     <h3 className="type-h4 text-[#1F1C1B]">{val.title}</h3>
@@ -231,8 +231,8 @@ export default function AboutPage() {
 
       {/* 3. Dark — Scroll-Drawn Company Timeline */}
       <section className="surface-dark py-12 md:py-16">
-        <div className="site-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start space-y-4">
+        <div className="site-container grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-5 space-y-4">
             <p className="font-mono text-xs uppercase tracking-widest text-[#DFB791]">
               Journey
             </p>
@@ -253,9 +253,9 @@ export default function AboutPage() {
       <div className="brick-strip-divider" aria-hidden="true" />
 
       {/* 4. Light — Founders, Directors & Team */}
-      <section className="surface-light py-12 md:py-16">
-        <div className="site-container space-y-12">
-          <div className="space-y-3">
+      <section className="surface-light py-6 md:py-8">
+        <div className="site-container space-y-6">
+          <div className="space-y-2">
             <h2 className="type-h1 text-[#1F1C1B]">Founders &amp; Directors</h2>
             <p className="type-body text-[#424041]">
               Leadership guiding land selection, structural standards, and
@@ -263,11 +263,11 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {FOUNDERS.map((founder) => (
               <article
                 key={founder.name}
-                className="flex flex-col gap-5 rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-6 sm:flex-row sm:items-start"
+                className="flex flex-col gap-4 rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-5 sm:flex-row sm:items-start"
               >
                 <div
                   className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-[#DFB791]/45 bg-gradient-to-br from-[#312B29] via-[#252120] to-[#191615] font-display text-2xl font-semibold tracking-wider text-[#DFB791] shadow-sm"
@@ -294,13 +294,13 @@ export default function AboutPage() {
           </div>
 
           {/* Core Execution Team */}
-          <div className="space-y-6 pt-4">
+          <div className="space-y-4 pt-2">
             <h3 className="type-h3 text-[#1F1C1B]">Site &amp; Office Team</h3>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {TEAM_MEMBERS.map((member) => (
                 <div
                   key={member.name}
-                  className="rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-6 space-y-4"
+                  className="rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-5 space-y-3"
                 >
                   <div
                     className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-[6px] border border-[#DFB791]/40 bg-gradient-to-br from-[#312B29] via-[#252120] to-[#191615] font-mono text-base font-semibold tracking-wider text-[#DFB791]"
@@ -328,8 +328,8 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Dark — Associates, Awards & Certifications */}
-      <section className="surface-dark py-12 md:py-16">
-        <div className="site-container space-y-12">
+      <section className="surface-dark py-8 md:py-10">
+        <div className="site-container space-y-8">
           <div className="space-y-6">
             <h2 className="type-h2 text-[#F6EFE6]">
               Design, Structural &amp; Legal Associates
@@ -352,7 +352,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="space-y-6 border-t border-[#DFB791]/18 pt-12">
+          <div className="space-y-4 border-t border-[#DFB791]/18 pt-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <h2 className="type-h2 text-[#F6EFE6]">
                 Certifications &amp; Recognitions

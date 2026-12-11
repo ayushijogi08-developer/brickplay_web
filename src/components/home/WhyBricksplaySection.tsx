@@ -25,12 +25,10 @@ const STRENGTHS: StrengthPanel[] = [
       "1st class Red Andura bricks, Kanahan sand double coat plaster, and Jaquar-grade fittings.",
     media: {
       slotId: "HOME-WHY-01",
-      src: null,
-      realSrc: "/images/home/why-materials.jpg",
-      sampleSrc: "/images/stock/construction/brickwork-masonry.webp",
-      alt: "Red clay brick laying and mortar craft",
-      placeholderLabel: "Red brick course and cement mortar masonry",
-      isStandIn: true,
+      src: "/images/home/why-brickwork.webp",
+      alt: "Stacked 1st-class Red Andura clay bricks on site",
+      placeholderLabel: "1st class Red Andura clay bricks",
+      isStandIn: false,
     },
   },
   {
@@ -64,9 +62,12 @@ const STRENGTHS: StrengthPanel[] = [
       "Documented material standards from structure to electrical fittings plus vetted legal title.",
     media: {
       slotId: "HOME-WHY-04",
-      src: "/images/projects/anandam-2/specifications.webp",
-      alt: "Official Anandam-2 brochure specifications sheet",
-      placeholderLabel: "Anandam-2 Specifications Sheet",
+      src: null,
+      realSrc: "/images/home/why-clarity.jpg",
+      sampleSrc: "/images/stock/office/architectural-drawings.webp",
+      alt: "Official Anandam-2 architectural floor plan and technical specification drawings",
+      placeholderLabel: "Architectural floor plan and specification drawings",
+      isStandIn: true,
     },
   },
   {
@@ -112,7 +113,11 @@ export function WhyBricksplaySection() {
     ).matches;
     if (prefersReduced) return;
 
+    let active = true;
     const mm = gsap.matchMedia();
+    document.fonts?.ready.then(() => {
+      if (active) ScrollTrigger.refresh();
+    });
 
     mm.add(
       "(hover: hover) and (pointer: fine) and (min-width: 900px)",
@@ -166,16 +171,19 @@ export function WhyBricksplaySection() {
       }
     );
 
-    return () => mm.revert();
+    return () => {
+      active = false;
+      mm.revert();
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
       aria-label="Why Bricksplay"
-      className="surface-light relative overflow-hidden py-12 md:py-14 lg:flex lg:flex-col lg:justify-center"
+      className="surface-light relative flex min-h-[100svh] flex-col justify-center overflow-hidden py-20 md:py-24 min-[900px]:h-[100svh] min-[900px]:pb-6 min-[900px]:pt-20"
     >
-      <div className="site-container mb-8 lg:mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="site-container mb-8 min-[900px]:mb-3 shrink-0 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <SplitHeading
             as="h2"
@@ -192,15 +200,15 @@ export function WhyBricksplaySection() {
       {/* Horizontal Track (Pinned scrub on >= 900px desktop mouse, native snap swipe under 900px) */}
       <div
         data-cursor="Drag"
-        className="overflow-x-auto min-[900px]:overflow-visible px-5 sm:px-8 lg:px-[var(--space-gutter)] pb-4 min-[900px]:pb-0 snap-x snap-mandatory min-[900px]:snap-none"
+        className="overflow-x-auto min-[900px]:overflow-visible px-5 sm:px-8 lg:px-[var(--space-gutter)] pb-4 min-[900px]:pb-0 snap-x snap-mandatory min-[900px]:snap-none min-[900px]:min-h-0 min-[900px]:flex-1"
       >
-        <div ref={trackRef} className="flex w-max gap-5 sm:gap-6 lg:gap-8">
+        <div ref={trackRef} className="flex w-max gap-5 sm:gap-6 lg:gap-8 min-[900px]:h-full">
           {STRENGTHS.map((item, idx) => (
             <article
               key={item.word}
-              className="why-skew-card snap-start flex w-[84vw] max-w-[360px] shrink-0 flex-col justify-between rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-5 sm:w-[68vw] sm:max-w-[420px] sm:p-6 min-[900px]:w-[440px] lg:p-7"
+              className="why-skew-card snap-start flex w-[84vw] max-w-[360px] shrink-0 flex-col justify-between rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-5 sm:w-[68vw] sm:max-w-[420px] sm:p-6 min-[900px]:w-[540px] min-[900px]:h-full lg:p-7"
             >
-              <div className="space-y-4">
+              <div className="space-y-3">
                 <div className="flex items-center justify-between text-[13px] font-semibold text-[#824926]">
                   <span>0{idx + 1}</span>
                   <span>Bricksplay Standard</span>
@@ -209,7 +217,7 @@ export function WhyBricksplaySection() {
                 {/* Huge outlined word */}
                 <p
                   aria-hidden="true"
-                  className="font-display text-5xl font-semibold tracking-tight text-transparent sm:text-6xl select-none"
+                  className="font-display text-4xl font-semibold tracking-tight text-transparent sm:text-5xl select-none"
                   style={{ WebkitTextStroke: "1.3px #1F1C1B" }}
                 >
                   {item.word}
@@ -219,11 +227,11 @@ export function WhyBricksplaySection() {
                 <p className="type-small text-[#424041]">{item.description}</p>
               </div>
 
-              <div className="mt-6 aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-[#424041]/15">
+              <div className="mt-6 aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-[#424041]/15 min-[900px]:mt-3 min-[900px]:aspect-auto min-[900px]:min-h-[240px] min-[900px]:flex-[2]">
                 <MediaFrame
                   asset={item.media}
                   tone="light"
-                  sizes="440px"
+                  sizes="540px"
                   className="h-full w-full"
                 />
               </div>

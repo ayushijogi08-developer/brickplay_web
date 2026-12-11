@@ -34,12 +34,12 @@ const HERO_SLIDES: HeroSlide[] = [
     slotId: "HOME-HERO-03",
     asset: {
       slotId: "HOME-HERO-03",
-      src: null,
-      realSrc: "/images/projects/anandam-1/hero.jpg",
+      src: "/images/home/hero-completed.webp",
+      realSrc: "/images/home/hero-completed.webp",
       sampleSrc: "/images/stock/exteriors/anandam-1-exterior.webp",
-      alt: "Completed mid-rise apartment community with glass balconies and mature trees",
-      placeholderLabel: "Completed residential apartment exterior in warm afternoon light",
-      isStandIn: true,
+      alt: "Anandam-1 completed residential and commercial building front elevation in Rautwadi, Akola",
+      placeholderLabel: "Completed Anandam-1 front elevation in Rautwadi, Akola",
+      isStandIn: false,
     },
   },
   {
@@ -191,7 +191,7 @@ export function HeroSection({ projects }: { projects: Project[] }) {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[92dvh] flex-col justify-between overflow-hidden bg-[#1F1C1B] text-[#F6EFE6] pt-24"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#1F1C1B] text-[#F6EFE6] pt-20"
     >
       {/* Background Montage with Ken Burns Zoom */}
       <div className="pointer-events-none absolute inset-0 z-0">
@@ -268,10 +268,10 @@ export function HeroSection({ projects }: { projects: Project[] }) {
       </div>
 
       {/* Main Content — Balanced 2-Column Company-Led Layout */}
-      <div className="site-container relative z-10 flex flex-1 flex-col justify-center py-10 md:py-12">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+      <div className="site-container relative z-10 flex flex-1 flex-col justify-center py-4 md:py-6">
+        <div className="grid grid-cols-1 items-center gap-6 min-[900px]:grid-cols-12 min-[900px]:gap-8 lg:gap-10">
           {/* Left Column: Company Statement & CTAs */}
-          <div className="lg:col-span-6 space-y-6 drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+          <div className="min-[900px]:col-span-6 space-y-5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
             <p className="hero-fade-up font-mono text-[13px] uppercase tracking-[0.2em] text-[#DFB791]">
               {t.hero.eyebrow}
             </p>
@@ -356,8 +356,8 @@ export function HeroSection({ projects }: { projects: Project[] }) {
           </div>
 
           {/* Right Column: Overlapping 3-Card Architectural Composition */}
-          <div className="lg:col-span-6">
-            <div className="hero-collage-parallax hero-fade-up relative mx-auto w-full max-w-[560px] py-8 sm:py-10">
+          <div className="min-[900px]:col-span-6">
+            <div className="hero-collage-parallax hero-fade-up relative mx-auto w-full max-w-[440px] py-2 sm:py-4">
               {/* Primary Center Card: Anandam-2 Exterior Render */}
               <div className="hero-float-main brick-chamfer relative z-10 mx-auto w-[84%] overflow-hidden border border-[#DFB791]/35 bg-[#2A2625] shadow-2xl">
                 <div className="aspect-[10/9] w-full">
@@ -426,7 +426,7 @@ export function HeroSection({ projects }: { projects: Project[] }) {
 
       {/* Bottom Portfolio Status Ticker */}
       <div className="relative z-10 border-t border-[#DFB791]/20 bg-[#1F1C1B]/88 backdrop-blur-md">
-        <div className="flex items-center overflow-hidden py-3.5">
+        <div className="flex items-center overflow-hidden py-2.5">
           <div className="hidden shrink-0 border-r border-[#DFB791]/25 px-5 text-[13px] font-semibold tracking-wide text-[#DFB791] sm:block">
             {t.hero.portfolioLabel}
           </div>

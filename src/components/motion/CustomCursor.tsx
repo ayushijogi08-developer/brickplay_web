@@ -107,7 +107,7 @@ export function CustomCursor() {
         className={[
           "pointer-events-none fixed left-0 top-0 z-50 -translate-x-1/2 -translate-y-1/2 opacity-0 rounded-full flex items-center justify-center transition-[transform,background-color,border-color] duration-200 ease-out",
           hasLabel
-            ? "h-16 w-16 border border-[#DFB791]/85 bg-[#1F1C1B]/90 text-[#DFB791] shadow-lg backdrop-blur-sm scale-100"
+            ? "h-14 w-14 border border-[#DFB791]/85 bg-[#1F1C1B]/90 text-[#DFB791] shadow-lg backdrop-blur-sm scale-100"
             : "h-9 w-9 border border-[#DFB791]/55 bg-transparent scale-100",
           pressed ? "scale-90" : "",
         ].join(" ")}

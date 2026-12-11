@@ -30,9 +30,9 @@ export function FeaturedUpcomingBanner({ project }: { project?: Project }) {
   return (
     <section
       aria-label={eyebrowText}
-      className="surface-dark relative overflow-hidden border-y border-[#DFB791]/18"
+      className="surface-dark relative flex min-h-[100svh] items-center overflow-hidden border-y border-[#DFB791]/18"
     >
-      <div className="site-container py-12 md:py-14 flex items-center">
+      <div className="site-container py-20 md:py-24 flex items-center">
         <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Render Column */}
           <div className="lg:col-span-6">

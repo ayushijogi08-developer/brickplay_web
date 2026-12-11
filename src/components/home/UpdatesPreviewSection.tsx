@@ -19,7 +19,7 @@ interface UpdatePreviewItem {
 }
 
 function buildLatestUpdates(projects: Project[]): UpdatePreviewItem[] {
-  const preferredOrder = ["anandam-2", "anandam-3", "anandam-1", "anandam-4"];
+  const preferredOrder = ["anandam-3", "anandam-2", "anandam-1", "anandam-4"];
   const ordered = [...projects].sort((a, b) => {
     const ai = preferredOrder.indexOf(a.slug);
     const bi = preferredOrder.indexOf(b.slug);
@@ -69,7 +69,7 @@ export function UpdatesPreviewSection({ projects }: { projects: Project[] }) {
   return (
     <section
       aria-label="Construction Updates Preview"
-      className="surface-light py-12 md:py-16"
+      className="surface-light flex min-h-[100svh] flex-col justify-center py-20 md:py-24"
     >
       <div className="site-container space-y-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

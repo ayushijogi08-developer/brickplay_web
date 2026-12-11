@@ -166,8 +166,8 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
   return (
     <>
       {/* 1. Dark Hero with Large Direct Phone & WhatsApp Actions */}
-      <section className="surface-dark brick-grid-subtle pt-28 pb-12 md:pt-34 md:pb-16">
-        <div className="site-container space-y-10">
+      <section className="surface-dark brick-grid-subtle pt-24 pb-10 md:pt-28 md:pb-14">
+        <div className="site-container space-y-10 md:space-y-12">
           <div className="max-w-3xl space-y-5">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#DFB791]">
               Booking Desk — Akola, Maharashtra
@@ -182,25 +182,24 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
             </p>
           </div>
 
-          {/* Large Direct Action Cards */}
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {/* Direct Action Cards — compact, icon-led */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
             <a
               href={`tel:+91${normalizeIndianPhone(siteConfig.contact.phones[0])}`}
-              className="group flex flex-col justify-between rounded-[6px] border border-[#DFB791]/30 bg-[#2A2625] p-6 transition-colors hover:border-[#DFB791]"
+              className="group flex items-start gap-4 rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625] p-5 transition-colors hover:border-[#DFB791] md:p-6"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-sans font-medium text-xs text-[#DFB791]">
-                  Primary Booking Line
-                </span>
-                <Phone className="h-5 w-5 text-[#DFB791]" aria-hidden="true" />
-              </div>
-              <div className="mt-6 space-y-1">
-                <p className="font-display text-3xl text-[#F6EFE6] group-hover:text-[#DFB791] transition-colors">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-[#DFB791]/30 bg-[#1F1C1B] text-[#DFB791]">
+                <Phone className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 space-y-1">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#DFB791]/85">
+                  Call {siteConfig.contact.person}
+                </p>
+                <p className="font-display text-xl leading-tight text-[#F6EFE6] transition-colors group-hover:text-[#DFB791] lg:text-2xl">
                   +91 {siteConfig.contact.phones[0]}
                 </p>
-                <p className="text-xs text-[#F6EFE6]/80">
-                  {siteConfig.contact.person} • Alt: +91{" "}
-                  {siteConfig.contact.phones[1]}
+                <p className="text-xs text-[#F6EFE6]/65">
+                  Alt: +91 {siteConfig.contact.phones[1]}
                 </p>
               </div>
             </a>
@@ -209,34 +208,37 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
               href={buildWhatsAppUrl("Hello Bricksplay Developers, I would like to enquire about residential apartments in Akola.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-[6px] border border-[#DFB791]/40 bg-[#DFB791] p-6 text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
+              className="group flex items-start gap-4 rounded-[6px] border border-[#DFB791] bg-[#DFB791] p-5 text-[#1F1C1B] transition-colors hover:bg-[#E8C7A6] md:p-6"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-sans font-medium text-xs">
-                  Instant Messaging
-                </span>
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] bg-[#1F1C1B] text-[#DFB791]">
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div className="mt-6 space-y-1">
-                <p className="font-display text-3xl font-medium">
-                  WhatsApp Desk
+              </span>
+              <div className="min-w-0 flex-1 space-y-1">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#1F1C1B]/70">
+                  Chat instantly
                 </p>
-                <p className="text-xs opacity-80">
-                  Brochures, floor plates &amp; quick questions
+                <p className="flex items-center gap-1.5 font-display text-xl leading-tight lg:text-2xl">
+                  WhatsApp Desk
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </p>
+                <p className="text-xs text-[#1F1C1B]/70">
+                  Brochures, floor plans &amp; quick questions
                 </p>
               </div>
             </a>
 
-            <div className="flex flex-col justify-between rounded-[6px] border border-[#DFB791]/20 bg-[#2A2625]/70 p-6">
-              <div className="flex items-center justify-between">
-                <span className="font-sans font-medium text-xs text-[#B98760]">
+            <div className="flex items-start gap-4 rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625] p-5 md:p-6">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-[#DFB791]/30 bg-[#1F1C1B] text-[#DFB791]">
+                <Clock className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 space-y-1">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#DFB791]/85">
                   Office &amp; Hours
-                </span>
-                <Clock className="h-5 w-5 text-[#DFB791]" aria-hidden="true" />
-              </div>
-              <div className="mt-6 space-y-1.5 text-sm text-[#F6EFE6]/85">
-                <p>{siteConfig.company.officeAddress}</p>
-                <p className="font-mono text-xs text-[#DFB791]">
+                </p>
+                <p className="text-sm leading-snug text-[#F6EFE6]">
+                  {siteConfig.company.officeAddress}
+                </p>
+                <p className="text-xs text-[#DFB791]">
                   {siteConfig.contact.officeHours}
                 </p>
               </div>
@@ -248,10 +250,10 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
       <div className="brick-strip-divider" aria-hidden="true" />
 
       {/* 2. Light — Validated Enquiry Form + Site Visit Date/Time Picker */}
-      <section id="enquire" className="surface-light py-12 md:py-16">
-        <div className="site-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <section id="enquire" className="surface-light py-10 md:py-14">
+        <div className="site-container grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Validated Enquiry Form */}
-          <div className="lg:col-span-7 rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-6 sm:p-8">
+          <div className="flex flex-col rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-6 sm:p-8 lg:col-span-7">
             <AnimatePresence mode="wait">
               {submitted ? (
                 <motion.div
@@ -263,7 +265,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                     duration: MOTION.duration.base,
                     ease: MOTION.ease.outExpo,
                   }}
-                  className="flex min-h-[380px] flex-col items-center justify-center space-y-5 text-center"
+                  className="flex min-h-[380px] flex-1 flex-col items-center justify-center space-y-5 text-center"
                 >
                   <motion.div
                     initial={{ scale: 0 }}
@@ -354,13 +356,13 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                   noValidate
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="space-y-5"
+                  className="flex flex-1 flex-col gap-5"
                 >
                   <div className="space-y-1.5 border-b border-[#424041]/15 pb-4">
                     <p className="font-mono text-xs uppercase tracking-wider text-[#824926]">
                       Project Enquiry
                     </p>
-                    <h2 className="type-h2 text-[#1F1C1B]">
+                    <h2 className="font-serif text-2xl leading-tight text-[#1F1C1B] md:text-3xl">
                       Request floor plans or pricing
                     </h2>
                   </div>
@@ -376,6 +378,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                       <input
                         id="contact-name"
                         type="text"
+                        suppressHydrationWarning
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your full name"
@@ -398,6 +401,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                       <input
                         id="contact-phone"
                         type="tel"
+                        suppressHydrationWarning
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="10-digit number"
@@ -422,6 +426,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                       <input
                         id="contact-email"
                         type="email"
+                        suppressHydrationWarning
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
@@ -456,7 +461,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                     </div>
                   </div>
 
-                  <div className="space-y-1.5">
+                  <div className="flex flex-1 flex-col gap-1.5">
                     <label
                       htmlFor="contact-message"
                       className="block font-sans font-medium text-xs text-[#424041]"
@@ -465,11 +470,12 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                     </label>
                     <textarea
                       id="contact-message"
-                      rows={4}
+                      rows={5}
+                      suppressHydrationWarning
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Share your preferred configuration (2BHK / 3BHK), budget, or questions..."
-                      className="w-full rounded-[4px] border border-[#424041]/28 bg-[#F6EFE6] px-3.5 py-2.5 text-sm text-[#1F1C1B] focus:border-[#A6623A] focus:outline-none"
+                      className="min-h-[140px] w-full flex-1 resize-none rounded-[4px] border border-[#424041]/28 bg-[#F6EFE6] px-3.5 py-2.5 text-sm text-[#1F1C1B] focus:border-[#A6623A] focus:outline-none"
                     />
                     {errors.message && (
                       <p className="text-xs font-medium text-[#824926]">
@@ -478,30 +484,36 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                     )}
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="inline-flex items-center justify-center rounded-[4px] bg-[#1F1C1B] px-6 py-3.5 text-sm font-semibold text-[#DFB791] transition-colors hover:bg-[#424041] disabled:opacity-60"
-                  >
-                    {submitting ? "Sending..." : "Submit Enquiry"}
-                  </button>
+                  <div className="flex flex-col gap-3 border-t border-[#424041]/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-xs text-[#424041]/80">
+                      We usually reply within a few hours, Mon–Sat.
+                    </p>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-[4px] bg-[#1F1C1B] px-6 py-3.5 text-sm font-semibold text-[#DFB791] transition-colors hover:bg-[#424041] disabled:opacity-60 sm:w-auto"
+                    >
+                      <span>{submitting ? "Sending..." : "Submit Enquiry"}</span>
+                      {!submitting && <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+                    </button>
+                  </div>
                 </motion.form>
               )}
             </AnimatePresence>
           </div>
 
           {/* Book a Site Visit Date & Time Picker */}
-          <div className="lg:col-span-5">
+          <div className="flex lg:col-span-5">
             <form
               onSubmit={handleBookVisit}
-              className="rounded-[6px] border border-[#DFB791]/25 bg-[#1F1C1B] p-6 sm:p-8 text-[#F6EFE6] space-y-5"
+              className="w-full rounded-[6px] border border-[#DFB791]/25 bg-[#1F1C1B] p-6 sm:p-8 text-[#F6EFE6] space-y-5"
             >
               <div className="flex items-start justify-between gap-3 border-b border-[#DFB791]/18 pb-4">
                 <div>
                   <p className="font-sans font-medium text-xs text-[#DFB791]">
                     Walkthrough Scheduler
                   </p>
-                  <h2 className="mt-1 type-h3 text-[#F6EFE6]">
+                  <h2 className="mt-1 font-serif text-2xl leading-tight text-[#F6EFE6] md:text-3xl">
                     Book a site visit
                   </h2>
                 </div>
@@ -542,9 +554,10 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                 <input
                   id="visit-date"
                   type="date"
+                  suppressHydrationWarning
                   value={visitDate}
                   onChange={(e) => setVisitDate(e.target.value)}
-                  className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#2A2625] px-3.5 py-2.5 text-sm text-[#F6EFE6] focus:border-[#DFB791] focus:outline-none"
+                  className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#2A2625] px-3.5 py-2.5 text-sm text-[#F6EFE6] [color-scheme:dark] focus:border-[#DFB791] focus:outline-none"
                 />
                 {visitError && (
                   <p className="text-xs text-[#DFB791]">{visitError}</p>
@@ -563,6 +576,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                         key={slot}
                         type="button"
                         onClick={() => setVisitTime(slot)}
+                        aria-pressed={active}
                         className={[
                           "min-h-[44px] rounded-[4px] py-2 font-mono text-xs transition-colors",
                           active
@@ -587,6 +601,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
                 <input
                   id="visit-visitor-name"
                   type="text"
+                  suppressHydrationWarning
                   value={visitName}
                   onChange={(e) => setVisitName(e.target.value)}
                   placeholder="Enter your name"
@@ -636,7 +651,7 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
       </section>
 
       {/* 3. Dark — Akola Office Map */}
-      <section className="surface-dark py-12 md:py-16">
+      <section className="surface-dark py-8 md:py-10">
         <div className="site-container space-y-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-2">

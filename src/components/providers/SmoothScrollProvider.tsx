@@ -83,6 +83,16 @@ export function SmoothScrollProvider({
       smoothWheel: true,
     });
     lenisRef.current = lenis;
+    let refreshTimer: number | undefined;
+    const ro = new ResizeObserver(() => {
+      lenis.resize();
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    ro.observe(document.body);
+    const onRefresh = () => lenis.resize();
+    ScrollTrigger.addEventListener("refresh", onRefresh);
+    window.addEventListener("load", onRefresh);
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -95,6 +105,10 @@ export function SmoothScrollProvider({
 
     return () => {
       gsap.ticker.remove(tick);
+      ro.disconnect();
+      window.clearTimeout(refreshTimer);
+      ScrollTrigger.removeEventListener("refresh", onRefresh);
+      window.removeEventListener("load", onRefresh);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -106,7 +120,12 @@ export function SmoothScrollProvider({
     prevPathRef.current = pathname;
 
     ScrollTrigger.getAll().forEach((trigger) => {
-      if (trigger.vars.trigger !== document.documentElement) {
+      const t = trigger.vars.trigger;
+      if (
+        t instanceof Element &&
+        t !== document.documentElement &&
+        !t.isConnected
+      ) {
         trigger.kill();
       }
     });

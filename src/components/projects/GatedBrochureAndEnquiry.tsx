@@ -10,7 +10,6 @@ import {
   FileText,
   Lock,
   MessageSquare,
-  Phone,
   Send,
   Unlock,
 } from "lucide-react";
@@ -93,10 +92,10 @@ export function GatedBrochureAndEnquiry({
         : undefined;
       const labelMatch = detail.unitLabel
         ? unitOptions.find(
-            (o) =>
-              o.value.toLowerCase().includes(detail.unitLabel!.toLowerCase()) ||
-              detail.unitLabel!.toLowerCase().includes(o.type.toLowerCase())
-          )
+          (o) =>
+            o.value.toLowerCase().includes(detail.unitLabel!.toLowerCase()) ||
+            detail.unitLabel!.toLowerCase().includes(o.type.toLowerCase())
+        )
         : undefined;
       const chosenValue =
         areaMatch?.value || labelMatch?.value || detail.unitLabel || "";
@@ -230,18 +229,13 @@ export function GatedBrochureAndEnquiry({
   };
 
   const composedWhatsAppText = enqMessage.trim()
-    ? `Hello ${siteConfig.contact.person}, I am enquiring about ${projectName}${
-        enqUnit ? ` (${enqUnit})` : ""
-      }.\n${enqMessage.trim()}${enqName.trim() ? `\nName: ${enqName.trim()}` : ""}${
-        enqPhone.trim() ? `\nPhone: +91 ${normalizeIndianPhone(enqPhone)}` : ""
-      }`
-    : `Hello ${siteConfig.contact.person}, I am enquiring about ${projectName}${
-        enqUnit ? ` (${enqUnit})` : ""
-      } from the Bricksplay Developers website.${
-        enqName.trim() ? `\nName: ${enqName.trim()}` : ""
-      }${
-        enqPhone.trim() ? `\nPhone: +91 ${normalizeIndianPhone(enqPhone)}` : ""
-      }`;
+    ? `Hello ${siteConfig.contact.person}, I am enquiring about ${projectName}${enqUnit ? ` (${enqUnit})` : ""
+    }.\n${enqMessage.trim()}${enqName.trim() ? `\nName: ${enqName.trim()}` : ""}${enqPhone.trim() ? `\nPhone: +91 ${normalizeIndianPhone(enqPhone)}` : ""
+    }`
+    : `Hello ${siteConfig.contact.person}, I am enquiring about ${projectName}${enqUnit ? ` (${enqUnit})` : ""
+    } from the Bricksplay Developers website.${enqName.trim() ? `\nName: ${enqName.trim()}` : ""
+    }${enqPhone.trim() ? `\nPhone: +91 ${normalizeIndianPhone(enqPhone)}` : ""
+    }`;
 
   const whatsappHref = buildWhatsAppUrl(composedWhatsAppText);
 
@@ -263,14 +257,14 @@ export function GatedBrochureAndEnquiry({
   return (
     <section
       id="enquire-and-brochure"
-      className="surface-dark brick-grid-subtle py-12 md:py-16 border-t border-[#DFB791]/15"
+      className="surface-dark brick-grid-subtle py-5 md:py-6 border-t border-[#DFB791]/15"
     >
-      <div className="site-container space-y-10">
-        <div className="space-y-3 max-w-2xl">
+      <div className="site-container space-y-4 lg:space-y-5">
+        <div className="space-y-1.5 max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#DFB791]">
             Direct Booking Desk • {siteConfig.contact.person}
           </p>
-          <h2 className="type-h2 text-[#F6EFE6]">
+          <h2 className="type-h2 text-[#F6EFE6] lg:!text-4xl">
             {brochure ? (
               <>
                 Download Brochure &amp;{" "}
@@ -285,11 +279,11 @@ export function GatedBrochureAndEnquiry({
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
           {/* Gated Brochure Download Card (auto-hidden if no brochure) */}
           {brochure && (
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/90 p-6 sm:p-8 space-y-6">
-              <div className="space-y-4">
+            <div className="lg:col-span-5 flex flex-col rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/90 p-4 sm:p-5 space-y-4">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 rounded-[4px] bg-[#1F1C1B] px-3 py-1 font-sans font-medium text-[13px] text-[#DFB791]">
                     {brochureUnlocked ? (
@@ -304,14 +298,14 @@ export function GatedBrochureAndEnquiry({
                   <FileText className="h-5 w-5 text-[#B98760]" aria-hidden="true" />
                 </div>
 
-                <h3 className="type-h3 text-[#F6EFE6]">{brochure.title}</h3>
+                <h3 className="type-h3 text-[#F6EFE6] lg:!text-2xl">{brochure.title}</h3>
                 {brochure.note && (
                   <p className="type-small text-[#F6EFE6]/75">{brochure.note}</p>
                 )}
               </div>
 
               {!brochureUnlocked ? (
-                <form onSubmit={handleBrochureSubmit} className="space-y-4">
+                <form onSubmit={handleBrochureSubmit} className="space-y-3">
                   <div className="space-y-1.5">
                     <label
                       htmlFor="brochure-name"
@@ -322,6 +316,7 @@ export function GatedBrochureAndEnquiry({
                     <input
                       id="brochure-name"
                       type="text"
+                      suppressHydrationWarning
                       required
                       value={brochureName}
                       onChange={(e) => setBrochureName(e.target.value)}
@@ -340,6 +335,7 @@ export function GatedBrochureAndEnquiry({
                     <input
                       id="brochure-phone"
                       type="tel"
+                      suppressHydrationWarning
                       required
                       value={brochurePhone}
                       onChange={(e) => setBrochurePhone(e.target.value)}
@@ -389,25 +385,6 @@ export function GatedBrochureAndEnquiry({
                   </a>
                 </div>
               )}
-
-              {/* Direct Call Strip */}
-              <div className="border-t border-[#DFB791]/15 pt-4 text-xs text-[#F6EFE6]/72 space-y-1.5">
-                <p className="font-sans font-medium text-[13px] text-[#B98760]">
-                  Or Speak Directly With {siteConfig.contact.person}
-                </p>
-                <div className="flex flex-wrap gap-4">
-                  {siteConfig.contact.phones.map((phone) => (
-                    <a
-                      key={phone}
-                      href={`tel:${phone}`}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-[#DFB791] hover:underline"
-                    >
-                      <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{phone}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
             </div>
           )}
 
@@ -415,15 +392,15 @@ export function GatedBrochureAndEnquiry({
           <div
             className={[
               brochure ? "lg:col-span-7" : "lg:col-span-12",
-              "rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/75 p-6 sm:p-8 space-y-6",
+              "rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/75 p-4 sm:p-5 space-y-4",
             ].join(" ")}
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DFB791]/15 pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DFB791]/15 pb-3">
               <div>
                 <p className="font-sans font-medium text-[13px] text-[#B98760]">
                   Project-Specific Lead Form
                 </p>
-                <h3 className="type-h3 mt-1 text-[#F6EFE6]">
+                <h3 className="type-h3 mt-0.5 text-[#F6EFE6] lg:!text-2xl">
                   Book a Site Visit &amp; Request Pricing
                 </h3>
               </div>
@@ -434,11 +411,11 @@ export function GatedBrochureAndEnquiry({
             </div>
 
             {!enqSubmitted ? (
-              <form onSubmit={handleEnquirySubmit} className="space-y-4">
+              <form onSubmit={handleEnquirySubmit} className="space-y-3">
                 <input type="hidden" name="projectSlug" value={projectSlug} />
                 <input type="hidden" name="projectName" value={projectName} />
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">
                     <label
                       htmlFor="enq-name"
@@ -449,6 +426,7 @@ export function GatedBrochureAndEnquiry({
                     <input
                       id="enq-name"
                       type="text"
+                      suppressHydrationWarning
                       required
                       value={enqName}
                       onChange={(e) => setEnqName(e.target.value)}
@@ -467,6 +445,7 @@ export function GatedBrochureAndEnquiry({
                     <input
                       id="enq-phone"
                       type="tel"
+                      suppressHydrationWarning
                       required
                       value={enqPhone}
                       onChange={(e) => setEnqPhone(e.target.value)}
@@ -476,7 +455,7 @@ export function GatedBrochureAndEnquiry({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">
                     <label
                       htmlFor="enq-email"
@@ -487,10 +466,11 @@ export function GatedBrochureAndEnquiry({
                     <input
                       id="enq-email"
                       type="email"
+                      suppressHydrationWarning
                       value={enqEmail}
                       onChange={(e) => setEnqEmail(e.target.value)}
                       placeholder="name@example.com"
-                      className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3.5 py-2.5 text-sm text-[#F6EFE6] placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
+                      className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3.5 py-2 text-sm text-[#F6EFE6] placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
                     />
                   </div>
 
@@ -533,7 +513,8 @@ export function GatedBrochureAndEnquiry({
                   </label>
                   <textarea
                     id="enq-message"
-                    rows={3}
+                    rows={2}
+                    suppressHydrationWarning
                     value={enqMessage}
                     onChange={(e) => setEnqMessage(e.target.value)}
                     placeholder={`I would like floor plan details and availability for ${projectName}...`}
@@ -547,7 +528,7 @@ export function GatedBrochureAndEnquiry({
                   </p>
                 )}
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="submit"
                     disabled={enqSubmitting}
@@ -599,7 +580,7 @@ export function GatedBrochureAndEnquiry({
                 )}
               </form>
             ) : (
-              <div className="rounded-[6px] border border-[#DFB791]/35 bg-[#1F1C1B]/85 p-6 space-y-4">
+              <div className="rounded-[6px] border border-[#DFB791]/35 bg-[#1F1C1B]/85 p-4 space-y-3">
                 <div className="flex items-start gap-3">
                   <CheckCircle2
                     className="mt-0.5 h-6 w-6 shrink-0 text-[#DFB791]"
@@ -625,7 +606,7 @@ export function GatedBrochureAndEnquiry({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={whatsappHref}
                     target="_blank"

@@ -8,7 +8,7 @@ When visiting Akola sites with your camera/phone (horizontal 16:10 landscape fra
 
 1. **Anandam-1 (Completed — Rautwadi):** 4–6 clean finished photos of the front elevation, stilt parking, entrance lobby, and one furnished/empty flat interior (living hall & kitchen).
 2. **Anandam-2 (Ongoing — Gorakshan Road):** 4 current construction progress photos covering excavation/foundation archive, ongoing RCC columns/slab casting, Red Andura brick stacks, and site signboard/road frontage.
-3. **Anandam-3 & Anandam-4 Plots:** 2 clean parcel & wide-road frontage photos for Tapadia Nagar (Anandam-3) and Civil Lines (Anandam-4) ahead of ground-breaking.
+3. **Anandam-3 & Anandam-4 Plots:** 2 clean parcel & wide-road frontage photos for Nityanand Nagar (Anandam-3) and Civil Lines (Anandam-4) ahead of ground-breaking.
 4. **Interiors & Craft:** 3–4 sample finished flat rooms (living room with vitrified flooring, granite kitchen otta, sunlit bedroom, stainless-steel glass balcony railing).
 5. **Team & Office:** 1 team/founder desk photo at Gorakshan Road Office (optional — monogram emblems remain live until uploaded).
 

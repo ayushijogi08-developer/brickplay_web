@@ -89,29 +89,29 @@ export function TrustNumbersSection() {
     <section
       ref={sectionRef}
       aria-label="Company Track Record"
-      className="surface-light border-b border-[#424041]/12 py-10 md:py-12"
+      className="surface-light border-b border-[#424041]/12 py-4 md:py-5"
     >
       <div className="site-container">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#424041]/15">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#424041]/15">
           {TRUST_STATS.map((stat) => (
             <div
               key={stat.id}
-              className="flex flex-col justify-between lg:px-8 first:lg:pl-0 last:lg:pr-0"
+              className="flex flex-col justify-between lg:px-5 first:lg:pl-0 last:lg:pr-0"
             >
-              <div className="space-y-2">
+              <div className="space-y-1">
                 <p
-                  className="trust-counter font-display text-5xl font-medium tracking-tight text-[#1F1C1B] md:text-6xl"
+                  className="trust-counter font-display text-3xl font-medium tracking-tight text-[#1F1C1B] md:text-4xl"
                   data-target={stat.target}
                   data-suffix={stat.suffix}
                 >
                   {stat.target.toLocaleString("en-IN")}
                   {stat.suffix}
                 </p>
-                <p className="text-base font-semibold text-[#424041]">
+                <p className="text-[15px] font-semibold text-[#424041]">
                   {stat.label}
                 </p>
               </div>
-              <p className="mt-2 font-sans text-[13px] font-medium text-[#824926]">
+              <p className="mt-1 font-sans text-[13px] font-medium text-[#824926]">
                 {stat.sublabel}
               </p>
             </div>

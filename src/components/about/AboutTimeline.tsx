@@ -26,14 +26,14 @@ const MILESTONES: Milestone[] = [
       "Delivered 12 Vastu-compliant 2BHK and 3BHK family homes in Rautwadi, Akola with granite lobbies and covered stilt parking (demo milestone).",
   },
   {
-    year: "Ongoing — 35% Complete",
+    year: "Ongoing — 90% Complete",
     title: "Anandam-2 Construction on Gorakshan Road",
     description:
-      "Excavation and foundation completed with RCC frame advancing for Vastu-compliant 2BHK (770/775 sq.ft.) and 3BHK (1,240 sq.ft.) homes — the first in Akola with 10 kW common + 3–4 kW flat solar**.",
+      "Structure, brickwork, plastering, flooring, and plumbing completed for Vastu-compliant 2BHK (770/775 sq.ft.) and 3BHK (1,240 sq.ft.) homes — electrical fittings, furniture, and painting underway, with 10 kW common + 3–4 kW flat solar.",
   },
   {
     year: "Upcoming — Launching Soon",
-    title: "Anandam-3 Announced in Tapadia Nagar",
+    title: "Anandam-3 Announced in Nityanand Nagar",
     description:
       "Upcoming 24-home Stilt + 6 floors residential tower with twin lifts and 1st-class Red Andura brick masonry, preparing for launch (demo data).",
   },
@@ -115,23 +115,23 @@ export function AboutTimeline() {
         />
       </svg>
 
-      <ol className="space-y-8">
+      <ol className="space-y-4">
         {MILESTONES.map((m, idx) => (
           <li
             key={`${m.year}-${idx}`}
-            className="about-timeline-node relative rounded-[6px] border border-[#DFB791]/20 bg-[#2A2625]/75 p-6 md:p-7"
+            className="about-timeline-node relative rounded-[6px] border border-[#DFB791]/20 bg-[#2A2625]/75 px-5 py-4 md:px-6 md:py-5"
           >
             <span
               aria-hidden="true"
-              className="absolute -left-[2.1rem] top-7 h-3.5 w-3.5 rotate-45 border border-[#DFB791] bg-[#1F1C1B] sm:-left-[3.35rem]"
+              className="absolute -left-[2.1rem] top-5 h-3.5 w-3.5 rotate-45 border border-[#DFB791] bg-[#1F1C1B] sm:-left-[3.35rem]"
             />
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-xs uppercase tracking-widest text-[#DFB791]">
                 {m.year}
               </span>
             </div>
-            <h3 className="mt-2 type-h3 text-[#F6EFE6]">{m.title}</h3>
-            <p className="mt-2 type-small text-[#F6EFE6]/78">{m.description}</p>
+            <h3 className="mt-1.5 font-serif text-xl leading-snug text-[#F6EFE6] md:text-2xl">{m.title}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#F6EFE6]/78">{m.description}</p>
           </li>
         ))}
       </ol>

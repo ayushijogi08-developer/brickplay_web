@@ -140,7 +140,7 @@ export function AssociatesSection() {
     <section
       ref={sectionRef}
       aria-label="Design, Engineering and Banking Associates"
-      className="surface-light border-y border-[#424041]/14 py-10 md:py-12 overflow-hidden"
+      className="surface-light border-y border-[#424041]/14 py-6 md:py-8 overflow-hidden"
     >
       <div className="site-container mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <SplitHeading

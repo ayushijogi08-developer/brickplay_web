@@ -34,7 +34,7 @@ export default function GalleryPage() {
 
       <div className="brick-strip-divider" aria-hidden="true" />
 
-      <section className="surface-light py-12 md:py-16">
+      <section className="surface-light py-8 md:py-10">
         <div className="site-container">
           <GalleryMasonry />
         </div>

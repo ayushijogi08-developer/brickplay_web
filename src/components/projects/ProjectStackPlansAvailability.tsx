@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { InteractiveBuildingStack } from "@/components/projects/InteractiveBuildingStack";
 import { FloorPlansSection } from "@/components/projects/FloorPlansSection";
-import { AvailabilityTableSection } from "@/components/projects/AvailabilityTableSection";
 import type { FloorFlatItem, Project, ProjectFloorPlans } from "@/types/project";
 
 interface ProjectStackPlansAvailabilityProps {
@@ -71,18 +70,6 @@ export function ProjectStackPlansAvailability({
 
   return (
     <>
-      {/* 3. Interactive Building Stack */}
-      <InteractiveBuildingStack
-        projectName={project.name}
-        building={project.building}
-        floorLayout={project.floorLayout}
-        selectedFloorFilter={selectedFloorFilter}
-        onSelectFloor={setSelectedFloorFilter}
-        onInspectFlatInPlan={handleOpenFlatView}
-        hasSolar={Boolean(project.solar?.enabled)}
-        isDemo={Boolean(project.isDemo)}
-      />
-
       {/* 4. Unit Configurations (2BHK Type A/B / 3BHK Tabs, Room Table, Per-Flat Interactive Floor Plan, 3D Isometric) */}
       <FloorPlansSection
         projectName={project.name}
@@ -102,13 +89,15 @@ export function ProjectStackPlansAvailability({
         isSampleLayout={project.slug !== "anandam-2"}
       />
 
-      {/* 5. Filterable Availability Table */}
-      <AvailabilityTableSection
+      {/* 3. Interactive Building Stack */}
+      <InteractiveBuildingStack
         projectName={project.name}
+        building={project.building}
         floorLayout={project.floorLayout}
         selectedFloorFilter={selectedFloorFilter}
         onSelectFloor={setSelectedFloorFilter}
         onInspectFlatInPlan={handleOpenFlatView}
+        hasSolar={Boolean(project.solar?.enabled)}
         isDemo={Boolean(project.isDemo)}
       />
     </>

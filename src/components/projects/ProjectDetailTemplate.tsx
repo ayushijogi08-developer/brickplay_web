@@ -40,6 +40,7 @@ import { SolarSavingsCalculator } from "@/components/projects/SolarSavingsCalcul
 import { ProjectGallerySection } from "@/components/projects/ProjectGallerySection";
 import { ConstructionTimelineSection } from "@/components/projects/ConstructionTimelineSection";
 import { LocationSection } from "@/components/projects/LocationSection";
+import { BackToTop } from "@/components/projects/BackToTop";
 import { GatedBrochureAndEnquiry } from "@/components/projects/GatedBrochureAndEnquiry";
 import {
   getCarpetAreasSummary,
@@ -106,8 +107,8 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
 
   const hasConsultants = Boolean(
     resolvedConsultants.architect ||
-      resolvedConsultants.structuralDesigner ||
-      resolvedConsultants.legalAdvisor
+    resolvedConsultants.structuralDesigner ||
+    resolvedConsultants.legalAdvisor
   );
 
   const hasOverview =
@@ -118,7 +119,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
   const hasHighlights = project.highlights && project.highlights.length > 0;
   const hasAmenitiesOrHighlights = hasAmenities || hasHighlights;
   const hasLegalNotes = Boolean(
-    project.disclaimer || project.additionalChargesNote
+    project.additionalChargesNote
   );
 
   const navItems: SectionNavItem[] = [
@@ -127,7 +128,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
       ? [{ id: "floor-plans", label: "Floor plans" }]
       : []),
     ...(project.floorLayout && project.floorLayout.length > 0
-      ? [{ id: "availability-table", label: "Availability" }]
+      ? [{ id: "building-stack", label: "Availability" }]
       : []),
     ...(hasAmenitiesOrHighlights
       ? [{ id: "amenities", label: "Amenities" }]
@@ -147,24 +148,24 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
   return (
     <>
       {/* 1. HERO + QUICK-FACTS BAR */}
-      <section className="surface-dark brick-grid-subtle pt-28 pb-12 md:pt-32 md:pb-14">
-        <div className="site-container space-y-10">
+      <section className="surface-dark brick-grid-subtle pt-24 pb-6 md:pt-28 md:pb-8">
+        <div className="site-container space-y-5 lg:space-y-6">
           {/* Top Brand & Breadcrumb Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DFB791]/18 pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DFB791]/18 pb-2">
             <nav
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#DFB791]"
             >
               <Link
                 href="/"
-                className="link-underline-draw inline-flex min-h-[44px] items-center px-1 hover:text-[#F6EFE6] transition-colors"
+                className="link-underline-draw inline-flex min-h-[36px] items-center px-1 hover:text-[#F6EFE6] transition-colors"
               >
                 Home
               </Link>
               <span className="text-[#DFB791]/50">/</span>
               <Link
                 href="/projects"
-                className="link-underline-draw inline-flex min-h-[44px] items-center px-1 hover:text-[#F6EFE6] transition-colors"
+                className="link-underline-draw inline-flex min-h-[36px] items-center px-1 hover:text-[#F6EFE6] transition-colors"
               >
                 Projects
               </Link>
@@ -190,8 +191,8 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
           </div>
 
           {/* Split Hero Content & Render */}
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6 space-y-6">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-6 space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">
                 <StatusBadge status={project.status} />
                 {project.roadWidth && (
@@ -207,19 +208,19 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                 )}
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <SharedProjectTitle
                   slug={project.slug}
-                  className="type-display text-[#F6EFE6]"
+                  className="type-display text-[#F6EFE6] lg:!text-6xl"
                 >
                   {project.name}
                 </SharedProjectTitle>
                 {(project.identity?.tagline || project.tagline) && (
-                  <p className="font-display text-lg text-[#DFB791] sm:text-xl">
+                  <p className="font-display text-lg text-[#DFB791] lg:text-xl">
                     {project.identity?.tagline || project.tagline}
                   </p>
                 )}
-                <p className="type-body text-[#F6EFE6]/88">
+                <p className="text-sm text-[#F6EFE6]/88 md:text-base">
                   {project.shortHighlight}
                 </p>
               </div>
@@ -227,7 +228,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
               {/* Hero Progress Bar for Ongoing Developments (e.g. Anandam-2) */}
               {project.status === "ongoing" &&
                 typeof progressValue === "number" && (
-                  <div className="space-y-2.5 rounded-[6px] border border-[#DFB791]/30 bg-[#2A2625] p-4">
+                  <div className="space-y-2 rounded-[6px] border border-[#DFB791]/30 bg-[#2A2625] p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold">
                       <span className="text-[#F6EFE6]">
                         Construction Progress
@@ -277,11 +278,11 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                   </div>
                 )}
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3">
                 <MagneticButton>
                   <a
                     href="#enquire-and-brochure"
-                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#DFB791] px-5 py-3 text-sm font-semibold text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
+                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#DFB791] px-5 py-2.5 text-sm font-semibold text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
                   >
                     <span>
                       {project.slug === "anandam-2"
@@ -297,7 +298,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                 {(project.units.length > 0 || project.floorPlanImage) && (
                   <a
                     href="#floor-plans"
-                    className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/40 px-5 py-3 text-sm font-semibold text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
+                    className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/40 px-5 py-2.5 text-sm font-semibold text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
                   >
                     <span>View Floor Plans</span>
                   </a>
@@ -309,7 +310,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
             <div className="lg:col-span-6">
               <SharedProjectMedia
                 slug={project.slug}
-                className="brick-chamfer relative aspect-[4/3.6] w-full overflow-hidden border border-[#DFB791]/25 bg-[#2A2625]"
+                className="brick-chamfer relative aspect-[4/3.6] max-h-[calc(100svh-300px)] w-full overflow-hidden border border-[#DFB791]/25 bg-[#2A2625]"
               >
                 <RevealFrame variant="scale" parallax className="h-full w-full">
                   <MediaFrame
@@ -458,12 +459,9 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
       {/* 2. PROJECT AT A GLANCE STRIP (Animated Counters) */}
       <ProjectAtAGlanceStrip project={project} />
 
-      {/* 3. INTERACTIVE BUILDING STACK, 4. UNIT CONFIGS & FLOOR PLANS, 5. AVAILABILITY TABLE */}
-      <ProjectStackPlansAvailability project={project} />
-
       {/* 6a. OVERVIEW WITH SHORT STORY, COMPLIANCE & CONSULTANTS (hidden if no data) */}
       {hasOverview && (
-        <section id="overview" className="surface-dark scroll-mt-16 py-12 md:py-16 border-t border-[#DFB791]/12">
+        <section id="overview" className="surface-dark py-8 md:py-10 border-t border-[#DFB791]/12">
           <div className="site-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-3">
@@ -569,17 +567,17 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
         </section>
       )}
 
-      {/* 6b. SPECIFICATIONS ACCORDION (auto-hidden if empty) */}
-      <SpecificationsAccordion specs={project.specs} />
+      {/* 3. INTERACTIVE BUILDING STACK, 4. UNIT CONFIGS & FLOOR PLANS, 5. AVAILABILITY TABLE */}
+      <ProjectStackPlansAvailability project={project} />
 
       {/* 6c. AMENITIES & HIGHLIGHTS VISUAL GRID (auto-hidden if empty) */}
       {hasAmenitiesOrHighlights && (
         <section
           id="amenities"
-          className="surface-dark scroll-mt-16 py-12 md:py-16 border-t border-[#DFB791]/12"
+          className="surface-dark py-5 md:py-6 border-t border-[#DFB791]/12"
         >
-          <div className="site-container space-y-12">
-            <div className="space-y-3 max-w-2xl">
+          <div className="site-container space-y-5 lg:space-y-6">
+            <div className="space-y-1.5 max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#DFB791]">
                 Thoughtful Everyday Living
               </p>
@@ -588,17 +586,17 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                 mode="words"
                 text="Amenities &"
                 accentText="Key Highlights"
-                className="type-h2 text-[#F6EFE6]"
+                className="type-h2 text-[#F6EFE6] lg:!text-4xl"
               />
             </div>
 
             {/* Design Highlights Pillars */}
             {hasHighlights && project.highlights && (
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 {project.highlights.map((hl, idx) => (
                   <div
                     key={hl.title}
-                    className="rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625] p-6 space-y-3"
+                    className="rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625] p-4 space-y-2"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs text-[#B98760]">
@@ -626,7 +624,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                   return (
                     <div
                       key={amenity}
-                      className="flex flex-col justify-between gap-4 rounded-[6px] border border-[#DFB791]/18 bg-[#2A2625]/70 p-5 transition-colors hover:border-[#DFB791]/50"
+                      className="flex flex-col justify-between gap-3 rounded-[6px] border border-[#DFB791]/18 bg-[#2A2625]/70 p-4 transition-colors hover:border-[#DFB791]/50"
                     >
                       <span className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#1F1C1B] text-[#DFB791]">
                         <Icon className="h-5 w-5" aria-hidden="true" />
@@ -642,7 +640,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
 
             {/* Visual Elevation & Gate Frames (Anandam-2 real brochure crops) */}
             {project.slug === "anandam-2" && (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 pt-2">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="overflow-hidden rounded-[6px] border border-[#DFB791]/20 bg-[#2A2625]">
                   <MediaFrame
                     slotId="PROJ-A2-AMEN-SOLAR"
@@ -653,7 +651,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                       placeholderLabel: "Anandam-2 upper floors and roofline",
                     }}
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="aspect-[4/3] w-full"
+                    className="aspect-[16/9] w-full"
                   />
                   <p className="border-t border-[#DFB791]/12 px-4 py-3 text-xs text-[#F6EFE6]/80">
                     Upper Residential Floors, Recessed Balconies &amp; Solar-Ready Rooftop
@@ -669,7 +667,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                       placeholderLabel: "Anandam-2 entrance gate and stilt bay",
                     }}
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="aspect-[4/3] w-full"
+                    className="aspect-[16/9] w-full"
                   />
                   <p className="border-t border-[#DFB791]/12 px-4 py-3 text-xs text-[#F6EFE6]/80">
                     Covered Stilt Car &amp; 2W Parking with Sliding Compound Gate
@@ -680,6 +678,9 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
           </div>
         </section>
       )}
+
+      {/* 6b. SPECIFICATIONS ACCORDION (auto-hidden if empty) */}
+      <SpecificationsAccordion specs={project.specs} />
 
       {/* 6. LOCATION: MAP EMBED & LANDMARKS (auto-hidden if absent) */}
       <LocationSection
@@ -722,7 +723,6 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
       {hasLegalNotes && (
         <section className="surface-dark border-t border-[#DFB791]/18 py-8">
           <div className="site-container space-y-2 text-[13px] leading-relaxed text-[#F6EFE6]/82">
-            {project.disclaimer && <p>{project.disclaimer}</p>}
             {project.additionalChargesNote && (
               <p>{project.additionalChargesNote}</p>
             )}
@@ -732,10 +732,10 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
 
       {/* 11. OTHER PROJECTS ROW */}
       {otherProjects.length > 0 && (
-        <section className="surface-light py-12 md:py-16 border-t border-[#424041]/14">
-          <div className="site-container space-y-8">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="space-y-2">
+        <section className="surface-light border-t border-[#424041]/14 py-6 lg:flex lg:min-h-[calc(100svh-120px)] lg:items-center lg:py-5">
+          <div className="site-container w-full space-y-4 lg:space-y-5">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div className="space-y-1">
                 <p className="font-mono text-[13px] uppercase tracking-[0.18em] text-[#824926]">
                   Continue Exploring
                 </p>
@@ -745,7 +745,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                   text="Other"
                   accentText="Projects"
                   accentClassName="text-[#824926]"
-                  className="type-h2 text-[#1F1C1B]"
+                  className="type-h2 text-[#1F1C1B] lg:!text-4xl"
                 />
               </div>
 
@@ -758,14 +758,14 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {otherProjects.map((other) => (
                 <TiltCard key={other.slug} cursorLabel="View" className="h-full">
                   <Link
                     href={`/projects/${other.slug}`}
                     className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] transition-colors hover:border-[#A6623A]"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2A2625]">
+                    <div className="relative aspect-[16/8.5] w-full overflow-hidden bg-[#2A2625]">
                       <MediaFrame
                         asset={other.heroImage}
                         tone="light"
@@ -782,8 +782,8 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                       </div>
                     </div>
 
-                    <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
-                      <div className="space-y-2.5">
+                    <div className="flex flex-1 flex-col justify-between p-4 space-y-3">
+                      <div className="space-y-1.5">
                         <p className="text-[13px] font-semibold text-[#824926]">
                           {getProjectCategoryType(other)}
                         </p>
@@ -794,11 +794,11 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                           {other.location}
                         </p>
                         {other.factChips && other.factChips.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 pt-1">
+                          <div className="flex flex-wrap gap-1">
                             {other.factChips.map((chip) => (
                               <span
                                 key={`${other.slug}-${chip}`}
-                                className="rounded-[4px] border border-[#424041]/20 bg-[#F6EFE6] px-2.5 py-0.5 text-[13px] font-medium text-[#1F1C1B]"
+                                className="rounded-[4px] border border-[#424041]/20 bg-[#F6EFE6] px-2 py-0.5 text-xs font-medium text-[#1F1C1B]"
                               >
                                 {chip}
                               </span>
@@ -807,7 +807,7 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between border-t border-[#424041]/15 pt-3 text-sm font-semibold text-[#824926]">
+                      <div className="flex items-center justify-between border-t border-[#424041]/15 pt-2 text-sm font-semibold text-[#824926]">
                         <span className="link-underline-draw">
                           Explore Project
                         </span>
@@ -821,6 +821,8 @@ export function ProjectDetailTemplate({ project }: ProjectDetailTemplateProps) {
           </div>
         </section>
       )}
+
+      <BackToTop />
     </>
   );
 }

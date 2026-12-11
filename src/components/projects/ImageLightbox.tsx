@@ -39,7 +39,6 @@ function LightboxDialog({
   const [zoom, setZoom] = useState<number>(1);
 
   useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -60,7 +59,7 @@ function LightboxDialog({
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [items.length, onClose]);

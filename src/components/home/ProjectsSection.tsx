@@ -18,8 +18,8 @@ type FilterValue = "all" | ProjectStatus;
 
 const FILTERS: { value: FilterValue }[] = [
   { value: "all" },
-  { value: "upcoming" },
   { value: "ongoing" },
+  { value: "upcoming" },
   { value: "completed" },
 ];
 
@@ -44,9 +44,9 @@ function TiltProjectCard({ project }: { project: Project }) {
       <TiltCard cursorLabel="View" className="h-full">
         <Link
           href={`/projects/${project.slug}`}
-          className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] transition-colors hover:border-[#A6623A]"
+          className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-[#424041]/12 bg-[#EFE5D8] shadow-[0_14px_34px_-26px_rgba(31,28,27,0.5)] transition-all duration-300 hover:border-[#A6623A]/60 hover:shadow-[0_24px_48px_-24px_rgba(31,28,27,0.55)]"
         >
-          {/* 16:10 Image fills frame cleanly with edge scrims behind overlay badges */}
+          {/* 16:9 Image fills frame cleanly with edge scrims behind overlay badges */}
           <motion.div
             layoutId={`project-media-${project.slug}`}
             className="relative aspect-[16/10] w-full overflow-hidden bg-[#2A2625]"
@@ -78,11 +78,11 @@ function TiltProjectCard({ project }: { project: Project }) {
           </motion.div>
 
           {/* Compact Equal Card Content */}
-          <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-            <div className="space-y-3">
+          <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+            <div className="space-y-2">
               <motion.h3
                 layoutId={`project-title-${project.slug}`}
-                className="type-h3 text-[#1F1C1B] transition-colors group-hover:text-[#824926]"
+                className="font-serif text-2xl text-[#1F1C1B] transition-colors group-hover:text-[#824926]"
               >
                 {project.name}
               </motion.h3>
@@ -96,7 +96,7 @@ function TiltProjectCard({ project }: { project: Project }) {
               </p>
 
               {/* Fact Chips Row (Staggered Reveal, >= 13px) */}
-              <div className="flex flex-wrap gap-2 pt-1">
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
                 {chips.map((chip, chipIdx) => (
                   <motion.span
                     key={`${project.slug}-${chip}`}
@@ -108,7 +108,7 @@ function TiltProjectCard({ project }: { project: Project }) {
                       duration: MOTION.duration.fast,
                       ease: MOTION.ease.outExpo,
                     }}
-                    className="rounded-[4px] border border-[#424041]/20 bg-[#F6EFE6] px-2.5 py-1 text-[13px] font-medium text-[#1F1C1B]"
+                    className="rounded-full bg-[#F6EFE6] px-3 py-1 text-[13px] font-medium text-[#424041] ring-1 ring-inset ring-[#424041]/10"
                   >
                     {chip}
                   </motion.span>
@@ -117,8 +117,8 @@ function TiltProjectCard({ project }: { project: Project }) {
 
               {/* Construction Progress Bar on Ongoing Developments (Anandam-2) */}
               {showProgressBar && (
-                <div className="space-y-1.5 rounded-[4px] border border-[#A6623A]/25 bg-[#F6EFE6] p-3 pt-2.5">
-                  <div className="flex items-center justify-between text-[13px] font-semibold">
+                <div className="space-y-2 rounded-[8px] border border-[#A6623A]/20 bg-[#F6EFE6] p-3.5">
+                  <div className="flex items-center justify-between gap-3 whitespace-nowrap text-[13px] font-semibold">
                     <span className="text-[#424041]">{t.home.ongoingProgressLabel}</span>
                     <span className="text-[#824926]">{progressValue}% {t.home.completeLabel}</span>
                   </div>
@@ -139,7 +139,7 @@ function TiltProjectCard({ project }: { project: Project }) {
               )}
             </div>
 
-            <div className="mt-5 flex items-center justify-between border-t border-[#424041]/18 pt-3.5 text-sm font-semibold text-[#1F1C1B]">
+            <div className="mt-1 flex items-center justify-between border-t border-[#424041]/12 pt-4 text-sm font-semibold text-[#1F1C1B]">
               <span className="link-underline-draw text-[#824926]">
                 {t.common.viewProject}
               </span>
@@ -165,19 +165,22 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
   }, [filter, projects]);
 
   return (
-    <section id="projects" className="surface-light py-12 md:py-16">
-      <div className="site-container space-y-8">
+    <section
+      id="projects"
+      className="surface-light flex min-h-[100svh] flex-col justify-center py-10 md:py-12"
+    >
+      <div className="site-container space-y-5">
         {/* Header + Filter Bar */}
-        <div className="flex flex-col justify-between gap-5 border-b border-[#424041]/18 pb-6 lg:flex-row lg:items-end">
-          <div className="space-y-3">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#424041]/18 pb-4 lg:flex-row lg:items-end">
+          <div className="space-y-2">
             <SplitHeading
               as="h2"
               mode="words"
               text={t.home.projectsHeading}
-              className="type-h1 text-[#1F1C1B]"
+              className="text-4xl font-serif leading-tight text-[#1F1C1B] md:text-5xl"
             />
             <FadeUpText delay={0.1}>
-              <p className="type-body text-[#424041]">
+              <p className="max-w-xl text-sm text-[#424041] md:text-base">
                 {t.home.projectsSubcopy}
               </p>
             </FadeUpText>
@@ -186,7 +189,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
           <div
             role="tablist"
             aria-label="Filter projects by status"
-            className="flex flex-wrap gap-2"
+            className="inline-flex flex-wrap gap-1 rounded-full border border-[#424041]/15 bg-[#EFE5D8] p-1 lg:flex-nowrap"
           >
             {FILTERS.map((tab) => {
               const active = filter === tab.value;
@@ -203,10 +206,10 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                   type="button"
                   onClick={() => setFilter(tab.value)}
                   className={[
-                    "relative inline-flex min-h-[44px] items-center rounded-[4px] px-4 py-2 text-[13px] font-semibold transition-colors",
+                    "relative inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors",
                     active
                       ? "text-[#DFB791]"
-                      : "border border-[#424041]/25 bg-transparent text-[#424041] hover:border-[#A6623A] hover:text-[#1F1C1B]",
+                      : "text-[#424041] hover:text-[#824926]",
                   ].join(" ")}
                 >
                   {active && (
@@ -216,7 +219,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                         duration: MOTION.duration.base,
                         ease: MOTION.ease.outExpo,
                       }}
-                      className="absolute inset-0 rounded-[4px] bg-[#1F1C1B]"
+                      className="absolute inset-0 rounded-full bg-[#1F1C1B]"
                     />
                   )}
                   <span className="relative z-10">{t.status[tab.value]}</span>
@@ -229,8 +232,8 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
           </div>
         </div>
 
-        {/* Consistent 2x2 Desktop / 1-Col Mobile Grid */}
-        <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* Compact 4-Col Desktop / 2-Col Tablet / 1-Col Mobile Grid */}
+        <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           <AnimatePresence mode="popLayout">
             {filtered.map((project) => (
               <TiltProjectCard key={project.slug} project={project} />
@@ -238,7 +241,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
           </AnimatePresence>
         </motion.div>
 
-        <div className="flex justify-end pt-2">
+        <div className="flex justify-end">
           <Link
             href="/projects"
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#824926]"

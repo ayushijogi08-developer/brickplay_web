@@ -166,16 +166,34 @@ const GALLERY_ITEMS: GalleryEntry[] = [
     projectName: "Anandam-1",
     projectSlug: "anandam-1",
     category: "Exteriors",
-    aspect: "aspect-[16/10]",
+    aspect: "aspect-[5/4]",
     asset: {
       slotId: "PROJ-A1-HERO",
-      src: null,
+      src: "/images/projects/anandam-1/exterior.webp",
       realSrc: "/images/projects/anandam-1/exterior.webp",
       sampleSrc: "/images/stock/exteriors/anandam-1-exterior.webp",
-      isStandIn: true,
-      alt: "Sample photo: completed multi-storey brick and cream residential apartment building",
-      caption: "Anandam-1 — Completed residential block reference",
+      isStandIn: false,
+      alt: "Anandam-1 completed residential and commercial building front elevation in Rautwadi, Akola",
+      caption: "Anandam-1 — Completed front elevation & rooftop solar, Rautwadi",
       placeholderLabel: "Anandam-1 completed residential apartment building",
+    },
+  },
+  {
+    id: "g-anandam1-angle",
+    slotId: "GAL-DEL-01",
+    projectName: "Anandam-1",
+    projectSlug: "anandam-1",
+    category: "Exteriors",
+    aspect: "aspect-[4/3]",
+    asset: {
+      slotId: "GAL-DEL-01",
+      src: "/images/gallery/anandam-1-facade.webp",
+      realSrc: "/images/gallery/anandam-1-facade.webp",
+      sampleSrc: "/images/stock/exteriors/anandam-1-terracotta.webp",
+      isStandIn: false,
+      alt: "Anandam-1 angled perspective showing red brick exterior bands, side elevation, and rooftop solar array",
+      caption: "Anandam-1 — Completed angled facade & side elevation",
+      placeholderLabel: "Anandam-1 completed angled facade",
     },
   },
   {
@@ -406,7 +424,6 @@ export function GalleryMasonry() {
   // Keyboard navigation + body scroll lock for Lightbox
   useEffect(() => {
     if (activeIndex === null) return;
-    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -417,7 +434,7 @@ export function GalleryMasonry() {
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [activeIndex, close, prev, next]);
@@ -451,7 +468,7 @@ export function GalleryMasonry() {
                   setCategory(cat);
                 }}
                 className={[
-                  "min-h-[44px] rounded-[4px] px-4 py-2 text-xs font-semibold transition-colors",
+                  "min-h-[40px] rounded-full px-4 py-2 text-[13px] font-semibold transition-colors",
                   active
                     ? "bg-[#1F1C1B] text-[#DFB791]"
                     : "border border-[#424041]/25 text-[#424041] hover:border-[#824926] hover:text-[#1F1C1B]",
@@ -466,64 +483,89 @@ export function GalleryMasonry() {
           })}
         </div>
 
-        {/* Masonry Columns */}
-        <div className="columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
-          {items.map((item, idx) => (
-            <motion.button
-              key={item.id}
-              type="button"
-              layout
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: MOTION.duration.base,
-                ease: MOTION.ease.outExpo,
-              }}
-              onClick={() => setActiveIndex(idx)}
-              data-cursor="View"
-              className="group block w-full break-inside-avoid overflow-hidden rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] text-left transition-colors hover:border-[#A6623A]"
-            >
-              <div className={`relative w-full overflow-hidden ${item.aspect}`}>
-                {item.category === "Blueprints & 3D" ? (
-                  <BlueprintRevealFrame className="h-full w-full">
-                    <MediaFrame
-                      slotId={item.slotId}
-                      asset={item.asset}
-                      tone="light"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="h-full w-full"
-                      imageClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+        {/* Uniform Grid — equal card sizes, aligned rows */}
+        <motion.div
+          layout
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            {items.map((item, idx) => {
+              const isFlat =
+                item.category === "Documents" ||
+                item.category === "Blueprints & 3D";
+              const prefix = `${item.projectName} — `;
+              const rawCaption =
+                item.asset.caption || item.asset.placeholderLabel;
+              const caption = rawCaption.startsWith(prefix)
+                ? rawCaption.slice(prefix.length)
+                : rawCaption;
+              const imageClass = [
+                "transition-transform duration-700 ease-out group-hover:scale-105",
+                isFlat ? "p-2" : "",
+              ].join(" ");
+
+              return (
+                <motion.button
+                  key={item.id}
+                  type="button"
+                  layout
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{
+                    duration: MOTION.duration.base,
+                    ease: MOTION.ease.outExpo,
+                  }}
+                  onClick={() => setActiveIndex(idx)}
+                  data-cursor="View"
+                  className="group flex h-full w-full flex-col overflow-hidden rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] text-left transition-[border-color,box-shadow] hover:border-[#A6623A] hover:shadow-[0_10px_30px_-18px_rgba(31,28,27,0.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#824926]"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F6EFE6]">
+                    {item.category === "Blueprints & 3D" ? (
+                      <BlueprintRevealFrame className="h-full w-full">
+                        <MediaFrame
+                          slotId={item.slotId}
+                          asset={item.asset}
+                          tone="light"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="h-full w-full"
+                          imageClassName={imageClass}
+                          objectFit={isFlat ? "contain" : "cover"}
+                        />
+                      </BlueprintRevealFrame>
+                    ) : (
+                      <MediaFrame
+                        slotId={item.slotId}
+                        asset={item.asset}
+                        tone="light"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="h-full w-full"
+                        imageClassName={imageClass}
+                        objectFit={isFlat ? "contain" : "cover"}
+                      />
+                    )}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#1F1C1B]/45 to-transparent"
                     />
-                  </BlueprintRevealFrame>
-                ) : (
-                  <MediaFrame
-                    slotId={item.slotId}
-                    asset={item.asset}
-                    tone="light"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="h-full w-full"
-                    imageClassName="transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                )}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#1F1C1B]/55 to-transparent"
-                />
-                <span className="absolute left-3 top-3 z-10 rounded-[3px] border border-[#DFB791]/30 bg-[#1F1C1B]/88 px-2.5 py-0.5 text-[13px] font-medium text-[#DFB791]">
-                  {item.category}
-                </span>
-              </div>
-              <div className="p-4 space-y-1">
-                <p className="text-[13px] font-semibold text-[#824926]">
-                  {item.projectName}
-                </p>
-                <p className="text-sm font-medium text-[#1F1C1B]">
-                  {item.asset.caption || item.asset.placeholderLabel}
-                </p>
-              </div>
-            </motion.button>
-          ))}
-        </div>
+                    <span className="absolute left-3 top-3 z-10 rounded-[3px] border border-[#DFB791]/30 bg-[#1F1C1B]/88 px-2.5 py-0.5 text-xs font-medium text-[#DFB791]">
+                      {item.category}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col gap-1 p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#824926]">
+                      {item.projectName}
+                    </p>
+                    <p className="line-clamp-2 text-sm font-medium leading-snug text-[#1F1C1B]">
+                      {caption}
+                    </p>
+                  </div>
+                </motion.button>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
       </div>
 
       {/* Full-Screen Keyboard + Swipe Lightbox */}

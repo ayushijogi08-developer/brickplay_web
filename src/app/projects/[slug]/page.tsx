@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectDetailTemplate } from "@/components/projects/ProjectDetailTemplate";
@@ -39,7 +40,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProjectDetailPage({
+async function ProjectDetailAsync({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -56,5 +57,24 @@ export default async function ProjectDetailPage({
       <ResidenceJsonLd project={project} />
       <ProjectDetailTemplate project={project} />
     </>
+  );
+}
+
+export default function ProjectDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div
+          aria-hidden="true"
+          className="min-h-screen bg-[#1F1C1B]"
+        />
+      }
+    >
+      <ProjectDetailAsync params={params} />
+    </Suspense>
   );
 }

@@ -263,7 +263,7 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
       portfolioTitle: "Projects Portfolio",
       officeTitle: "Booking & Office",
       demoNote:
-        "Note: Placeholder photography marked \"Sample photo\" and indicative availability will be replaced with site photographs prior to launch.",
+        "Note: Photos on this website are illustrative demo images and will be replaced with actual site photographs.",
       allRights: "All rights reserved.",
       mahareraFooter: "MahaRERA & Legal",
     },
@@ -404,7 +404,7 @@ export const DICTIONARY: Record<Locale, Dictionary> = {
       portfolioTitle: "प्रकल्प सूची",
       officeTitle: "बुकिंग व कार्यालय",
       demoNote:
-        "टीप: \"Sample photo\" चिन्हांकित छायाचित्रे व नमुना उपलब्धता ही तात्पुरती असून प्रत्यक्ष साईट फोटो उपलब्ध झाल्यावर बदलली जातील.",
+        "टीप: या संकेतस्थळावरील छायाचित्रे उदाहरणादाखल (डेमो) असून प्रत्यक्ष साईट फोटो उपलब्ध झाल्यावर बदलली जातील.",
       allRights: "सर्व हक्क राखीव.",
       mahareraFooter: "महारेरा व कायदेशीर",
     },

@@ -84,7 +84,7 @@ export function ConstructionTimelineSection({
     if (!update.image) return null;
     const slot = update.image.slotId
       ? manifestSlots[update.image.slotId] ??
-        getStaticManifestSlot(update.image.slotId)
+      getStaticManifestSlot(update.image.slotId)
       : undefined;
     return resolveMediaSource(update.image, slot).src;
   };
@@ -104,12 +104,12 @@ export function ConstructionTimelineSection({
   return (
     <section
       id="construction-progress"
-      className="surface-light py-12 md:py-16 border-t border-[#424041]/12"
+      className="surface-light py-5 md:py-6 border-t border-[#424041]/12"
     >
-      <div className="site-container space-y-12">
+      <div className="site-container space-y-5 lg:space-y-6">
         {/* Heading & Progress Bar */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-6 space-y-3">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6 space-y-1.5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#824926]">
               Site Transparency &amp; Monthly Logs
             </p>
@@ -119,13 +119,13 @@ export function ConstructionTimelineSection({
               text="Construction"
               accentText="Progress Timeline"
               accentClassName="text-[#824926]"
-              className="type-h2 text-[#1F1C1B]"
+              className="type-h2 text-[#1F1C1B] lg:!text-4xl"
             />
           </div>
 
           {hasProgress &&
             (pct > 0 && status !== "upcoming" ? (
-              <div className="lg:col-span-6 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-5 space-y-3">
+              <div className="lg:col-span-6 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-4 space-y-3">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-sans font-medium text-xs text-[#824926]">
                     {projectName} Overall Completion
@@ -156,7 +156,7 @@ export function ConstructionTimelineSection({
                 </div>
               </div>
             ) : (
-              <div className="lg:col-span-6 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-5 flex items-center justify-between gap-4">
+              <div className="lg:col-span-6 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-4 flex items-center justify-between gap-4">
                 <span className="font-sans font-medium text-xs text-[#824926]">
                   {projectName} Schedule Status
                 </span>
@@ -171,11 +171,11 @@ export function ConstructionTimelineSection({
 
         {/* Monthly Photo Timeline with SVG Line Drawing */}
         {hasUpdates && (
-          <div ref={timelineRef} className="relative space-y-6">
+          <div ref={timelineRef} className="relative space-y-4 md:grid md:grid-cols-2 md:gap-4 md:space-y-0">
             {/* Animated SVG Line Drawing Spine */}
             <svg
               aria-hidden="true"
-              className="pointer-events-none absolute left-[11px] top-3 h-[calc(100%-24px)] w-4 md:left-1/2 md:-translate-x-1/2"
+              className="pointer-events-none absolute left-[11px] top-3 h-[calc(100%-24px)] w-4 md:hidden"
               preserveAspectRatio="none"
             >
               <line
@@ -200,24 +200,21 @@ export function ConstructionTimelineSection({
             {updates.map((update, idx) => {
               const isCompleted =
                 update.stage?.toLowerCase() === "completed";
-              const isEven = idx % 2 === 0;
+
 
               return (
                 <div
                   key={update.id}
-                  className="relative pl-10 md:pl-0 md:grid md:grid-cols-2 md:gap-10 md:items-start"
+                  className="relative pl-10 md:pl-0"
                 >
                   {/* Timeline Node */}
                   <span
                     aria-hidden="true"
-                    className="absolute left-3 top-5 z-10 flex h-3.5 w-3.5 rotate-45 items-center justify-center border border-[#A6623A] bg-[#F6EFE6] md:left-1/2 md:-translate-x-1/2"
+                    className="absolute left-3 top-5 z-10 flex h-3.5 w-3.5 rotate-45 items-center justify-center border border-[#A6623A] bg-[#F6EFE6] md:hidden"
                   />
 
                   <div
-                    className={[
-                      "rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-5 sm:p-6 space-y-4",
-                      isEven ? "md:col-start-1" : "md:col-start-2",
-                    ].join(" ")}
+                    className="h-full rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-4 space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#424041]/12 pb-3">
                       <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#824926]">
@@ -259,7 +256,7 @@ export function ConstructionTimelineSection({
                             slotId={update.image.slotId}
                             asset={update.image}
                             tone="light"
-                            className="aspect-[16/10] w-full"
+                            className="aspect-[16/9] w-full"
                             imageClassName="transition-transform duration-500 group-hover:scale-[1.03]"
                             sizes="(max-width: 768px) 100vw, 45vw"
                           />

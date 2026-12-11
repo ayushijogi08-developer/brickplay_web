@@ -25,10 +25,10 @@ export function SiteHeader() {
 
   const navItems = [
     { label: t.nav.home, href: "/" },
-    { label: t.nav.about, href: "/about" },
     { label: t.nav.projects, href: "/projects" },
     { label: t.nav.updates, href: "/updates" },
     { label: t.nav.gallery, href: "/gallery" },
+    { label: t.nav.about, href: "/about" },
     { label: t.nav.contact, href: "/contact" },
   ];
 
@@ -48,7 +48,6 @@ export function SiteHeader() {
       return;
     }
     wasMenuOpenRef.current = true;
-    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const getFocusables = () => {
@@ -86,7 +85,7 @@ export function SiteHeader() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.clearTimeout(focusTimer);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
@@ -173,9 +172,9 @@ export function SiteHeader() {
           "fixed inset-x-0 top-0 z-40 transition-all duration-300",
           hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
           isLightHeader
-            ? "bg-[#F6EFE6]/92 text-[#1F1C1B] backdrop-blur-md border-b border-[#424041]/15"
+            ? "bg-[#F6EFE6]/97 text-[#1F1C1B] backdrop-blur-md border-b border-[#424041]/15"
             : scrolled || menuOpen
-              ? "bg-[#1F1C1B]/88 text-[#F6EFE6] backdrop-blur-md border-b border-[#DFB791]/15"
+              ? "bg-[#1F1C1B]/96 text-[#F6EFE6] backdrop-blur-md border-b border-[#DFB791]/15"
               : "bg-transparent text-[#F6EFE6] border-b border-transparent",
         ].join(" ")}
       >

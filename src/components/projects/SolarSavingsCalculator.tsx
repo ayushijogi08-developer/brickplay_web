@@ -67,26 +67,26 @@ export function SolarSavingsCalculator({
   return (
     <section
       id="solar-calculator"
-      className="surface-dark brick-grid-subtle py-12 md:py-16 border-t border-[#DFB791]/15"
+      className="surface-dark brick-grid-subtle py-5 md:py-6 border-t border-[#DFB791]/15"
     >
-      <div className="site-container space-y-10">
+      <div className="site-container space-y-4 lg:space-y-5">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="space-y-3 max-w-3xl">
+          <div className="space-y-1.5 max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/35 bg-[#2A2625] px-3 py-1 font-mono text-[13px] uppercase tracking-wider text-[#DFB791]">
               <Sun className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Solar Advantage • {projectName}</span>
             </span>
-            <h2 className="type-h2 text-[#F6EFE6]">
+            <h2 className="type-h2 text-[#F6EFE6] lg:!text-4xl">
               Solar Savings <span className="text-[#DFB791]">Calculator</span>
             </h2>
-            <p className="type-body text-[#F6EFE6]/78">{solar.headline}</p>
+            <p className="text-sm text-[#F6EFE6]/78 md:text-base">{solar.headline}</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
           {/* Left Controls */}
-          <div className="lg:col-span-5 rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/90 p-6 space-y-7">
-            <div className="space-y-3">
+          <div className="lg:col-span-5 rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/90 p-6 space-y-4">
+            <div className="space-y-2">
               <p className="font-sans font-medium text-xs text-[#DFB791]">
                 1. Individual Flat Solar Capacity
               </p>
@@ -99,13 +99,13 @@ export function SolarSavingsCalculator({
                       type="button"
                       onClick={() => setSelectedFlatKw(kw)}
                       className={[
-                        "rounded-[4px] border px-4 py-3 text-left transition-colors",
+                        "rounded-[4px] border px-3 py-2 text-left transition-colors",
                         active
                           ? "border-[#DFB791] bg-[#DFB791] text-[#1F1C1B]"
                           : "border-[#DFB791]/25 bg-[#1F1C1B]/60 text-[#F6EFE6] hover:border-[#DFB791]/60",
                       ].join(" ")}
                     >
-                      <span className="block font-display text-2xl font-medium">
+                      <span className="block font-display text-xl font-medium">
                         {kw} kW
                       </span>
                       <span
@@ -126,7 +126,7 @@ export function SolarSavingsCalculator({
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2">
               <div className="flex items-baseline justify-between gap-2">
                 <label
                   htmlFor="monthly-bill-range"
@@ -141,6 +141,7 @@ export function SolarSavingsCalculator({
               <input
                 id="monthly-bill-range"
                 type="range"
+                suppressHydrationWarning
                 min={1500}
                 max={12000}
                 step={250}
@@ -156,7 +157,7 @@ export function SolarSavingsCalculator({
             </div>
 
             {/* Common Area Solar Callout */}
-            <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/80 p-4 space-y-1.5">
+            <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/80 p-4 space-y-1">
               <div className="flex items-center gap-2 font-sans font-medium text-xs text-[#DFB791]">
                 <Zap className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{solar.commonAreaKw} kW Common-Area Plant</span>
@@ -172,14 +173,14 @@ export function SolarSavingsCalculator({
           </div>
 
           {/* Right Results Dashboard */}
-          <div className="lg:col-span-7 flex flex-col justify-between rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/70 p-6 sm:p-8 space-y-6">
+          <div className="lg:col-span-7 flex flex-col justify-between rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/70 p-4 sm:p-5 space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/75 p-5 space-y-1.5">
+              <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/75 p-5 space-y-1">
                 <span className="inline-flex items-center gap-1.5 font-sans font-medium text-[13px] text-[#B98760]">
                   <TrendingDown className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Est. Monthly Savings</span>
                 </span>
-                <p className="font-display text-4xl font-medium text-[#DFB791]">
+                <p className="font-display text-3xl font-medium text-[#DFB791]">
                   ₹{metrics.effectiveMonthlySavingsInr.toLocaleString("en-IN")}
                 </p>
                 <p className="font-mono text-xs text-[#F6EFE6]/70">
@@ -187,12 +188,12 @@ export function SolarSavingsCalculator({
                 </p>
               </div>
 
-              <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/75 p-5 space-y-1.5">
+              <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/75 p-5 space-y-1">
                 <span className="inline-flex items-center gap-1.5 font-sans font-medium text-[13px] text-[#B98760]">
                   <Sun className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Est. 5-Year Savings</span>
                 </span>
-                <p className="font-display text-4xl font-medium text-[#F6EFE6]">
+                <p className="font-display text-3xl font-medium text-[#F6EFE6]">
                   ₹{metrics.fiveYearSavingsInr.toLocaleString("en-IN")}
                 </p>
                 <p className="font-mono text-xs text-[#DFB791]/80">
@@ -202,7 +203,7 @@ export function SolarSavingsCalculator({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 border-t border-[#DFB791]/15 pt-5">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 border-t border-[#DFB791]/15 pt-3">
               <div className="flex items-start gap-3">
                 <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-[#DFB791]/15 text-[#DFB791]">
                   <Zap className="h-4 w-4" aria-hidden="true" />
@@ -234,7 +235,7 @@ export function SolarSavingsCalculator({
             </div>
 
             {solar.note && (
-              <p className="border-t border-[#DFB791]/15 pt-4 font-mono text-[13px] leading-relaxed text-[#F6EFE6]/82">
+              <p className="border-t border-[#DFB791]/15 pt-3 font-mono text-xs leading-snug text-[#F6EFE6]/82">
                 {solar.note}
               </p>
             )}

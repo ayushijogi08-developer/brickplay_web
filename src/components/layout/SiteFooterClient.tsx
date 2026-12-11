@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { useLocale } from "@/components/providers/LocaleProvider";
-import { SHOW_DEMO_TAG } from "@/lib/tokens";
+import { SHOW_PHOTO_NOTE } from "@/lib/tokens";
 import type { Project, SiteConfig } from "@/types/project";
 
 function SocialIcon({ platform }: { platform: string }) {
@@ -61,7 +61,7 @@ export function SiteFooterClient({
     <footer className="surface-dark border-t border-[#DFB791]/18 pb-20 md:pb-0">
       <div className="brick-strip-divider" aria-hidden="true" />
 
-      <div className="site-container py-12 md:py-16">
+      <div className="site-container py-8 md:py-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-6">
@@ -183,21 +183,16 @@ export function SiteFooterClient({
           </div>
         </div>
 
-        {/* MahaRERA & Legal Disclaimer Strip */}
-        <div className="mt-10 grid grid-cols-1 gap-6 border-t border-[#DFB791]/18 pt-7 lg:grid-cols-12">
-          <div className="lg:col-span-4 rounded-[4px] border border-[#DFB791]/25 bg-[#2A2625] p-4">
-            <p className="text-sm font-semibold text-[#DFB791]">
-              MahaRERA Registration
-            </p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-[#F6EFE6]/88">
-              {config.company.mahareraNote}
-            </p>
-          </div>
-          <div className="lg:col-span-8 text-[13px] leading-relaxed text-[#F6EFE6]/82">
-            <p className="font-semibold text-[#F6EFE6]">Legal Disclaimer</p>
-            <p className="mt-1">{config.company.legalDisclaimer}</p>
-          </div>
-        </div>
+        {/* Short legal line (full text lives on /disclosures) */}
+        <p className="mt-10 border-t border-[#DFB791]/18 pt-6 text-[13px] leading-relaxed text-[#F6EFE6]/75">
+          Images, plans and specifications are indicative and subject to change.{" "}
+          <Link
+            href="/disclosures"
+            className="text-[#DFB791] underline-offset-4 hover:underline"
+          >
+            MahaRERA &amp; legal disclosures
+          </Link>
+        </p>
 
         {/* Copyright */}
         <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-[#DFB791]/15 pt-5 text-[13px] text-[#F6EFE6]/80 sm:flex-row sm:items-center">
@@ -205,7 +200,7 @@ export function SiteFooterClient({
             © 2026 {config.company.displayName}. {t.footer.allRights}
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            {SHOW_DEMO_TAG && (
+            {SHOW_PHOTO_NOTE && (
               <span className="rounded-[3px] border border-[#DFB791]/25 bg-[#2A2625] px-2.5 py-0.5 text-[13px] text-[#DFB791]">
                 {t.footer.demoNote}
               </span>

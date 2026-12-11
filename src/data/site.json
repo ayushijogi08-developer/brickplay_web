@@ -11,22 +11,55 @@
   },
   "contact": {
     "person": "Ravi Patil",
-    "phones": ["9881022848", "7447724445"],
+    "phones": [
+      "9881022848",
+      "7447724445"
+    ],
     "whatsappNumber": "919881022848",
     "email": "contact@bricksplaydevelopers.com",
     "officeHours": "Mon–Sat, 10:00 AM – 7:00 PM"
   },
   "navigation": [
-    { "label": "Home", "href": "/" },
-    { "label": "About", "href": "/about" },
-    { "label": "Projects", "href": "/projects" },
-    { "label": "Updates", "href": "/updates" },
-    { "label": "Gallery", "href": "/gallery" },
-    { "label": "Contact", "href": "/contact" }
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects"
+    },
+    {
+      "label": "Updates",
+      "href": "/updates"
+    },
+    {
+      "label": "Gallery",
+      "href": "/gallery"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
   ],
   "socials": [
-    { "platform": "Instagram", "href": "#instagram", "handle": "@bricksplaydevelopers" },
-    { "platform": "Facebook", "href": "#facebook", "handle": "/bricksplaydevelopers" },
-    { "platform": "YouTube", "href": "#youtube", "handle": "@bricksplaydevelopers" }
+    {
+      "platform": "Instagram",
+      "href": "#instagram",
+      "handle": "@bricksplaydevelopers"
+    },
+    {
+      "platform": "Facebook",
+      "href": "#facebook",
+      "handle": "/bricksplaydevelopers"
+    },
+    {
+      "platform": "YouTube",
+      "href": "#youtube",
+      "handle": "@bricksplaydevelopers"
+    }
   ]
 }

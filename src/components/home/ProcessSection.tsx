@@ -154,11 +154,11 @@ export function ProcessSection() {
     <section
       ref={sectionRef}
       aria-label="Our Construction Process"
-      className="surface-dark py-12 md:py-16"
+      className="surface-dark min-h-[100svh] py-20 md:py-24"
     >
       <div className="site-container grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Pinned Storytelling Visual Stage (Left Column) */}
-        <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start space-y-6">
+        <div className="lg:col-span-5 space-y-6">
           <div className="space-y-4">
             <SplitHeading
               as="h2"
@@ -176,7 +176,7 @@ export function ProcessSection() {
           </div>
 
           {/* Step-Reactive Crossfading Architectural Frame */}
-          <div className="brick-chamfer overflow-hidden border border-[#DFB791]/25 bg-[#2A2625]">
+          <div className="brick-chamfer overflow-hidden border border-[#DFB791]/25 bg-[#2A2625] lg:sticky lg:top-24">
             <div className="relative aspect-[16/11] w-full overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.div

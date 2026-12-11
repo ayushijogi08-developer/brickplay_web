@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface SectionNavItem {
   id: string;
@@ -13,38 +13,46 @@ interface ProjectSectionNavProps {
 
 export function ProjectSectionNav({ items }: ProjectSectionNavProps) {
   const [activeId, setActiveId] = useState<string>(items[0]?.id ?? "");
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (items.length === 0) return;
+    let raf = 0;
 
-    const elements = items
-      .map((item) => document.getElementById(item.id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        // Pick the visible section closest to top
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              Math.abs(a.boundingClientRect.top) -
-              Math.abs(b.boundingClientRect.top)
-          );
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
+    const update = () => {
+      raf = 0;
+      const navH = navRef.current?.offsetHeight ?? 64;
+      const line = navH + 120;
+      let current = "";
+      let bestTop = -Infinity;
+      for (const item of items) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top;
+        if (top <= line && top > bestTop) {
+          bestTop = top;
+          current = item.id;
         }
-      },
-      {
-        rootMargin: "-18% 0px -65% 0px",
-        threshold: [0, 0.25],
       }
-    );
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) current = items[items.length - 1].id;
+      setActiveId(current);
+    };
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, [items]);
 
   if (items.length === 0) return null;
@@ -53,21 +61,27 @@ export function ProjectSectionNav({ items }: ProjectSectionNavProps) {
     e.preventDefault();
     setActiveId(id);
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      if (window.location.hash !== `#${id}`) {
-        window.history.replaceState(null, "", `#${id}`);
-      }
+    if (!el) return;
+    const go = (behavior: ScrollBehavior) => {
+      const navH = navRef.current?.offsetHeight ?? 64;
+      const y = el.getBoundingClientRect().top + window.scrollY - navH + 1;
+      window.scrollTo({ top: Math.max(0, y), behavior });
+    };
+    go("smooth");
+    window.setTimeout(() => go("auto"), 900); // corrects drift if images load late
+    if (window.location.hash !== `#${id}`) {
+      window.history.replaceState(null, "", `#${id}`);
     }
   };
 
   return (
     <nav
+      ref={navRef}
       aria-label="Project sections navigation"
       className="sticky top-0 z-30 border-b border-[#DFB791]/20 bg-[#1F1C1B]/95 backdrop-blur-md"
     >
       <div className="site-container">
-        <div className="flex items-center gap-2 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {items.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -76,10 +90,10 @@ export function ProjectSectionNav({ items }: ProjectSectionNavProps) {
                 href={`#${item.id}`}
                 onClick={(e) => handleJump(e, item.id)}
                 className={[
-                  "inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-[4px] border px-3.5 py-2 text-[13px] font-semibold transition-colors",
+                  "relative inline-flex min-h-[52px] shrink-0 items-center whitespace-nowrap border-b-2 px-4 text-[13px] font-semibold tracking-wide transition-colors",
                   isActive
-                    ? "border-[#DFB791] bg-[#DFB791] text-[#1F1C1B]"
-                    : "border-[#DFB791]/25 bg-[#2A2625] text-[#F6EFE6]/85 hover:border-[#DFB791] hover:text-[#DFB791]",
+                    ? "border-[#DFB791] text-[#DFB791]"
+                    : "border-transparent text-[#F6EFE6]/75 hover:text-[#DFB791]",
                 ].join(" ")}
               >
                 {item.label}

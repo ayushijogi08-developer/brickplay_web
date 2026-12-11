@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  Phone,
   MessageCircle,
   MapPin,
   Send,
@@ -107,7 +106,7 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
     <section
       id="contact-band"
       aria-label="Plan Your Visit"
-      className="bg-[#282321] text-[#F6EFE6] py-12 md:py-16"
+      className="flex min-h-[100svh] flex-col justify-center bg-[#282321] text-[#F6EFE6] py-20 md:py-24"
     >
       <div className="site-container grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left Details */}
@@ -130,25 +129,6 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
               <p className="text-[#F6EFE6]/88">
                 {siteConfig.company.officeAddress}
               </p>
-            </div>
-            <div className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#DFB791]" aria-hidden="true" />
-              <div className="space-y-1">
-                <p className="font-semibold text-[#DFB791]">
-                  {t.forms.bookingContact}: {siteConfig.contact.person}
-                </p>
-                <div className="flex flex-wrap gap-4">
-                  {siteConfig.contact.phones.map((num) => (
-                    <a
-                      key={num}
-                      href={`tel:+91${normalizeIndianPhone(num)}`}
-                      className="font-mono text-sm text-[#F6EFE6] hover:text-[#DFB791]"
-                    >
-                      +91 {num}
-                    </a>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
 
@@ -180,6 +160,7 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
                   <input
                     id="visit-name"
                     type="text"
+                    suppressHydrationWarning
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -198,6 +179,7 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
                   <input
                     id="visit-phone"
                     type="tel"
+                    suppressHydrationWarning
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -239,6 +221,7 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
                 <textarea
                   id="visit-message"
                   rows={3}
+                  suppressHydrationWarning
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.forms.messagePlaceholder}

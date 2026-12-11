@@ -4,6 +4,9 @@ export const SHOW_DEMO_TAG =
 export const SHOW_SAMPLE_TAG =
   process.env.NEXT_PUBLIC_SHOW_SAMPLE_TAG !== "false";
 
+export const SHOW_PHOTO_NOTE =
+  process.env.NEXT_PUBLIC_SHOW_PHOTO_NOTE !== "false";
+
 export const COLORS = {
   charcoalDeep: "#1F1C1B",
   charcoal: "#424041",

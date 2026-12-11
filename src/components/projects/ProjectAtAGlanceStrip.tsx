@@ -173,9 +173,9 @@ export function ProjectAtAGlanceStrip({ project }: ProjectAtAGlanceStripProps) {
       ref={sectionRef}
       id="at-a-glance"
       aria-label="Project at a glance"
-      className="surface-light border-b border-[#424041]/14 py-10 md:py-12"
+      className="surface-light border-b border-[#424041]/14 py-6 md:py-8"
     >
-      <div className="site-container space-y-6">
+      <div className="site-container space-y-4">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-[13px] uppercase tracking-[0.2em] text-[#824926]">
@@ -198,10 +198,10 @@ export function ProjectAtAGlanceStrip({ project }: ProjectAtAGlanceStripProps) {
             return (
               <div
                 key={item.id}
-                className="glance-card flex flex-col justify-between rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-4"
+                className="glance-card flex min-h-[108px] flex-col justify-between rounded-[8px] border border-[#424041]/15 bg-[#EFE5D8] px-4 py-3.5 transition-shadow hover:shadow-[0_10px_28px_-14px_rgba(31,28,27,0.4)]"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-sans font-medium text-[13px] text-[#824926]">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="font-sans text-[13px] font-medium leading-snug text-[#824926]">
                     {item.label}
                   </span>
                   <Icon
@@ -212,7 +212,7 @@ export function ProjectAtAGlanceStrip({ project }: ProjectAtAGlanceStripProps) {
 
                 {typeof item.numericTarget === "number" ? (
                   <p
-                    className="glance-counter mt-2 font-display text-2xl font-medium text-[#1F1C1B] sm:text-3xl"
+                    className="glance-counter mt-2 font-display text-3xl font-medium leading-none text-[#1F1C1B]"
                     data-target={item.numericTarget}
                     data-suffix={item.suffix || ""}
                   >
@@ -220,7 +220,7 @@ export function ProjectAtAGlanceStrip({ project }: ProjectAtAGlanceStripProps) {
                     {item.suffix || ""}
                   </p>
                 ) : (
-                  <p className="mt-2 font-sans text-sm font-semibold leading-snug text-[#1F1C1B]">
+                  <p className="mt-2 font-sans text-base font-semibold leading-snug text-[#1F1C1B]">
                     {item.valueText}
                   </p>
                 )}

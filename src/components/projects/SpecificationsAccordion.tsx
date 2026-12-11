@@ -95,9 +95,7 @@ export function SpecificationsAccordion({
     return ordered;
   }, [specs]);
 
-  const [openCategories, setOpenCategories] = useState<string[]>(() =>
-    groupedSpecs.length > 0 ? [groupedSpecs[0].category] : []
-  );
+  const [openCategories, setOpenCategories] = useState<string[]>([]);
 
   if (groupedSpecs.length === 0) return null;
 
@@ -122,7 +120,7 @@ export function SpecificationsAccordion({
   return (
     <section
       id="specifications"
-      className="surface-light py-12 md:py-16 border-t border-[#424041]/12"
+      className="surface-light py-8 md:py-10 border-t border-[#424041]/12"
     >
       <div className="site-container space-y-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

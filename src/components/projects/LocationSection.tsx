@@ -29,15 +29,15 @@ export function LocationSection({
   return (
     <section
       id="location"
-      className="surface-light py-12 md:py-16 border-t border-[#424041]/12"
+      className="surface-light py-5 md:py-6 border-t border-[#424041]/12"
     >
-      <div className="site-container space-y-10">
+      <div className="site-container space-y-4 lg:space-y-5">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-3 max-w-2xl">
+          <div className="space-y-1.5 max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#824926]">
               Neighbourhood &amp; Connectivity
             </p>
-            <h2 className="type-h2 text-[#1F1C1B]">
+            <h2 className="type-h2 text-[#1F1C1B] lg:!text-4xl">
               Site <span className="text-[#824926]">Location</span>
             </h2>
             <p className="flex items-start gap-2 type-small text-[#424041]">
@@ -64,7 +64,7 @@ export function LocationSection({
           </a>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
           {/* Map Embed + Neighbourhood Context Image */}
           {(hasMap || hasMapImage) && (
             <div
@@ -81,7 +81,7 @@ export function LocationSection({
                     src={locationDetails.mapEmbedUrl}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    className="h-[320px] w-full border-0 sm:h-[380px]"
+                    className="pointer-events-none h-[300px] w-full border-0 sm:h-[340px] lg:h-[clamp(340px,calc(100svh-360px),460px)]"
                   />
                 </div>
               )}
@@ -104,7 +104,7 @@ export function LocationSection({
             <div
               className={
                 hasMap || hasMapImage
-                  ? "lg:col-span-5 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-6 space-y-5 self-start"
+                  ? "lg:col-span-5 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-4 space-y-3 self-start"
                   : "lg:col-span-12 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-6 space-y-5"
               }
             >
@@ -121,7 +121,7 @@ export function LocationSection({
                 {locationDetails.landmarks.map((landmark, idx) => (
                   <li
                     key={`${landmark.name}-${idx}`}
-                    className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0"
+                    className="flex items-center justify-between gap-4 py-2 first:pt-0 last:pb-0"
                   >
                     <div className="space-y-0.5">
                       <p className="text-sm font-medium text-[#1F1C1B]">

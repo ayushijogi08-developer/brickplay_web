@@ -4,7 +4,7 @@
     "name": "Anandam-1",
     "status": "completed",
     "tagline": "Delivered 16-family residential landmark built on honest Red Andura masonry.",
-    "location": "Rautwadi, Jatharpeth Road, Akola, Maharashtra",
+    "location": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
     "address": "Plot 14, Rautwadi, Off Jatharpeth Road, Akola, Maharashtra 444005",
     "locality": "Rautwadi, Akola",
     "roadWidth": "9 m wide road",
@@ -22,7 +22,7 @@
       "name": "Anandam-1",
       "status": "completed",
       "tagline": "Delivered 16-family residential landmark built on honest Red Andura masonry.",
-      "location": "Rautwadi, Jatharpeth Road, Akola, Maharashtra",
+      "location": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
       "address": "Plot 14, Rautwadi, Off Jatharpeth Road, Akola, Maharashtra 444005",
       "plotArea": "4,600 sq.ft.",
       "roadWidth": "9 m wide road",
@@ -269,13 +269,13 @@
           "stage": "Completed",
           "image": {
             "slotId": "PROJ-A1-UPD-03",
-            "src": null,
+            "src": "/images/projects/anandam-1/handover.webp",
             "realSrc": "/images/projects/anandam-1/handover.webp",
             "sampleSrc": "/images/stock/exteriors/anandam-1-terracotta.webp",
-            "alt": "Anandam-1 warm brick apartment elevation and metal balcony detail",
-            "aspectRatio": "16:10",
-            "recommendedSize": "1200x750",
-            "isStandIn": true,
+            "alt": "Anandam-1 completed handover exterior elevation with red brick facade bands and rooftop solar",
+            "aspectRatio": "4:3",
+            "recommendedSize": "1024x768",
+            "isStandIn": false,
             "placeholderLabel": "Anandam-1 completed handover facade and landscaped entry photo"
           }
         },
@@ -333,26 +333,26 @@
     "price": "All 16 Units Sold — Resale / Reference on Request",
     "heroImage": {
       "slotId": "PROJ-A1-HERO",
-      "src": null,
+      "src": "/images/projects/anandam-1/exterior.webp",
       "realSrc": "/images/projects/anandam-1/exterior.webp",
       "sampleSrc": "/images/stock/exteriors/anandam-1-exterior.webp",
-      "alt": "Sample photo: completed multi-storey brick and cream residential apartment building",
-      "aspectRatio": "16:10",
-      "recommendedSize": "1600x1000",
-      "isStandIn": true,
+      "alt": "Anandam-1 completed residential apartment building front elevation in Rautwadi, Akola",
+      "aspectRatio": "5:4",
+      "recommendedSize": "1024x819",
+      "isStandIn": false,
       "placeholderLabel": "Anandam-1 completed residential apartment building exterior in Akola"
     },
     "gallery": [
       {
         "slotId": "GAL-DEL-01",
-        "src": null,
+        "src": "/images/gallery/anandam-1-facade.webp",
         "realSrc": "/images/gallery/anandam-1-facade.webp",
         "sampleSrc": "/images/stock/exteriors/anandam-1-terracotta.webp",
-        "alt": "Sample photo: warm brick apartment facade with metal balcony railings",
-        "aspectRatio": "3:4",
-        "recommendedSize": "900x1200",
-        "isStandIn": true,
-        "caption": "Anandam-1 — Completed residential facade reference in Akola"
+        "alt": "Anandam-1 angled facade view showing red brick exterior bands, side elevation, and rooftop solar array",
+        "aspectRatio": "4:3",
+        "recommendedSize": "1024x768",
+        "isStandIn": false,
+        "caption": "Anandam-1 — Completed residential facade & side elevation in Akola"
       },
       {
         "slotId": "GAL-DEL-02",
@@ -563,13 +563,13 @@
         "stage": "Completed",
         "image": {
           "slotId": "PROJ-A1-UPD-03",
-          "src": null,
+          "src": "/images/projects/anandam-1/handover.webp",
           "realSrc": "/images/projects/anandam-1/handover.webp",
           "sampleSrc": "/images/stock/exteriors/anandam-1-terracotta.webp",
-          "alt": "Anandam-1 completed residential apartment facade and terracotta exterior bands",
-          "aspectRatio": "16:10",
-          "recommendedSize": "1200x750",
-          "isStandIn": true,
+          "alt": "Anandam-1 completed handover exterior elevation with red brick facade bands and rooftop solar",
+          "aspectRatio": "4:3",
+          "recommendedSize": "1024x768",
+          "isStandIn": false,
           "placeholderLabel": "Anandam-1 completed handover facade and landscaped entry photo"
         }
       },
@@ -637,7 +637,7 @@
     "slug": "anandam-2",
     "name": "Anandam-2",
     "status": "ongoing",
-    "tagline": "First in Akola with 10 kW common solar & 3–4 kW solar provision for individual flats**.",
+    "tagline": "First in Akola with 10 kW common solar & 3–4 kW solar provision for individual flats.",
     "location": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
     "address": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
     "locality": "Nityanand Nagar, Akola",
@@ -646,17 +646,17 @@
     "orientation": "North-East Vastu Compliant • 9 m Wide Road Frontage",
     "type": "Ongoing Premium 2BHK & 3BHK Residences",
     "categoryType": "2BHK & 3BHK Residences",
-    "shortHighlight": "Ongoing residential development on a 9 m wide road — first in Akola with 10 kW solar for common areas and 3–4 kW for individual flats**. Vastu-compliant 2BHK (770 & 775 sq.ft.) and 3BHK (1,240 sq.ft.) homes.",
+    "shortHighlight": "Ongoing residential development on a 9 m wide road. Vastu-compliant 2BHK (770 & 775 sq.ft.) and 3BHK (1,240 sq.ft.) homes.",
     "overviewStory": [
       "Positioned along a 9-meter wide road at Gorakshan Road in Nityanand Nagar, Akola, Anandam-2 is conceived as a calm, energy-wise residential address by Bricksplay Developers — built around the guiding promise: We value your dreams.",
-      "Setting a new benchmark as the first residential development in Akola to provide 10 kW solar power for common areas alongside 3–4 kW solar provisions for individual flats**, Anandam-2 pairs lower long-term utility costs with Vastu-compliant floor plates, abundant daylight, and natural cross-ventilation.",
+      "Setting a new benchmark as the first residential development in Akola to provide 10 kW solar power for common areas alongside 3–4 kW solar provisions for individual flats, Anandam-2 pairs lower long-term utility costs with Vastu-compliant floor plates, abundant daylight, and natural cross-ventilation.",
       "With architectural planning by Cape Design Studio, structural design by Pooja Consultants (Sadhwani), and legal advisory by Adv. Vinay Yavalkar, each 2BHK and 3BHK residence is meticulously laid out with dedicated dining bays, puja alcoves, wash-up utility areas, and lasting 1st-class Red Andura brick masonry."
     ],
     "identity": {
       "slug": "anandam-2",
       "name": "Anandam-2",
       "status": "ongoing",
-      "tagline": "First in Akola with 10 kW common solar & 3–4 kW solar provision for individual flats**.",
+      "tagline": "First in Akola with 10 kW common solar & 3–4 kW solar provision for individual flats.",
       "location": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
       "address": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
       "plotArea": "To be confirmed by builder",
@@ -674,7 +674,7 @@
         "car": 15,
         "twoWheeler": 30
       },
-      "terraceFeatures": "Terrace Hall with Kitchenette for parties/celebrations & attached Toilet; 10 kW Common Solar Array",
+      "terraceFeatures": "Terrace Hall with Kitchenette for parties/celebrations & attached Toilet",
       "towers": 1,
       "_builderNote": "Stilt + 5 floors and 15 flats total (10 x 2BHK, 5 x 3BHK) are inferred from brochure render & typical floor plate (3 flats/floor) — to be confirmed by builder."
     },
@@ -942,13 +942,13 @@
     "timeline": {
       "launchDate": "January 2026",
       "startDate": "February 2026",
-      "possessionDate": "Possession: to be announced",
-      "progressPercent": 35,
+      "possessionDate": "Possession: Final finishing stage",
+      "progressPercent": 90,
       "updates": [
         {
           "id": "anandam-2-stage-1",
-          "date": "Feb 2026",
-          "month": "Stage 01 • Feb 2026",
+          "date": "Sep 2026",
+          "month": "Stage 01 • Sep 2026",
           "title": "Excavation & Foundation Completed",
           "summary": "Plot demarcation, hard-strata excavation, PCC bed, heavy footing reinforcement, and plinth beam concrete work completed on the 9 m wide Gorakshan Road frontage.",
           "stage": "Completed",
@@ -958,6 +958,7 @@
             "realSrc": "/images/projects/anandam-2/update-01.webp",
             "sampleSrc": "/images/stock/construction/excavation-foundation.webp",
             "alt": "Sample construction photo: excavation and RCC column foundation work",
+            "caption": "Excavation and foundation work on site (sample stage reference)",
             "aspectRatio": "16:10",
             "recommendedSize": "1200x750",
             "isStandIn": true,
@@ -966,60 +967,71 @@
         },
         {
           "id": "anandam-2-stage-2",
-          "date": "Apr 2026 • Current",
-          "month": "Stage 02 • Apr 2026",
-          "title": "RCC Frame Superstructure & Stilt Columns Underway",
-          "summary": "Stilt parking podium columns, lift-well RCC pardi walls, and typical residential floor slab formwork advancing under structural inspection by Pooja Consultants.",
-          "stage": "In Progress",
+          "date": "Completed",
+          "month": "Stage 02 • Completed",
+          "title": "RCC Frame & Brickwork Completed",
+          "summary": "RCC frame up to the terrace and 1st-class red Andura brickwork completed on all floors.",
+          "stage": "Completed",
           "image": {
             "slotId": "PROJ-A2-UPD-02",
             "src": null,
             "realSrc": "/images/projects/anandam-2/update-02.webp",
             "sampleSrc": "/images/stock/construction/rcc-frame-columns.webp",
             "alt": "Sample construction photo: RCC column framing and formwork slab work",
+            "caption": "RCC frame superstructure and brickwork completed (sample stage reference)",
             "aspectRatio": "16:10",
             "recommendedSize": "1200x750",
             "isStandIn": true,
-            "placeholderLabel": "Anandam-2 RCC frame, stilt columns, and slab casting progress photo"
+            "placeholderLabel": "Anandam-2 RCC frame, stilt columns, and brickwork completion photo"
           }
         },
         {
           "id": "anandam-2-stage-3",
-          "date": "Est. Jul 2026",
-          "month": "Stage 03 • Upcoming",
-          "title": "1st-Class Red Andura Brickwork Stage",
-          "summary": "Scheduled external walls and Vastu-compliant partition masonry in 1st-class Red Andura bricks across residential floors along with concealed conduit chasing.",
-          "stage": "Brickwork",
+          "date": "Completed",
+          "month": "Stage 03 • Completed",
+          "title": "Plastering, Flooring & Plumbing Completed",
+          "summary": "Internal and external plaster, vitrified flooring and plumbing completed.",
+          "stage": "Completed",
           "image": {
             "slotId": "PROJ-A2-UPD-03",
             "src": null,
             "realSrc": "/images/projects/anandam-2/update-03.webp",
             "sampleSrc": "/images/stock/construction/brickwork-masonry.webp",
             "alt": "Sample construction photo: Red clay brick wall masonry craft",
+            "caption": "Plastering, flooring, and plumbing stage (sample stage reference)",
             "aspectRatio": "16:10",
             "recommendedSize": "1200x750",
             "isStandIn": true,
-            "placeholderLabel": "Anandam-2 upcoming Red Andura brickwork stage preview"
+            "placeholderLabel": "Anandam-2 plastering, flooring, and plumbing stage photo"
           }
         },
         {
           "id": "anandam-2-stage-4",
-          "date": "Est. Oct 2026",
-          "month": "Stage 04 • Scheduled",
-          "title": "Internal & External Kanahan Sand Plastering Stage",
-          "summary": "Planned internal sand-cement wall plastering and double-coat external plaster in Kanahan sand prior to sliding windows, granite frames, and rooftop solar setup.",
-          "stage": "Plastering",
+          "date": "Dec 2026 • Current",
+          "month": "Stage 04 • Dec 2026",
+          "title": "Electrical Fittings, Furniture & Painting",
+          "summary": "Switches, light and fan fittings, furniture and final painting are underway.",
+          "stage": "In Progress",
           "image": {
             "slotId": "PROJ-A2-UPD-04",
             "src": null,
             "realSrc": "/images/projects/anandam-2/update-04.webp",
             "sampleSrc": "/images/stock/construction/plastering-trowel.webp",
-            "alt": "Sample construction photo: cement plastering trowel application on brickwork",
+            "alt": "Sample construction photo: interior finishing and wall surface preparation",
+            "caption": "Electrical fittings, furniture, and painting in progress (sample stage reference)",
             "aspectRatio": "16:10",
             "recommendedSize": "1200x750",
             "isStandIn": true,
-            "placeholderLabel": "Anandam-2 scheduled internal and external plastering stage preview"
+            "placeholderLabel": "Anandam-2 electrical fittings, furniture, and painting finishing photo"
           }
+        },
+        {
+          "id": "anandam-2-stage-5",
+          "date": "Upcoming",
+          "month": "Stage 05 • Upcoming",
+          "title": "Final Cleaning & Handover Preparation",
+          "summary": "Deep cleaning, final quality checks and snag clearance before handover.",
+          "stage": "Upcoming"
         }
       ]
     },
@@ -1027,8 +1039,7 @@
       "reraNumber": "",
       "approvals": [
         "9 m Wide Road Frontage (Gorakshan Road)",
-        "Vastu-Compliant Typical Floor Plate Design",
-        "10 kW Common + 3–4 kW Flat Solar Integration**"
+        "Vastu-Compliant Typical Floor Plate Design"
       ],
       "architect": "Cape Design Studio — Devsar Heights, Ramnagar, Akola",
       "structuralDesigner": "Pooja Consultants (Sadhwani) — Near Railway Station, Akola",
@@ -1366,7 +1377,7 @@
       {
         "category": "Key features",
         "items": [
-          "Solar Energy: First in Akola — 10 kW solar for common areas & 3–4 kW solar provision for individual flats (conditions apply**)",
+          "Solar Energy: First in Akola — 10 kW solar for common areas & 3–4 kW solar provision for individual flats (conditions apply)",
           "Parking: Common car parking for each flat & common 2W parking with aesthetic name plates",
           "AC Copper Piping: Copper pipe fitting for Hall & 2 Bedrooms in 3BHK, and 1 Bedroom in 2BHK",
           "Security: Common Area CCTV Provision",
@@ -1377,8 +1388,6 @@
       }
     ],
     "amenities": [
-      "10 kW Solar for Common Areas (First in Akola)",
-      "3–4 kW Solar Provision for Individual Flats**",
       "Terrace Celebration Hall with Kitchenette & Toilet",
       "Common Car Parking for Each Flat & 2W Parking",
       "Reputed Brand Elevator with Power Backup",
@@ -1476,8 +1485,8 @@
       "commonAreaKw": 10,
       "flatKwMin": 3,
       "flatKwMax": 4,
-      "headline": "First in Akola: 10 kW Common Solar + 3–4 kW Per Flat**",
-      "note": "Conditions apply**. Calculations use an indicative Akola solar yield of ~125 kWh/kW/month and typical MSEDCL residential slab tariffs. Common-area 10 kW generation offsets elevator, lobby lighting, borewell pump, and parking energy costs.",
+      "headline": "First in Akola: 10 kW Common Solar + 3–4 kW Per Flat",
+      "note": "Conditions apply. Calculations use an indicative Akola solar yield of ~125 kWh/kW/month and typical MSEDCL residential slab tariffs. Common-area 10 kW generation offsets elevator, lobby lighting, borewell pump, and parking energy costs.",
       "defaultMonthlyBillInr": 4500
     },
     "brochure": {
@@ -1492,9 +1501,9 @@
       "structuralDesigner": "Pooja Consultants (Sadhwani) — Near Railway Station, Akola",
       "legalAdvisor": "Adv. Vinay Yavalkar"
     },
-    "possessionDate": "Possession: to be announced",
+    "possessionDate": "Possession: Final finishing stage",
     "reraNumber": "",
-    "progressPercent": 35,
+    "progressPercent": 90,
     "factChips": [
       "Stilt + 5 floors",
       "15 flats",
@@ -1504,8 +1513,8 @@
     "updates": [
       {
         "id": "anandam-2-stage-1",
-        "date": "Feb 2026",
-        "month": "Stage 01 • Feb 2026",
+        "date": "Sep 2026",
+        "month": "Stage 01 • Sep 2026",
         "title": "Excavation & Foundation Completed",
         "summary": "Plot demarcation, hard-strata excavation, PCC bed, heavy footing reinforcement, and plinth beam concrete work completed on the 9 m wide Gorakshan Road frontage.",
         "stage": "Completed",
@@ -1515,6 +1524,7 @@
           "realSrc": "/images/projects/anandam-2/update-01.webp",
           "sampleSrc": "/images/stock/construction/excavation-foundation.webp",
           "alt": "Sample construction photo: excavation and RCC column foundation work",
+          "caption": "Excavation and foundation work on site (sample stage reference)",
           "aspectRatio": "16:10",
           "recommendedSize": "1200x750",
           "isStandIn": true,
@@ -1523,60 +1533,71 @@
       },
       {
         "id": "anandam-2-stage-2",
-        "date": "Apr 2026 • Current",
-        "month": "Stage 02 • Apr 2026",
-        "title": "RCC Frame Superstructure & Stilt Columns Underway",
-        "summary": "Stilt parking podium columns, lift-well RCC pardi walls, and typical residential floor slab formwork advancing under structural inspection by Pooja Consultants.",
-        "stage": "In Progress",
+        "date": "Completed",
+        "month": "Stage 02 • Completed",
+        "title": "RCC Frame & Brickwork Completed",
+        "summary": "RCC frame up to the terrace and 1st-class red Andura brickwork completed on all floors.",
+        "stage": "Completed",
         "image": {
           "slotId": "PROJ-A2-UPD-02",
           "src": null,
           "realSrc": "/images/projects/anandam-2/update-02.webp",
           "sampleSrc": "/images/stock/construction/rcc-frame-columns.webp",
           "alt": "Sample construction photo: RCC column framing and formwork slab work",
+          "caption": "RCC frame superstructure and brickwork completed (sample stage reference)",
           "aspectRatio": "16:10",
           "recommendedSize": "1200x750",
           "isStandIn": true,
-          "placeholderLabel": "Anandam-2 RCC frame, stilt columns, and slab casting progress photo"
+          "placeholderLabel": "Anandam-2 RCC frame, stilt columns, and brickwork completion photo"
         }
       },
       {
         "id": "anandam-2-stage-3",
-        "date": "Est. Jul 2026",
-        "month": "Stage 03 • Upcoming",
-        "title": "1st-Class Red Andura Brickwork Stage",
-        "summary": "Scheduled external walls and Vastu-compliant partition masonry in 1st-class Red Andura bricks across residential floors along with concealed conduit chasing.",
-        "stage": "Brickwork",
+        "date": "Completed",
+        "month": "Stage 03 • Completed",
+        "title": "Plastering, Flooring & Plumbing Completed",
+        "summary": "Internal and external plaster, vitrified flooring and plumbing completed.",
+        "stage": "Completed",
         "image": {
           "slotId": "PROJ-A2-UPD-03",
           "src": null,
           "realSrc": "/images/projects/anandam-2/update-03.webp",
           "sampleSrc": "/images/stock/construction/brickwork-masonry.webp",
           "alt": "Sample construction photo: Red clay brick wall masonry craft",
+          "caption": "Plastering, flooring, and plumbing stage (sample stage reference)",
           "aspectRatio": "16:10",
           "recommendedSize": "1200x750",
           "isStandIn": true,
-          "placeholderLabel": "Anandam-2 upcoming Red Andura brickwork stage preview"
+          "placeholderLabel": "Anandam-2 plastering, flooring, and plumbing stage photo"
         }
       },
       {
         "id": "anandam-2-stage-4",
-        "date": "Est. Oct 2026",
-        "month": "Stage 04 • Scheduled",
-        "title": "Internal & External Kanahan Sand Plastering Stage",
-        "summary": "Planned internal sand-cement wall plastering and double-coat external plaster in Kanahan sand prior to sliding windows, granite frames, and rooftop solar setup.",
-        "stage": "Plastering",
+        "date": "Dec 2026 • Current",
+        "month": "Stage 04 • Dec 2026",
+        "title": "Electrical Fittings, Furniture & Painting",
+        "summary": "Switches, light and fan fittings, furniture and final painting are underway.",
+        "stage": "In Progress",
         "image": {
           "slotId": "PROJ-A2-UPD-04",
           "src": null,
           "realSrc": "/images/projects/anandam-2/update-04.webp",
           "sampleSrc": "/images/stock/construction/plastering-trowel.webp",
-          "alt": "Sample construction photo: cement plastering trowel application on brickwork",
+          "alt": "Sample construction photo: interior finishing and wall surface preparation",
+          "caption": "Electrical fittings, furniture, and painting in progress (sample stage reference)",
           "aspectRatio": "16:10",
           "recommendedSize": "1200x750",
           "isStandIn": true,
-          "placeholderLabel": "Anandam-2 scheduled internal and external plastering stage preview"
+          "placeholderLabel": "Anandam-2 electrical fittings, furniture, and painting finishing photo"
         }
+      },
+      {
+        "id": "anandam-2-stage-5",
+        "date": "Upcoming",
+        "month": "Stage 05 • Upcoming",
+        "title": "Final Cleaning & Handover Preparation",
+        "summary": "Deep cleaning, final quality checks and snag clearance before handover.",
+        "stage": "Upcoming"
       }
     ],
     "disclaimer": "Note: This brochure is purely a conceptual presentation and not a legal offering. Pictorial presentation and details of buildings, layout, dimensions, specifications, designs, colour etc. as shown in the brochure are tentative, indicative and subject to amendment, variation and modifications by the company at its sole discretion and without any notice.",
@@ -2767,27 +2788,27 @@
     "slug": "anandam-3",
     "name": "Anandam-3",
     "status": "upcoming",
-    "tagline": "Coming soon — 24-home Vastu-compliant tower planned in Tapadia Nagar.",
-    "location": "Tapadia Nagar, Akola, Maharashtra",
-    "address": "Tapadia Nagar Main Road, Akola, Maharashtra 444001",
-    "locality": "Tapadia Nagar, Akola",
+    "tagline": "Coming soon — 24-home Vastu-compliant tower planned in Nityanand Nagar.",
+    "location": "Nityanand Nagar, Akola, Maharashtra",
+    "address": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
+    "locality": "Nityanand Nagar, Akola",
     "roadWidth": "9 m wide road",
     "plotArea": "6,400 sq.ft.",
     "orientation": "North-East Vastu Compliant",
     "type": "Upcoming 2BHK & 3BHK Residences — Coming Soon",
     "categoryType": "2BHK & 3BHK Residences",
-    "shortHighlight": "Coming soon in Tapadia Nagar, Akola — Stilt + 6 floors, 24 planned residences (12 × 2BHK at 780 sq.ft. and 12 × 3BHK at 1,200 sq.ft.) with 2 lifts.",
+    "shortHighlight": "Coming soon in Nityanand Nagar, Akola — Stilt + 6 floors, 24 planned residences (12 × 2BHK at 780 sq.ft. and 12 × 3BHK at 1,200 sq.ft.) with 2 lifts.",
     "overviewStory": [
-      "Located in the well-connected residential neighborhood of Tapadia Nagar, Akola, Anandam-3 is Bricksplay Developers' upcoming 24-home residential tower planned around Vastu-compliant spatial geometry and natural cross-ventilation.",
+      "Located in the well-connected residential neighborhood of Nityanand Nagar, Akola, Anandam-3 is Bricksplay Developers' upcoming 24-home residential tower planned around Vastu-compliant spatial geometry and natural cross-ventilation.",
       "Designed across Stilt + 6 floors with 2 automated elevators and 1st-class Red Andura brick masonry, Anandam-3 is currently launching soon — book an office consultation or request updates ahead of launch."
     ],
     "identity": {
       "slug": "anandam-3",
       "name": "Anandam-3",
       "status": "upcoming",
-      "tagline": "Coming soon — 24-home Vastu-compliant tower planned in Tapadia Nagar.",
-      "location": "Tapadia Nagar, Akola, Maharashtra",
-      "address": "Tapadia Nagar Main Road, Akola, Maharashtra 444001",
+      "tagline": "Coming soon — 24-home Vastu-compliant tower planned in Nityanand Nagar.",
+      "location": "Nityanand Nagar, Akola, Maharashtra",
+      "address": "Nityanand Nagar Main Road, Akola, Maharashtra 444001",
       "plotArea": "6,400 sq.ft.",
       "roadWidth": "9 m wide road",
       "orientation": "North-East Vastu Compliant"
@@ -3105,6 +3126,7 @@
             "realSrc": "/images/projects/anandam-3/update-01.webp",
             "sampleSrc": "/images/stock/office/architectural-drawings.webp",
             "alt": "Sample photo: architectural blueprint plans and elevation study sheets",
+            "caption": "Anandam-3 typical 2BHK & 3BHK floor-plate design study",
             "aspectRatio": "16:10",
             "recommendedSize": "1200x750",
             "isStandIn": true,
@@ -3124,6 +3146,7 @@
             "realSrc": "/images/projects/anandam-3/update-02.webp",
             "sampleSrc": "/images/stock/office/plans-hardhat-keys.webp",
             "alt": "Sample photo: sanctioned drawings, safety helmet, and handover readiness",
+            "caption": "Sanctions review and site bhoomi pujan preparation",
             "aspectRatio": "16:10",
             "recommendedSize": "1200x750",
             "isStandIn": true,
@@ -3153,7 +3176,7 @@
       "aspectRatio": "16:10",
       "recommendedSize": "1600x1000",
       "isStandIn": true,
-      "placeholderLabel": "Anandam-3 upcoming residential architectural elevation in Tapadia Nagar, Akola"
+      "placeholderLabel": "Anandam-3 upcoming residential architectural elevation in Nityanand Nagar, Akola"
     },
     "gallery": [
       {
@@ -3318,7 +3341,7 @@
     ],
     "nearbyLandmarks": [
       {
-        "name": "Tapadia Nagar Main Market",
+        "name": "Nityanand Nagar Main Road",
         "category": "Shopping",
         "distance": "0.3 km"
       },
@@ -3339,12 +3362,12 @@
       }
     ],
     "locationDetails": {
-      "address": "Tapadia Nagar Main Road, Akola, Maharashtra 444001",
-      "mapQuery": "Tapadia Nagar, Akola, Maharashtra",
-      "mapEmbedUrl": "https://maps.google.com/maps?q=Tapadia%20Nagar,%20Akola,%20Maharashtra&t=&z=15&ie=UTF8&iwloc=&output=embed",
+      "address": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
+      "mapQuery": "Nityanand Nagar, Akola, Maharashtra",
+      "mapEmbedUrl": "https://maps.google.com/maps?q=Nityanand%20Nagar,%20Akola,%20Maharashtra&t=&z=15&ie=UTF8&iwloc=&output=embed",
       "landmarks": [
         {
-          "name": "Tapadia Nagar Main Market",
+          "name": "Nityanand Nagar Main road",
           "category": "Shopping",
           "distance": "0.3 km"
         },
@@ -3445,27 +3468,27 @@
     "slug": "anandam-4",
     "name": "Anandam-4",
     "status": "upcoming",
-    "tagline": "Planned — boutique 15-residence address in Civil Lines, Akola.",
-    "location": "Civil Lines, Akola, Maharashtra",
-    "address": "Civil Lines, Akola, Maharashtra 444001",
-    "locality": "Civil Lines, Akola",
+    "tagline": "Planned — boutique 15-residence address in  Nityanand Nagar, Akola.",
+    "location": "Nityanand Nagar, Akola, Maharashtra",
+    "address": "Nityanand Nagar, Akola, Maharashtra 444001",
+    "locality": "Nityanand Nagar, Akola",
     "roadWidth": "9 m wide road",
     "plotArea": "4,900 sq.ft. (Indicative)",
     "orientation": "North-East Vastu Planned",
     "type": "Upcoming Residences — Planned",
     "categoryType": "Residential Apartments",
-    "shortHighlight": "Planned boutique residential community (Stilt + 5 floors, 15 flats: 10 × 2BHK & 5 × 3BHK, 1 lift) in Civil Lines, Akola.",
+    "shortHighlight": "Planned boutique residential community (Stilt + 5 floors, 15 flats: 10 × 2BHK & 5 × 3BHK, 1 lift) in  Nityanand Nagar, Akola.",
     "overviewStory": [
-      "Anandam-4 is Bricksplay Developers' next planned residential address in Civil Lines, Akola — currently in architectural concept and feasibility design (Planned).",
+      "Anandam-4 is Bricksplay Developers' next planned residential address in  Nityanand Nagar, Akola — currently in architectural concept and feasibility design (Planned).",
       "Designed as an intimate 15-family building across Stilt + 5 floors with 3 flats per floor and 1 elevator, Anandam-4 continues our commitment to Vastu clarity, Red Andura brickwork, and solar readiness."
     ],
     "identity": {
       "slug": "anandam-4",
       "name": "Anandam-4",
       "status": "upcoming",
-      "tagline": "Planned — boutique 15-residence address in Civil Lines, Akola.",
-      "location": "Civil Lines, Akola, Maharashtra",
-      "address": "Civil Lines, Akola, Maharashtra 444001",
+      "tagline": "Planned — boutique 15-residence address in Gorakshan Road Akola.",
+      "location": "Nityanand Nagar, Akola, Maharashtra",
+      "address": "Nityanand Nagar, Akola, Maharashtra 444001",
       "plotArea": "4,900 sq.ft. (Indicative)",
       "roadWidth": "9 m wide road",
       "orientation": "North-East Vastu Planned"
@@ -3764,7 +3787,7 @@
       "aspectRatio": "16:10",
       "recommendedSize": "1600x1000",
       "isStandIn": true,
-      "placeholderLabel": "Anandam-4 upcoming residential parcel in Civil Lines, Akola"
+      "placeholderLabel": "Anandam-4 upcoming residential parcel in  Nityanand Nagar, Akola"
     },
     "gallery": [
       {
@@ -3787,7 +3810,7 @@
         "aspectRatio": "16:10",
         "recommendedSize": "1200x750",
         "isStandIn": true,
-        "caption": "Anandam-4 — Planned Civil Lines parcel study"
+        "caption": "Anandam-4 — Planned  Nityanand Nagar parcel study"
       }
     ],
     "units": [
@@ -3892,8 +3915,8 @@
       }
     ],
     "locationDetails": {
-      "address": "Civil Lines, Akola, Maharashtra 444001",
-      "mapQuery": "Civil Lines, Akola, Maharashtra",
+      "address": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
+      "mapQuery": "Gorakshan Road, Nityanand Nagar, Akola, Maharashtra",
       "mapEmbedUrl": "https://maps.google.com/maps?q=Civil%20Lines,%20Akola,%20Maharashtra&t=&z=15&ie=UTF8&iwloc=&output=embed",
       "landmarks": [
         {
