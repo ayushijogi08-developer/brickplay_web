@@ -106,11 +106,11 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
     <section
       id="contact-band"
       aria-label="Plan Your Visit"
-      className="flex min-h-[100svh] flex-col justify-center bg-[#282321] text-[#F6EFE6] py-20 md:py-24"
+      className="flex flex-col justify-center bg-[#282321] pb-[100px] pt-12 text-[#F6EFE6] md:py-20 lg:min-h-[100svh] lg:py-24"
     >
-      <div className="site-container grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="site-container grid grid-cols-1 gap-6 md:gap-10 lg:grid-cols-12 lg:gap-16">
         {/* Left Details */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="space-y-3 md:space-y-5 lg:col-span-5 lg:space-y-6">
           <SplitHeading
             as="h2"
             mode="words"
@@ -118,12 +118,12 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
             className="type-h1 text-[#F6EFE6]"
           />
           <FadeUpText delay={0.1}>
-            <p className="type-body text-[#F6EFE6]/85">
+            <p className="text-sm leading-relaxed text-[#F6EFE6]/85 md:text-base">
               {t.forms.planVisitSubcopy}
             </p>
           </FadeUpText>
 
-          <div className="space-y-4 border-t border-[#DFB791]/18 pt-6 text-sm">
+          <div className="space-y-3 border-t border-[#DFB791]/18 pt-4 text-sm lg:pt-6">
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#DFB791]" aria-hidden="true" />
               <p className="text-[#F6EFE6]/88">
@@ -132,12 +132,12 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
             </div>
           </div>
 
-          <div className="pt-2">
+          <div className="pt-0 lg:pt-2">
             <a
               href={directWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/40 px-4 py-2.5 text-xs font-semibold text-[#DFB791] transition-colors hover:bg-[#DFB791] hover:text-[#1F1C1B]"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[4px] border border-[#DFB791]/40 px-4 py-2.5 text-xs font-semibold text-[#DFB791] transition-colors hover:bg-[#DFB791] hover:text-[#1F1C1B] sm:w-auto"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>{t.forms.chatWhatsapp}</span>
@@ -146,10 +146,10 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
         </div>
 
         {/* Right Form — Validation + API + WhatsApp with Pop-Up Fallback */}
-        <div className="lg:col-span-7 rounded-[6px] border border-[#DFB791]/22 bg-[#1F1C1B] p-6 sm:p-8">
+        <div className="lg:col-span-7 rounded-[6px] border border-[#DFB791]/22 bg-[#1F1C1B] p-4 sm:p-6 lg:p-8">
           {!submitted ? (
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} noValidate className="space-y-3.5 sm:space-y-5">
+              <div className="grid grid-cols-1 gap-3.5 min-[400px]:grid-cols-2 sm:gap-5">
                 <div className="space-y-1.5">
                   <label
                     htmlFor="visit-name"
@@ -165,7 +165,7 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t.forms.namePlaceholder}
-                    className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#2A2625] px-3.5 py-2.5 text-sm text-[#F6EFE6] placeholder:text-[#F6EFE6]/45 focus:border-[#DFB791] focus:outline-none"
+                    className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#2A2625] px-3.5 py-2.5 text-base text-[#F6EFE6] sm:text-sm placeholder:text-[#F6EFE6]/45 focus:border-[#DFB791] focus:outline-none"
                   />
                 </div>
 
@@ -184,7 +184,7 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder={t.forms.phonePlaceholder}
-                    className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#2A2625] px-3.5 py-2.5 text-sm text-[#F6EFE6] placeholder:text-[#F6EFE6]/45 focus:border-[#DFB791] focus:outline-none"
+                    className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#2A2625] px-3.5 py-2.5 text-base text-[#F6EFE6] sm:text-sm placeholder:text-[#F6EFE6]/45 focus:border-[#DFB791] focus:outline-none"
                   />
                 </div>
               </div>
@@ -200,7 +200,7 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
                   id="visit-project"
                   value={selectedProject}
                   onChange={(e) => setSelectedProject(e.target.value)}
-                  className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#2A2625] px-3.5 py-2.5 text-sm text-[#F6EFE6] focus:border-[#DFB791] focus:outline-none"
+                  className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#2A2625] px-3.5 py-2.5 text-base text-[#F6EFE6] sm:text-sm focus:border-[#DFB791] focus:outline-none"
                 >
                   {projects.map((p) => (
                     <option key={p.slug} value={p.name}>
@@ -220,12 +220,12 @@ export function ContactBandSection({ projects }: { projects: Project[] }) {
                 </label>
                 <textarea
                   id="visit-message"
-                  rows={3}
+                  rows={2}
                   suppressHydrationWarning
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.forms.messagePlaceholder}
-                  className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#2A2625] px-3.5 py-2.5 text-sm text-[#F6EFE6] placeholder:text-[#F6EFE6]/45 focus:border-[#DFB791] focus:outline-none"
+                  className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#2A2625] px-3.5 py-2.5 text-base text-[#F6EFE6] sm:text-sm placeholder:text-[#F6EFE6]/45 focus:border-[#DFB791] focus:outline-none"
                 />
               </div>
 

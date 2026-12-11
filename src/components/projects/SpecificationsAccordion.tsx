@@ -120,15 +120,15 @@ export function SpecificationsAccordion({
   return (
     <section
       id="specifications"
-      className="surface-light py-8 md:py-10 border-t border-[#424041]/12"
+      className="surface-light py-8 md:py-24 border-t border-[#424041]/12"
     >
-      <div className="site-container space-y-10">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-3 max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#824926]">
+      <div className="site-container space-y-4 md:space-y-10">
+        <div className="flex flex-row items-end justify-between gap-3 sm:gap-4">
+          <div className="min-w-0 max-w-2xl space-y-1 md:space-y-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#824926] sm:text-xs sm:tracking-[0.2em]">
               Materials &amp; Engineering Standards
             </p>
-            <h2 className="type-h2 text-[#1F1C1B]">
+            <h2 className="font-display text-2xl leading-tight text-[#1F1C1B] sm:text-3xl md:text-4xl">
               Technical <span className="text-[#824926]">Specifications</span>
             </h2>
           </div>
@@ -136,13 +136,13 @@ export function SpecificationsAccordion({
           <button
             type="button"
             onClick={toggleAll}
-            className="min-h-[44px] self-start rounded-[4px] border border-[#424041]/25 bg-[#EFE5D8] px-4 py-2 font-mono text-xs font-medium text-[#1F1C1B] transition-colors hover:border-[#824926] hover:text-[#824926]"
+            className="min-h-[36px] shrink-0 whitespace-nowrap rounded-[4px] border border-[#424041]/25 bg-[#EFE5D8] px-2.5 py-1.5 font-mono text-[11px] sm:min-h-[44px] sm:px-4 sm:py-2 sm:text-xs font-medium text-[#1F1C1B] transition-colors hover:border-[#824926] hover:text-[#824926]"
           >
             {allExpanded ? "Collapse All" : "Expand All"}
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
+        <div className="grid grid-cols-1 gap-2 sm:gap-4 lg:grid-cols-2 lg:items-start">
           {groupedSpecs.map((group) => {
             const isOpen = openCategories.includes(group.category);
             const Icon = getGroupIcon(group.category);
@@ -160,17 +160,17 @@ export function SpecificationsAccordion({
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => toggleCategory(group.category)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                  className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left sm:gap-4 sm:px-5 sm:py-4"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-[#1F1C1B] text-[#DFB791]">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+                  <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-[#1F1C1B] text-[#DFB791] sm:h-9 sm:w-9">
+                      <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                     </span>
-                    <div>
-                      <h3 className="type-h4 text-[#1F1C1B]">
+                    <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                      <h3 className="font-sans text-[15px] font-semibold leading-snug text-[#1F1C1B] sm:text-lg">
                         {group.category}
                       </h3>
-                      <p className="font-sans text-[13px] font-medium text-[#824926]">
+                      <p className="font-sans text-[11px] font-medium text-[#824926] sm:text-[13px]">
                         {group.items.length} specification
                         {group.items.length === 1 ? "" : "s"}
                       </p>
@@ -183,7 +183,7 @@ export function SpecificationsAccordion({
                       duration: MOTION.duration.fast,
                       ease: MOTION.ease.outExpo,
                     }}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-[#424041]/20 text-[#1F1C1B]"
+                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] border sm:h-8 sm:w-8 border-[#424041]/20 text-[#1F1C1B]"
                   >
                     <ChevronDown className="h-4 w-4" aria-hidden="true" />
                   </motion.span>
@@ -202,15 +202,15 @@ export function SpecificationsAccordion({
                       }}
                       className="overflow-hidden"
                     >
-                      <ul className="space-y-2.5 border-t border-[#424041]/14 bg-[#F6EFE6] px-5 py-4 text-sm text-[#424041]">
+                      <ul className="space-y-1.5 border-t border-[#424041]/14 bg-[#F6EFE6] px-3 py-3 text-[13px] text-[#424041] sm:space-y-2.5 sm:px-5 sm:py-4 sm:text-sm">
                         {group.items.map((item, idx) => (
                           <li
                             key={`${group.category}-${idx}`}
-                            className="flex items-start gap-2.5 leading-relaxed"
+                            className="flex items-start gap-2 leading-snug sm:gap-2.5 sm:leading-relaxed"
                           >
                             <span
                               aria-hidden="true"
-                              className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#A6623A]"
+                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 sm:mt-2 bg-[#A6623A]"
                             />
                             <span>{item}</span>
                           </li>

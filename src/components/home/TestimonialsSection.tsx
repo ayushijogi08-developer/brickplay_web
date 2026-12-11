@@ -59,12 +59,12 @@ export function TestimonialsSection() {
   return (
     <section
       aria-label="Homeowner Testimonials"
-      className="surface-dark flex min-h-[100svh] flex-col justify-center py-20 md:py-24"
+      className="surface-dark flex h-[100svh] flex-col justify-center pb-[88px] pt-20 lg:h-auto lg:min-h-[100svh] lg:py-24"
     >
-      <div className="site-container grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+      <div className="site-container flex min-h-0 flex-1 flex-col gap-4 py-2 sm:gap-6 lg:grid lg:flex-none lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-0">
         {/* Draggable Quote Carousel */}
-        <div data-cursor="Drag" className="lg:col-span-7 space-y-8">
-          <div className="flex items-center justify-between border-b border-[#DFB791]/18 pb-4">
+        <div data-cursor="Drag" className="shrink-0 space-y-3 sm:space-y-5 lg:col-span-7 lg:space-y-8">
+          <div className="flex items-center justify-between border-b border-[#DFB791]/18 pb-3 lg:pb-4">
             <SplitHeading
               as="h2"
               mode="words"
@@ -76,7 +76,7 @@ export function TestimonialsSection() {
                 type="button"
                 onClick={prev}
                 aria-label="Previous testimonial"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#DFB791]/25 text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#DFB791]/25 text-[#F6EFE6] sm:h-11 sm:w-11 transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -84,14 +84,14 @@ export function TestimonialsSection() {
                 type="button"
                 onClick={next}
                 aria-label="Next testimonial"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#DFB791]/25 text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#DFB791]/25 text-[#F6EFE6] sm:h-11 sm:w-11 transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          <div className="overflow-hidden">
+          <div className="min-h-[218px] overflow-hidden sm:min-h-[250px] lg:min-h-0">
             <AnimatePresence mode="wait">
               <motion.blockquote
                 key={current.id}
@@ -109,14 +109,14 @@ export function TestimonialsSection() {
                   duration: MOTION.duration.base,
                   ease: MOTION.ease.outExpo,
                 }}
-                className="cursor-grab active:cursor-grabbing space-y-6 select-none"
+                className="cursor-grab select-none space-y-4 active:cursor-grabbing sm:space-y-6"
               >
-                <p className="font-display text-2xl leading-snug text-[#F6EFE6] sm:text-3xl md:text-4xl">
+                <p className="font-display text-[19px] leading-snug text-[#F6EFE6] min-[400px]:text-xl sm:text-3xl md:text-4xl">
                   &ldquo;{current.quote}&rdquo;
                 </p>
-                <footer className="flex items-center gap-4 pt-2">
+                <footer className="flex items-center gap-3 pt-1 sm:gap-4 sm:pt-2">
                   <div
-                    className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-[#DFB791]/40 bg-gradient-to-br from-[#342F2D] via-[#262220] to-[#1A1716] font-display text-lg font-semibold tracking-wider text-[#DFB791] shadow-inner"
+                    className="relative flex h-12 w-12 shrink-0 sm:h-16 sm:w-16 items-center justify-center overflow-hidden rounded-[6px] border border-[#DFB791]/40 bg-gradient-to-br from-[#342F2D] via-[#262220] to-[#1A1716] font-display text-lg font-semibold tracking-wider text-[#DFB791] shadow-inner"
                     style={{
                       backgroundImage:
                         "radial-gradient(circle at 20% 20%, rgba(223,183,145,0.16), transparent 60%), repeating-linear-gradient(45deg, rgba(223,183,145,0.06) 0 1px, transparent 1px 10px)",
@@ -129,10 +129,10 @@ export function TestimonialsSection() {
                     <span className="relative z-10">{current.initials}</span>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-base font-semibold text-[#DFB791]">
+                    <p className="text-sm font-semibold text-[#DFB791] sm:text-base">
                       {current.author}
                     </p>
-                    <p className="text-[13px] text-[#F6EFE6]/82">
+                    <p className="text-xs text-[#F6EFE6]/82 sm:text-[13px]">
                       {current.residence}
                     </p>
                   </div>
@@ -141,14 +141,14 @@ export function TestimonialsSection() {
             </AnimatePresence>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="-mt-1 flex items-center gap-1">
             {TESTIMONIALS.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setIndex(idx)}
                 aria-label={`Show testimonial ${idx + 1}`}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[4px]"
+                className="inline-flex min-h-[40px] min-w-[44px] items-center justify-center rounded-[4px]"
               >
                 <span
                   aria-hidden="true"
@@ -163,11 +163,11 @@ export function TestimonialsSection() {
         </div>
 
         {/* Official Specifications Document Card */}
-        <div className="lg:col-span-5">
+        <div className="min-h-[120px] flex-1 lg:col-span-5 lg:flex-none">
           <Link
             href="/projects/anandam-2#enquire-and-brochure"
             data-cursor="View"
-            className="brick-chamfer group relative block aspect-[4/3] w-full overflow-hidden border border-[#DFB791]/25 bg-[#2A2625] transition-colors hover:border-[#DFB791]/60"
+            className="brick-chamfer group relative block h-full w-full overflow-hidden lg:aspect-[4/3] lg:h-auto border border-[#DFB791]/25 bg-[#2A2625] transition-colors hover:border-[#DFB791]/60"
           >
             <MediaFrame
               slotId="PROJ-A2-SPECS"

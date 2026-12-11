@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/shared/PageHero";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
@@ -20,22 +21,19 @@ export default function DisclosuresPage() {
 
   return (
     <>
-      <section className="surface-dark brick-grid-subtle pt-28 pb-12 md:pt-32 md:pb-14">
-        <div className="site-container space-y-5">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#DFB791]">
-            Statutory Registry — Maharashtra
-          </p>
-          <h1 className="type-display max-w-4xl text-[#F6EFE6]">
-            MahaRERA &amp; Legal Disclosures
-          </h1>
-          <p className="type-body text-[#F6EFE6]/78">
+      <PageHero
+        crumb="Disclosures"
+        eyebrow="Statutory Registry"
+        eyebrowSuffix="Maharashtra"
+        title="MahaRERA &"
+        accent="Legal Disclosures"
+        description={
+          <p>
             Dedicated public fields for MahaRERA registration numbers across all
             Bricksplay Developers projects. No numbers are fabricated.
           </p>
-        </div>
-      </section>
-
-      <div className="brick-strip-divider" aria-hidden="true" />
+        }
+      />
 
       <section className="surface-light py-8 md:py-10">
         <div className="site-container space-y-8 text-[#1F1C1B]">

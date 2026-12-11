@@ -29,20 +29,20 @@ export function LocationSection({
   return (
     <section
       id="location"
-      className="surface-light py-5 md:py-6 border-t border-[#424041]/12"
+      className="surface-light py-8 md:py-24 border-t border-[#424041]/12"
     >
-      <div className="site-container space-y-4 lg:space-y-5">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-1.5 max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#824926]">
+      <div className="site-container space-y-3 sm:space-y-8 lg:space-y-12">
+        <div className="flex flex-row items-end justify-between gap-3 sm:gap-4">
+          <div className="min-w-0 max-w-2xl space-y-1 sm:space-y-1.5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#824926] sm:text-xs sm:tracking-[0.2em]">
               Neighbourhood &amp; Connectivity
             </p>
-            <h2 className="type-h2 text-[#1F1C1B] lg:!text-4xl">
+            <h2 className="font-display text-2xl leading-tight text-[#1F1C1B] sm:text-3xl lg:!text-4xl">
               Site <span className="text-[#824926]">Location</span>
             </h2>
-            <p className="flex items-start gap-2 type-small text-[#424041]">
+            <p className="flex items-start gap-1.5 text-[12px] leading-snug text-[#424041] sm:gap-2 sm:text-sm">
               <MapPin
-                className="mt-1 h-4 w-4 shrink-0 text-[#824926]"
+                className="mt-0.5 h-3.5 w-3.5 sm:mt-1 sm:h-4 sm:w-4 shrink-0 text-[#824926]"
                 aria-hidden="true"
               />
               <span>
@@ -56,15 +56,16 @@ export function LocationSection({
             href={mapsExternalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 self-start rounded-[4px] border border-[#424041]/25 bg-[#EFE5D8] px-4 py-2.5 text-xs font-semibold text-[#1F1C1B] transition-colors hover:border-[#A6623A] hover:text-[#A6623A]"
+            aria-label="Open in Google Maps"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-[4px] border border-[#424041]/25 bg-[#EFE5D8] px-2.5 py-2 text-xs sm:gap-2 sm:px-4 sm:py-2.5 font-semibold text-[#1F1C1B] transition-colors hover:border-[#A6623A] hover:text-[#A6623A]"
           >
             <Navigation className="h-3.5 w-3.5 text-[#824926]" aria-hidden="true" />
-            <span>Open in Google Maps</span>
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            <span><span className="sm:hidden">Maps</span><span className="hidden sm:inline">Open in Google Maps</span></span>
+            <ExternalLink className="hidden h-3.5 w-3.5 sm:block" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
+        <div className="grid grid-cols-1 gap-3 sm:gap-5 lg:grid-cols-12 lg:items-stretch">
           {/* Map Embed + Neighbourhood Context Image */}
           {(hasMap || hasMapImage) && (
             <div
@@ -81,7 +82,7 @@ export function LocationSection({
                     src={locationDetails.mapEmbedUrl}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    className="pointer-events-none h-[300px] w-full border-0 sm:h-[340px] lg:h-[clamp(340px,calc(100svh-360px),460px)]"
+                    className="pointer-events-none h-[190px] w-full border-0 sm:h-[340px] lg:h-[clamp(340px,calc(100svh-360px),460px)]"
                   />
                 </div>
               )}
@@ -104,34 +105,34 @@ export function LocationSection({
             <div
               className={
                 hasMap || hasMapImage
-                  ? "lg:col-span-5 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-4 space-y-3 self-start"
+                  ? "lg:col-span-5 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-2.5 space-y-2 self-start sm:p-4 sm:space-y-3"
                   : "lg:col-span-12 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-6 space-y-5"
               }
             >
-              <div className="border-b border-[#424041]/14 pb-3">
+              <div className="border-b border-[#424041]/14 pb-2 sm:pb-3">
                 <p className="font-sans font-semibold text-xs text-[#824926]">
                   Nearby Landmarks &amp; Distances
                 </p>
-                <p className="mt-1 text-xs text-[#424041]/85">
+                <p className="mt-1 hidden text-xs text-[#424041]/85 sm:block">
                   Verified Akola neighbourhood access around {projectName}.
                 </p>
               </div>
 
-              <ul className="divide-y divide-[#424041]/12">
+              <ul className="grid grid-cols-2 gap-1.5 sm:block sm:divide-y sm:divide-[#424041]/12">
                 {locationDetails.landmarks.map((landmark, idx) => (
                   <li
                     key={`${landmark.name}-${idx}`}
-                    className="flex items-center justify-between gap-4 py-2 first:pt-0 last:pb-0"
+                    className="flex min-w-0 flex-col gap-0.5 rounded-[4px] bg-[#F6EFE6] px-2 py-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:rounded-none sm:bg-transparent sm:px-0 sm:py-2 sm:first:pt-0 sm:last:pb-0"
                   >
-                    <div className="space-y-0.5">
-                      <p className="text-sm font-medium text-[#1F1C1B]">
+                    <div className="min-w-0 space-y-0.5">
+                      <p className="line-clamp-2 text-[12px] font-medium leading-tight text-[#1F1C1B] sm:text-sm sm:leading-normal">
                         {landmark.name}
                       </p>
-                      <p className="font-sans font-medium text-[13px] text-[#824926]">
+                      <p className="hidden font-sans text-[13px] font-medium text-[#824926] sm:block">
                         {landmark.category}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-[2px] border border-[#424041]/20 bg-[#F6EFE6] px-2.5 py-1 font-mono text-[13px] text-[#1F1C1B]">
+                    <span className="font-mono text-[11px] font-semibold text-[#824926] sm:shrink-0 sm:rounded-[2px] sm:border sm:border-[#424041]/20 sm:bg-[#F6EFE6] sm:px-2.5 sm:py-1 sm:text-[13px] sm:font-normal sm:text-[#1F1C1B]">
                       {landmark.distance}
                     </span>
                   </li>

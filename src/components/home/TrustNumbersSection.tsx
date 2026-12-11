@@ -92,7 +92,7 @@ export function TrustNumbersSection() {
       className="surface-light border-b border-[#424041]/12 py-4 md:py-5"
     >
       <div className="site-container">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#424041]/15">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[#424041]/15">
           {TRUST_STATS.map((stat) => (
             <div
               key={stat.id}
@@ -100,18 +100,18 @@ export function TrustNumbersSection() {
             >
               <div className="space-y-1">
                 <p
-                  className="trust-counter font-display text-3xl font-medium tracking-tight text-[#1F1C1B] md:text-4xl"
+                  className="trust-counter font-display text-2xl font-medium tracking-tight text-[#1F1C1B] sm:text-3xl md:text-4xl"
                   data-target={stat.target}
                   data-suffix={stat.suffix}
                 >
                   {stat.target.toLocaleString("en-IN")}
                   {stat.suffix}
                 </p>
-                <p className="text-[15px] font-semibold text-[#424041]">
+                <p className="text-sm font-semibold leading-snug text-[#424041] sm:text-[15px]">
                   {stat.label}
                 </p>
               </div>
-              <p className="mt-1 font-sans text-[13px] font-medium text-[#824926]">
+              <p className="mt-1 font-sans text-xs font-medium leading-snug text-[#824926] sm:text-[13px]">
                 {stat.sublabel}
               </p>
             </div>

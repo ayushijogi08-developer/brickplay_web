@@ -71,27 +71,27 @@ export function ProjectGallerySection({
   return (
     <section
       id="gallery"
-      className="surface-dark py-8 md:py-10 border-t border-[#DFB791]/12"
+      className="surface-dark py-8 md:py-24 border-t border-[#DFB791]/12"
     >
-      <div className="site-container space-y-10">
+      <div className="site-container space-y-4 md:space-y-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-3 max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#DFB791]">
+          <div className="max-w-2xl space-y-1 md:space-y-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#DFB791] sm:text-xs sm:tracking-[0.2em]">
               Visual Archive &amp; Perspectives
             </p>
-            <h2 className="type-h2 text-[#F6EFE6]">
+            <h2 className="font-display text-2xl leading-tight text-[#F6EFE6] sm:text-3xl md:text-4xl">
               {projectName} <span className="text-[#DFB791]">Gallery</span>
             </h2>
           </div>
           {realItems.length > 0 && (
-            <p className="font-mono text-xs text-[#B98760]">
+            <p className="font-mono text-[11px] text-[#B98760] sm:text-xs">
               Click any photograph to open zoom lightbox
             </p>
           )}
         </div>
 
         {/* Masonry Layout */}
-        <div className="columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
+        <div className="columns-2 gap-2 space-y-2 sm:gap-5 sm:space-y-5 lg:columns-3">
           {resolvedEntries.map(({ item, resolvedSrc }, idx) => {
             const aspectClass =
               item.aspectRatio === "4:3"
@@ -118,7 +118,7 @@ export function ProjectGallerySection({
                       imageClassName="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
-                    <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#1F1C1B]/80 text-[#DFB791] opacity-0 transition-opacity group-hover:opacity-100">
+                    <span className="absolute right-1.5 top-1.5 inline-flex h-6 w-6 sm:right-3 sm:top-3 sm:h-8 sm:w-8 items-center justify-center rounded-[4px] bg-[#1F1C1B]/80 text-[#DFB791] opacity-0 transition-opacity group-hover:opacity-100">
                       <Expand className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </button>
@@ -132,7 +132,7 @@ export function ProjectGallerySection({
                 )}
 
                 {(item.caption || item.placeholderLabel) && (
-                  <figcaption className="border-t border-[#DFB791]/12 px-4 py-3 text-xs leading-relaxed text-[#F6EFE6]/78">
+                  <figcaption className="line-clamp-2 border-t border-[#DFB791]/12 px-2 py-1.5 text-[10px] leading-snug text-[#F6EFE6]/78 sm:line-clamp-none sm:px-4 sm:py-3 sm:text-xs sm:leading-relaxed">
                     {item.caption || item.placeholderLabel}
                   </figcaption>
                 )}

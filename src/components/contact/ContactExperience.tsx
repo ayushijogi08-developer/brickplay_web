@@ -15,6 +15,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import type { Project } from "@/types/project";
+import { PageHero } from "@/components/shared/PageHero";
 import { MediaFrame } from "@/components/shared/MediaFrame";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { getStatusLabel, siteConfig } from "@/lib/projects";
@@ -166,22 +167,24 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
   return (
     <>
       {/* 1. Dark Hero with Large Direct Phone & WhatsApp Actions */}
-      <section className="surface-dark brick-grid-subtle pt-24 pb-10 md:pt-28 md:pb-14">
-        <div className="site-container space-y-10 md:space-y-12">
-          <div className="max-w-3xl space-y-5">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#DFB791]">
-              Booking Desk — Akola, Maharashtra
-            </p>
-            <h1 className="type-display text-[#F6EFE6]">
-              Talk with us directly.
-            </h1>
-            <p className="type-body text-[#F6EFE6]/78">
-              Visit our Jatharpeth Road office, call {siteConfig.contact.person}{" "}
-              for unit availability and floor plans, or schedule a site walk in
-              Akola.
-            </p>
-          </div>
+      <PageHero
+        crumb="Contact"
+        eyebrow="Booking Desk"
+        eyebrowSuffix="Akola, Maharashtra"
+        title="Talk with us"
+        accent="directly."
+        description={
+          <p>
+            Visit our Jatharpeth Road office, call {siteConfig.contact.person}{" "}
+            for unit availability and floor plans, or schedule a site walk in
+            Akola.
+          </p>
+        }
+      />
 
+      {/* Direct action cards (moved out of the hero so every hero is the same size) */}
+      <section className="surface-light pt-8 md:pt-12">
+        <div className="site-container">
           {/* Direct Action Cards — compact, icon-led */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
             <a
@@ -246,8 +249,6 @@ export function ContactExperience({ projects }: { projects: Project[] }) {
           </div>
         </div>
       </section>
-
-      <div className="brick-strip-divider" aria-hidden="true" />
 
       {/* 2. Light — Validated Enquiry Form + Site Visit Date/Time Picker */}
       <section id="enquire" className="surface-light py-10 md:py-14">

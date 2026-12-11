@@ -173,12 +173,12 @@ export function ProjectAtAGlanceStrip({ project }: ProjectAtAGlanceStripProps) {
       ref={sectionRef}
       id="at-a-glance"
       aria-label="Project at a glance"
-      className="surface-light border-b border-[#424041]/14 py-6 md:py-8"
+      className="surface-light border-b border-[#424041]/14 py-7 md:py-20"
     >
-      <div className="site-container space-y-4">
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      <div className="site-container space-y-4 md:space-y-10">
+        <div className="flex flex-col justify-between gap-1 sm:gap-2 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-[13px] uppercase tracking-[0.2em] text-[#824926]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] sm:text-[13px] sm:tracking-[0.2em] text-[#824926]">
               {t.projectFacts.eyebrow}
             </p>
             <h2 className="type-h3 mt-1 text-[#1F1C1B]">
@@ -186,33 +186,33 @@ export function ProjectAtAGlanceStrip({ project }: ProjectAtAGlanceStripProps) {
             </h2>
           </div>
           {project.building?._builderNote && (
-            <p className="font-sans text-[13px] font-medium text-[#824926]">
+            <p className="font-sans text-[11px] font-medium leading-snug text-[#824926]/90 sm:text-[13px]">
               {t.projectFacts.builderNote}
             </p>
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3">
           {metrics.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.id}
-                className="glance-card flex min-h-[108px] flex-col justify-between rounded-[8px] border border-[#424041]/15 bg-[#EFE5D8] px-4 py-3.5 transition-shadow hover:shadow-[0_10px_28px_-14px_rgba(31,28,27,0.4)]"
+                className="glance-card flex min-h-[72px] flex-col justify-between rounded-[8px] border border-[#424041]/15 bg-[#EFE5D8] px-2.5 py-2 sm:min-h-[108px] sm:px-4 sm:py-3.5 transition-shadow hover:shadow-[0_10px_28px_-14px_rgba(31,28,27,0.4)]"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <span className="font-sans text-[13px] font-medium leading-snug text-[#824926]">
+                <div className="flex items-start justify-between gap-1 sm:gap-2">
+                  <span className="font-sans text-[10.5px] font-medium leading-tight sm:text-[13px] sm:leading-snug text-[#824926]">
                     {item.label}
                   </span>
                   <Icon
-                    className="h-3.5 w-3.5 shrink-0 text-[#824926]"
+                    className="hidden h-3.5 w-3.5 shrink-0 text-[#824926] sm:block"
                     aria-hidden="true"
                   />
                 </div>
 
                 {typeof item.numericTarget === "number" ? (
                   <p
-                    className="glance-counter mt-2 font-display text-3xl font-medium leading-none text-[#1F1C1B]"
+                    className="glance-counter mt-1.5 font-display text-2xl sm:mt-2 sm:text-3xl font-medium leading-none text-[#1F1C1B]"
                     data-target={item.numericTarget}
                     data-suffix={item.suffix || ""}
                   >
@@ -220,7 +220,7 @@ export function ProjectAtAGlanceStrip({ project }: ProjectAtAGlanceStripProps) {
                     {item.suffix || ""}
                   </p>
                 ) : (
-                  <p className="mt-2 font-sans text-base font-semibold leading-snug text-[#1F1C1B]">
+                  <p className="mt-1.5 font-sans text-[12px] font-semibold leading-tight sm:mt-2 sm:text-base sm:leading-snug text-[#1F1C1B]">
                     {item.valueText}
                   </p>
                 )}

@@ -61,23 +61,25 @@ export function SiteFooterClient({
     <footer className="surface-dark border-t border-[#DFB791]/18 pb-20 md:pb-0">
       <div className="brick-strip-divider" aria-hidden="true" />
 
-      <div className="site-container py-8 md:py-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="site-container py-6 md:py-10">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:gap-x-10 md:gap-y-9 lg:grid-cols-12 lg:gap-10">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-6">
-            <Link href="/" className="inline-block">
-              <BrandLogo variant="full-light" className="h-24 w-auto sm:h-28" />
-            </Link>
-            <p className="font-display text-xl text-[#DFB791]">
-              {t.footer.tagline}
-            </p>
-            <p className="type-small max-w-sm text-[#F6EFE6]/82">
+          <div className="col-span-2 lg:col-span-4 lg:space-y-6">
+            <div className="flex items-center gap-3 lg:block lg:space-y-6">
+              <Link href="/" className="inline-block shrink-0">
+                <BrandLogo variant="full-light" className="h-12 w-auto sm:h-20 lg:h-28" />
+              </Link>
+              <p className="font-display text-base text-[#DFB791] lg:text-xl">
+                {t.footer.tagline}
+              </p>
+            </div>
+            <p className="mt-3 hidden max-w-sm text-sm leading-relaxed text-[#F6EFE6]/82 md:block lg:mt-0">
               {t.footer.description}
             </p>
 
             {/* Social Links (only rendered when valid URLs are configured) */}
             {liveSocials.length > 0 && (
-              <div className="flex items-center gap-3 pt-1">
+              <div className="mt-3 flex items-center gap-3 lg:mt-0">
                 {liveSocials.map((s) => (
                   <a
                     key={s.platform}
@@ -96,16 +98,16 @@ export function SiteFooterClient({
           </div>
 
           {/* Quick Links */}
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-[#DFB791]">
+          <div className="col-span-1 space-y-2 lg:col-span-2 lg:space-y-4">
+            <h2 className="font-mono text-[11px] uppercase tracking-widest text-[#DFB791] lg:text-xs">
               {t.footer.navigationTitle}
             </h2>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-0.5 text-[13px] lg:space-y-2.5 lg:text-sm">
               {config.navigation.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="link-underline-draw text-[#F6EFE6]/85 transition-colors hover:text-[#DFB791]"
+                    className="link-underline-draw inline-flex min-h-[32px] items-center text-[#F6EFE6]/85 transition-colors hover:text-[#DFB791] lg:min-h-0"
                   >
                     {navLabels[item.href] || item.label}
                   </Link>
@@ -114,7 +116,7 @@ export function SiteFooterClient({
               <li>
                 <Link
                   href="/disclosures"
-                  className="link-underline-draw text-[#F6EFE6]/85 transition-colors hover:text-[#DFB791]"
+                  className="link-underline-draw inline-flex min-h-[32px] items-center text-[#F6EFE6]/85 transition-colors hover:text-[#DFB791] lg:min-h-0"
                 >
                   {t.footer.mahareraFooter}
                 </Link>
@@ -123,19 +125,19 @@ export function SiteFooterClient({
           </div>
 
           {/* Dynamic Project List */}
-          <div className="lg:col-span-3 space-y-4">
-            <h2 className="text-sm font-semibold text-[#DFB791]">
+          <div className="col-span-1 space-y-2 lg:col-span-3 lg:space-y-4">
+            <h2 className="font-mono text-[11px] uppercase tracking-widest text-[#DFB791] lg:font-sans lg:text-sm lg:font-semibold lg:normal-case lg:tracking-normal">
               {t.footer.portfolioTitle}
             </h2>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-0.5 text-[13px] lg:space-y-2.5 lg:text-sm">
               {projects.map((project) => (
                 <li key={project.slug}>
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="group flex items-center justify-between gap-2 text-[#F6EFE6]/88 transition-colors hover:text-[#DFB791]"
+                    className="group flex min-h-[32px] flex-col justify-center text-[#F6EFE6]/88 transition-colors hover:text-[#DFB791] lg:min-h-0 lg:flex-row lg:items-center lg:justify-between lg:gap-2"
                   >
                     <span className="truncate">{project.name}</span>
-                    <span className="shrink-0 rounded-[3px] border border-[#DFB791]/30 px-2 py-0.5 text-[13px] font-medium text-[#DFB791]">
+                    <span className="text-[11px] font-medium text-[#DFB791]/80 lg:shrink-0 lg:rounded-[3px] lg:border lg:border-[#DFB791]/30 lg:px-2 lg:py-0.5 lg:text-[13px] lg:text-[#DFB791]">
                       {t.status[project.status]}
                     </span>
                   </Link>
@@ -145,66 +147,59 @@ export function SiteFooterClient({
           </div>
 
           {/* Contact & Office */}
-          <div className="lg:col-span-3 space-y-4">
-            <h2 className="text-sm font-semibold text-[#DFB791]">
+          <div className="col-span-2 space-y-2 lg:col-span-3 lg:space-y-4">
+            <h2 className="font-mono text-[11px] uppercase tracking-widest text-[#DFB791] lg:font-sans lg:text-sm lg:font-semibold lg:normal-case lg:tracking-normal">
               {t.footer.officeTitle}
             </h2>
-            <div className="space-y-3 text-sm text-[#F6EFE6]/88">
-              <div className="flex items-start gap-2.5">
+            <div className="space-y-2 text-[13px] text-[#F6EFE6]/88 lg:space-y-3 lg:text-sm">
+              <div className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#DFB791]" aria-hidden="true" />
                 <p>{config.company.officeAddress}</p>
               </div>
-              <div className="flex items-start gap-2.5">
+              <div className="flex items-start gap-2">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#DFB791]" aria-hidden="true" />
-                <div>
-                  <p className="font-medium text-[#F6EFE6]">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="font-medium text-[#F6EFE6]">
                     {config.contact.person}
-                  </p>
-                  <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
-                    {config.contact.phones.map((phone) => (
-                      <a
-                        key={phone}
-                        href={`tel:+91${phone.replace(/\D/g, "").slice(-10)}`}
-                        className="text-sm font-medium text-[#DFB791] hover:underline"
-                      >
-                        {phone}
-                      </a>
-                    ))}
-                  </div>
+                  </span>
+                  {config.contact.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:+91${phone.replace(/\D/g, "").slice(-10)}`}
+                      className="font-medium text-[#DFB791] hover:underline"
+                    >
+                      {phone}
+                    </a>
+                  ))}
                 </div>
               </div>
-              <p className="text-[13px] text-[#F6EFE6]/82">
+              <p className="text-[12px] text-[#F6EFE6]/80 lg:text-[13px]">
                 {config.contact.email}
-              </p>
-              <p className="text-[13px] text-[#F6EFE6]/82">
+                <span className="mx-1.5 text-[#DFB791]/50">·</span>
                 {config.contact.officeHours}
               </p>
             </div>
           </div>
         </div>
 
-        {/* Short legal line (full text lives on /disclosures) */}
-        <p className="mt-10 border-t border-[#DFB791]/18 pt-6 text-[13px] leading-relaxed text-[#F6EFE6]/75">
-          Images, plans and specifications are indicative and subject to change.{" "}
-          <Link
-            href="/disclosures"
-            className="text-[#DFB791] underline-offset-4 hover:underline"
-          >
-            MahaRERA &amp; legal disclosures
-          </Link>
-        </p>
-
-        {/* Copyright */}
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-[#DFB791]/15 pt-5 text-[13px] text-[#F6EFE6]/80 sm:flex-row sm:items-center">
+        {/* Legal + Copyright (compact) */}
+        <div className="mt-6 space-y-2 border-t border-[#DFB791]/18 pt-4 text-[11px] leading-relaxed text-[#F6EFE6]/70 lg:mt-10 lg:space-y-3 lg:pt-6 lg:text-[13px]">
           <p>
-            © 2026 {config.company.displayName}. {t.footer.allRights}
+            Images, plans and specifications are indicative and subject to change.{" "}
+            <Link
+              href="/disclosures"
+              className="text-[#DFB791] underline-offset-4 hover:underline"
+            >
+              MahaRERA &amp; legal disclosures
+            </Link>
           </p>
-          <div className="flex flex-wrap items-center gap-3">
-            {SHOW_PHOTO_NOTE && (
-              <span className="rounded-[3px] border border-[#DFB791]/25 bg-[#2A2625] px-2.5 py-0.5 text-[13px] text-[#DFB791]">
-                {t.footer.demoNote}
-              </span>
-            )}
+          {SHOW_PHOTO_NOTE && (
+            <p className="text-[#DFB791]/85">{t.footer.demoNote}</p>
+          )}
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[#F6EFE6]/80">
+            <p>
+              © 2026 {config.company.displayName}. {t.footer.allRights}
+            </p>
             <p>Akola, Maharashtra</p>
           </div>
         </div>

@@ -81,7 +81,7 @@ export function AvailabilityTableSection({
     <section
       id="availability-table"
       aria-label="Unit Availability Table"
-      className="surface-light py-10 md:py-14 border-t border-[#424041]/12"
+      className="surface-light py-6 md:py-14 border-t border-[#424041]/12"
     >
       <div className="site-container space-y-6">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">

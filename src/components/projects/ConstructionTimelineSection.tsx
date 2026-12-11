@@ -106,11 +106,11 @@ export function ConstructionTimelineSection({
       id="construction-progress"
       className="surface-light py-5 md:py-6 border-t border-[#424041]/12"
     >
-      <div className="site-container space-y-5 lg:space-y-6">
+      <div className="site-container space-y-3 sm:space-y-5 lg:space-y-6">
         {/* Heading & Progress Bar */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 gap-2.5 sm:gap-4 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6 space-y-1.5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#824926]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#824926] sm:text-xs sm:tracking-[0.2em]">
               Site Transparency &amp; Monthly Logs
             </p>
             <SplitHeading
@@ -119,13 +119,13 @@ export function ConstructionTimelineSection({
               text="Construction"
               accentText="Progress Timeline"
               accentClassName="text-[#824926]"
-              className="type-h2 text-[#1F1C1B] lg:!text-4xl"
+              className="font-display text-2xl leading-tight text-[#1F1C1B] sm:text-3xl lg:!text-4xl"
             />
           </div>
 
           {hasProgress &&
             (pct > 0 && status !== "upcoming" ? (
-              <div className="lg:col-span-6 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-4 space-y-3">
+              <div className="lg:col-span-6 rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-3 space-y-2 sm:p-4 sm:space-y-3">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-sans font-medium text-xs text-[#824926]">
                     {projectName} Overall Completion
@@ -171,7 +171,7 @@ export function ConstructionTimelineSection({
 
         {/* Monthly Photo Timeline with SVG Line Drawing */}
         {hasUpdates && (
-          <div ref={timelineRef} className="relative space-y-4 md:grid md:grid-cols-2 md:gap-4 md:space-y-0">
+          <div ref={timelineRef} className="relative space-y-2.5 md:grid md:grid-cols-2 md:gap-4 md:space-y-0">
             {/* Animated SVG Line Drawing Spine */}
             <svg
               aria-hidden="true"
@@ -205,7 +205,7 @@ export function ConstructionTimelineSection({
               return (
                 <div
                   key={update.id}
-                  className="relative pl-10 md:pl-0"
+                  className="relative pl-8 md:pl-0"
                 >
                   {/* Timeline Node */}
                   <span
@@ -214,15 +214,15 @@ export function ConstructionTimelineSection({
                   />
 
                   <div
-                    className="h-full rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-4 space-y-3"
+                    className="h-full rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-3 space-y-2 sm:p-4 sm:space-y-3"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#424041]/12 pb-3">
-                      <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#824926]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#424041]/12 pb-2 sm:pb-3">
+                      <span className="inline-flex items-center gap-1.5 font-sans text-[11px] font-semibold text-[#824926] sm:text-xs">
                         <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{update.month || update.date}</span>
                       </span>
                       {update.stage && (
-                        <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#1F1C1B] px-2.5 py-0.5 font-sans font-medium text-[13px] text-[#DFB791]">
+                        <span className="inline-flex items-center gap-1 rounded-[2px] bg-[#1F1C1B] px-2 py-0.5 font-sans text-[11px] font-medium text-[#DFB791] sm:px-2.5 sm:text-[13px]">
                           {isCompleted ? (
                             <CheckCircle2
                               className="h-3 w-3"
@@ -236,9 +236,9 @@ export function ConstructionTimelineSection({
                       )}
                     </div>
 
-                    <div className="space-y-2">
-                      <h3 className="type-h4 text-[#1F1C1B]">{update.title}</h3>
-                      <p className="type-small text-[#424041]">
+                    <div className="space-y-1 sm:space-y-2">
+                      <h3 className="font-sans text-[15px] font-semibold leading-snug text-[#1F1C1B] sm:text-lg">{update.title}</h3>
+                      <p className="line-clamp-3 text-[12px] leading-relaxed text-[#424041] sm:line-clamp-none sm:text-sm">
                         {update.summary}
                       </p>
                     </div>
@@ -256,11 +256,11 @@ export function ConstructionTimelineSection({
                             slotId={update.image.slotId}
                             asset={update.image}
                             tone="light"
-                            className="aspect-[16/9] w-full"
+                            className="aspect-[21/9] w-full sm:aspect-[16/9]"
                             imageClassName="transition-transform duration-500 group-hover:scale-[1.03]"
                             sizes="(max-width: 768px) 100vw, 45vw"
                           />
-                          <span className="absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#1F1C1B]/80 text-[#DFB791]">
+                          <span className="absolute right-2 top-2 inline-flex h-7 w-7 sm:right-2.5 sm:top-2.5 sm:h-8 sm:w-8 items-center justify-center rounded-[4px] bg-[#1F1C1B]/80 text-[#DFB791]">
                             <Expand className="h-4 w-4" aria-hidden="true" />
                           </span>
                         </button>

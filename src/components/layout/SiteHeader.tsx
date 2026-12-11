@@ -165,20 +165,35 @@ export function SiteHeader() {
 
   const isLightHeader = scrolled && headerTone === "light" && !menuOpen;
 
+  // Quick tabs on phones/tablets.
+  // Only the home page hero has its own tabs, so there the header tabs appear
+  // after scrolling. On every other page they are visible even at the very top.
+  const isHome = pathname === "/";
+  const showMobileTabs = !menuOpen && (scrolled || !isHome);
+
   return (
     <>
       <header
         className={[
-          "fixed inset-x-0 top-0 z-40 transition-all duration-300",
-          hidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
+          "fixed inset-x-0 top-0 z-40 transition-[transform,background-color,border-color] duration-300 motion-reduce:transition-none",
+          // Mobile/tablet: header (with tabs) always stays fixed on screen.
+          // Desktop: header hides on scroll-down and reveals on scroll-up.
+          hidden && !menuOpen ? "translate-y-0 lg:-translate-y-full" : "translate-y-0",
           isLightHeader
             ? "bg-[#F6EFE6]/97 text-[#1F1C1B] backdrop-blur-md border-b border-[#424041]/15"
             : scrolled || menuOpen
               ? "bg-[#1F1C1B]/96 text-[#F6EFE6] backdrop-blur-md border-b border-[#DFB791]/15"
-              : "bg-transparent text-[#F6EFE6] border-b border-transparent",
+              : // Mobile: always solid so content never shows through.
+              // Desktop: transparent over the hero at the very top.
+              "bg-[#1F1C1B] text-[#F6EFE6] border-b border-[#DFB791]/10 lg:bg-transparent lg:border-transparent",
         ].join(" ")}
       >
-        <div className="site-container flex h-20 items-center justify-between gap-4">
+        <div
+          className={[
+            // Fixed row height: no jump when scrolling starts
+            "site-container flex h-16 items-center justify-between gap-4 lg:h-20",
+          ].join(" ")}
+        >
           {/* Logo — adapts smoothly between dark and light sections */}
           <Link
             href="/"
@@ -188,7 +203,7 @@ export function SiteHeader() {
             <BrandLogo
               variant={isLightHeader ? "full-dark" : "full-light"}
               priority
-              className="h-11 w-auto sm:h-12"
+              className="h-10 w-auto lg:h-12"
             />
           </Link>
 
@@ -289,7 +304,7 @@ export function SiteHeader() {
             <Link
               href="/contact#enquire"
               className={[
-                "inline-flex min-h-[44px] items-center rounded-[4px] px-3.5 text-xs font-semibold transition-colors active:scale-[0.98]",
+                "inline-flex h-10 items-center rounded-[4px] px-3.5 text-sm font-semibold transition-colors active:scale-[0.98]",
                 isLightHeader
                   ? "bg-[#1F1C1B] text-[#DFB791]"
                   : "bg-[#DFB791] text-[#1F1C1B]",
@@ -305,7 +320,7 @@ export function SiteHeader() {
               aria-controls="mobile-navigation-drawer"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               className={[
-                "inline-flex h-11 w-11 items-center justify-center rounded-[4px] border transition-colors active:scale-[0.96]",
+                "inline-flex h-10 w-10 items-center justify-center rounded-[4px] border transition-colors active:scale-[0.96]",
                 isLightHeader
                   ? "border-[#424041]/25 text-[#1F1C1B] hover:border-[#824926]"
                   : "border-[#DFB791]/25 text-[#F6EFE6] hover:border-[#DFB791]",
@@ -315,7 +330,56 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+
+        {/* Mobile quick tabs: always mounted, smoothly expand/collapse
+            (grid-rows trick) instead of popping in and shifting layout */}
+        <div
+          aria-hidden={!showMobileTabs}
+          className={[
+            "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none lg:hidden",
+            showMobileTabs ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0",
+          ].join(" ")}
+        >
+          <div className="overflow-hidden">
+            <nav
+              aria-label="Quick navigation"
+              className="site-container flex gap-1.5 overflow-x-auto pb-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {navItems.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    tabIndex={showMobileTabs ? undefined : -1}
+                    aria-current={active ? "page" : undefined}
+                    className={[
+                      "inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-3.5 text-xs font-semibold transition-colors",
+                      active
+                        ? isLightHeader
+                          ? "border-[#1F1C1B] bg-[#1F1C1B] text-[#DFB791]"
+                          : "border-[#DFB791] bg-[#DFB791] text-[#1F1C1B]"
+                        : isLightHeader
+                          ? "border-[#424041]/25 text-[#1F1C1B] hover:border-[#824926] hover:text-[#824926]"
+                          : "border-[#DFB791]/30 text-[#F6EFE6]/90 hover:border-[#DFB791] hover:text-[#DFB791]",
+                    ].join(" ")}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+        </div>
       </header>
+
+      {/* Mobile/tablet spacer: the header is taller (logo row + tabs row) on
+          non-home pages even at the top, so push the page content down to
+          stop the tabs from covering the hero text. Rendered on the server too,
+          so there is no layout jump. */}
+      {!isHome && (
+        <div aria-hidden="true" className="h-10 shrink-0 bg-[#1F1C1B] lg:hidden" />
+      )}
 
       {/* Full-Screen Animated Mobile Menu (Self-contained focus trap + safe-area insets) */}
       <AnimatePresence>

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { BlueprintRevealFrame } from "@/components/motion/BlueprintRevealFrame";
 import { MediaFrame } from "@/components/shared/MediaFrame";
+import { FilterPanel, FilterTabs } from "@/components/shared/FilterTabs";
 import type { MediaAsset } from "@/types/project";
 import { MOTION } from "@/lib/tokens";
 
@@ -443,121 +444,103 @@ export function GalleryMasonry() {
 
   return (
     <>
-      <div className="space-y-10">
-        {/* Category Filters */}
-        <div
-          role="tablist"
-          aria-label="Filter gallery by category"
-          className="flex flex-wrap gap-2 border-b border-[#424041]/18 pb-6"
-        >
-          {CATEGORIES.map((cat) => {
-            const active = category === cat;
-            const count =
-              cat === "All"
-                ? GALLERY_ITEMS.length
-                : GALLERY_ITEMS.filter((i) => i.category === cat).length;
+      <div className="space-y-6 md:space-y-10">
+        {/* Category filters (same look as Projects / Updates) */}
+        <FilterPanel>
+          <FilterTabs
+            ariaLabel="Filter gallery by category"
+            layoutId="gallery-category-pill"
+            value={category}
+            onChange={(v) => {
+              setActiveIndex(null);
+              setCategory(v as "All" | GalleryCategory);
+            }}
+            items={CATEGORIES.map((cat) => ({
+              value: cat,
+              label: cat,
+              count:
+                cat === "All"
+                  ? GALLERY_ITEMS.length
+                  : GALLERY_ITEMS.filter((i) => i.category === cat).length,
+            }))}
+          />
+        </FilterPanel>
 
-            return (
-              <button
-                key={cat}
-                role="tab"
-                aria-selected={active}
-                type="button"
-                onClick={() => {
-                  setActiveIndex(null);
-                  setCategory(cat);
-                }}
-                className={[
-                  "min-h-[40px] rounded-full px-4 py-2 text-[13px] font-semibold transition-colors",
-                  active
-                    ? "bg-[#1F1C1B] text-[#DFB791]"
-                    : "border border-[#424041]/25 text-[#424041] hover:border-[#824926] hover:text-[#1F1C1B]",
-                ].join(" ")}
-              >
-                <span>{cat}</span>
-                <span className="ml-1.5 text-[13px] opacity-85">
-                  ({count})
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Uniform Grid — equal card sizes, aligned rows */}
+        {/* Grid — 2 columns on phones so the page isn't endless; 3 on desktop */}
         <motion.div
           layout
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+          className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-8"
         >
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout" initial={false}>
             {items.map((item, idx) => {
               const isFlat =
                 item.category === "Documents" ||
                 item.category === "Blueprints & 3D";
               const prefix = `${item.projectName} — `;
-              const rawCaption =
-                item.asset.caption || item.asset.placeholderLabel;
+              const rawCaption = item.asset.caption || item.asset.placeholderLabel;
               const caption = rawCaption.startsWith(prefix)
                 ? rawCaption.slice(prefix.length)
                 : rawCaption;
+              // First photo of the list is featured full-width on phones
+              const featured = idx === 0;
               const imageClass = [
-                "transition-transform duration-700 ease-out group-hover:scale-105",
+                "transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none",
                 isFlat ? "p-2" : "",
               ].join(" ");
+
+              const media = (
+                <MediaFrame
+                  slotId={item.slotId}
+                  asset={item.asset}
+                  tone="light"
+                  sizes={featured ? "(max-width: 1024px) 100vw, 33vw" : "(max-width: 1024px) 50vw, 33vw"}
+                  className="h-full w-full"
+                  imageClassName={imageClass}
+                  objectFit={isFlat ? "contain" : "cover"}
+                />
+              );
 
               return (
                 <motion.button
                   key={item.id}
                   type="button"
                   layout
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{
-                    duration: MOTION.duration.base,
-                    ease: MOTION.ease.outExpo,
-                  }}
+                  transition={{ duration: MOTION.duration.base, ease: MOTION.ease.outExpo }}
                   onClick={() => setActiveIndex(idx)}
                   data-cursor="View"
-                  className="group flex h-full w-full flex-col overflow-hidden rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] text-left transition-[border-color,box-shadow] hover:border-[#A6623A] hover:shadow-[0_10px_30px_-18px_rgba(31,28,27,0.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#824926]"
+                  aria-label={`Open photo: ${item.projectName}, ${caption}`}
+                  className={[
+                    "group flex w-full flex-col text-left outline-none",
+                    featured ? "col-span-2 lg:col-span-1" : "",
+                  ].join(" ")}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F6EFE6]">
+                  <div
+                    className={[
+                      "relative w-full overflow-hidden rounded-[6px] bg-[#EFE5D8] ring-1 ring-[#424041]/12 transition-shadow group-hover:ring-[#A6623A] group-focus-visible:ring-2 group-focus-visible:ring-[#824926]",
+                      featured ? "aspect-[16/10] lg:aspect-[4/3]" : "aspect-[4/5] sm:aspect-[4/3]",
+                    ].join(" ")}
+                  >
                     {item.category === "Blueprints & 3D" ? (
-                      <BlueprintRevealFrame className="h-full w-full">
-                        <MediaFrame
-                          slotId={item.slotId}
-                          asset={item.asset}
-                          tone="light"
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="h-full w-full"
-                          imageClassName={imageClass}
-                          objectFit={isFlat ? "contain" : "cover"}
-                        />
-                      </BlueprintRevealFrame>
+                      <BlueprintRevealFrame className="h-full w-full">{media}</BlueprintRevealFrame>
                     ) : (
-                      <MediaFrame
-                        slotId={item.slotId}
-                        asset={item.asset}
-                        tone="light"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="h-full w-full"
-                        imageClassName={imageClass}
-                        objectFit={isFlat ? "contain" : "cover"}
-                      />
+                      media
                     )}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#1F1C1B]/45 to-transparent"
-                    />
-                    <span className="absolute left-3 top-3 z-10 rounded-[3px] border border-[#DFB791]/30 bg-[#1F1C1B]/88 px-2.5 py-0.5 text-xs font-medium text-[#DFB791]">
-                      {item.category}
-                    </span>
+                    {/* Category tag only when viewing All (otherwise redundant) */}
+                    {category === "All" && (
+                      <span className="absolute left-2 top-2 z-10 rounded-[3px] bg-[#1F1C1B]/85 px-2 py-0.5 text-[11px] font-medium text-[#DFB791] backdrop-blur-sm sm:left-3 sm:top-3 sm:text-xs">
+                        {item.category}
+                      </span>
+                    )}
                   </div>
 
-                  <div className="flex flex-1 flex-col gap-1 p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#824926]">
+                  <div className="mt-2 min-w-0 px-0.5">
+                    <p className="text-[11px] font-semibold text-[#824926] sm:text-xs">
                       {item.projectName}
                     </p>
-                    <p className="line-clamp-2 text-sm font-medium leading-snug text-[#1F1C1B]">
+                    <p className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-[#1F1C1B] sm:text-sm">
                       {caption}
                     </p>
                   </div>

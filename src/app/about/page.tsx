@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck, Sun, Compass, Award } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Sun, Compass, Award, BadgeCheck, Phone } from "lucide-react";
 import { MediaFrame } from "@/components/shared/MediaFrame";
 import { AboutTimeline } from "@/components/about/AboutTimeline";
 import { RevealFrame } from "@/components/motion/RevealFrame";
-import { FadeUpText, SplitHeading } from "@/components/motion/SplitTextReveal";
+import { PageHero } from "@/components/shared/PageHero";
 import { siteConfig } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -116,44 +116,52 @@ const CERTIFICATIONS = [
   },
 ];
 
+/** Initials tile used for founders and team (no photos yet) */
+function Monogram({ initials, size = "md" }: { initials: string; size?: "md" | "lg" }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={[
+        "flex shrink-0 items-center justify-center rounded-full bg-[#1F1C1B] font-display font-semibold tracking-wide text-[#DFB791] ring-1 ring-[#DFB791]/30",
+        size === "lg" ? "h-16 w-16 text-xl md:h-20 md:w-20 md:text-2xl" : "h-12 w-12 text-sm",
+      ].join(" ")}
+    >
+      {initials}
+    </div>
+  );
+}
+
 export default function AboutPage() {
+  const phoneHref = (p: string) => `tel:+91${p.replace(/\D/g, "").slice(-10)}`;
+
   return (
     <>
-      {/* 1. Dark Hero — Company Story */}
-      <section className="surface-dark brick-grid-subtle pt-24 pb-8 md:pt-28 md:pb-10">
-        <div className="site-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6 space-y-6">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#DFB791]">
-              The Practice — Akola, Maharashtra
+      {/* 1. Hero — company story */}
+      <PageHero
+        crumb="About"
+        eyebrow="Our Story"
+        eyebrowSuffix="Akola, Maharashtra"
+        title="Homes built to"
+        accent="earn trust."
+        description={
+          <>
+            <p>
+              Bricksplay Developers is a residential builder on Jatharpeth Road,
+              Rautwadi, Akola. We design and build neighbourhood apartments that
+              balance Vastu harmony, generous room sizes and long-lasting materials.
             </p>
-            <SplitHeading
-              as="h1"
-              mode="chars"
-              immediate
-              text="Homes built to"
-              accentText="earn trust."
-              className="type-display text-[#F6EFE6]"
-            />
-            <FadeUpText immediate delay={0.14} className="space-y-4 type-body text-[#F6EFE6]/80">
-              <p>
-                Bricksplay Developers is a residential builder headquartered on
-                Jatharpeth Road, Rautwadi, Akola. We design and construct
-                neighborhood apartment buildings that balance Vastu harmony,
-                generous room sizes, and long-term material durability.
-              </p>
-              <p>
-                Rooted in Akola for over a decade, our practice brings together
-                local civil supervision, clear legal titles, and Akola&apos;s
-                first rooftop solar-ready apartment architecture.
-              </p>
-            </FadeUpText>
-          </div>
+          </>
+        }
+      />
 
+      {/* 1b. Studio photo + second paragraph (moved out of the hero so every hero is the same size) */}
+      <section className="surface-light py-10 md:py-16">
+        <div className="site-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <RevealFrame
               variant="brick-clip"
               parallax
-              className="brick-chamfer aspect-[4/3.6] w-full border border-[#DFB791]/25"
+              className="brick-chamfer aspect-[16/10] w-full border border-[#DFB791]/25 lg:aspect-[4/3.6]"
             >
               <MediaFrame
                 slotId="ABOUT-HERO-01"
@@ -171,77 +179,74 @@ export default function AboutPage() {
               />
             </RevealFrame>
           </div>
+          <div className="space-y-4 text-base leading-relaxed text-[#424041] md:text-lg lg:col-span-6">
+            <p>
+              Rooted in Akola for over a decade, we bring together local site
+              supervision, clear legal titles and Akola&apos;s first rooftop
+              solar-ready apartments.
+            </p>
+          </div>
         </div>
       </section>
 
-      <div className="brick-strip-divider" aria-hidden="true" />
-
-      {/* 2. Light — Vision, Mission & Core Values */}
-      <section className="surface-light py-6 md:py-8">
-        <div className="site-container space-y-6">
-          <div className="grid grid-cols-1 gap-6 border-b border-[#424041]/18 pb-6 md:grid-cols-2 md:gap-10">
-            <div className="space-y-3">
-              <p className="font-mono text-xs uppercase tracking-widest text-[#824926]">
-                Vision
-              </p>
-              <h2 className="type-h2 text-[#1F1C1B]">
-                Sustainable, solar-smart neighborhoods for Akola.
-              </h2>
-              <p className="type-body text-[#424041]">
-                To raise the everyday standard of residential apartments in
-                Akola—pairing thoughtful Vastu layouts with clean rooftop solar
-                energy and honest craftsmanship.
-              </p>
-            </div>
-            <div className="space-y-3">
-              <p className="font-sans font-medium text-xs text-[#824926]">
-                Mission
-              </p>
-              <h2 className="type-h2 text-[#1F1C1B]">
-                Clarity on paper, strength in concrete.
-              </h2>
-              <p className="type-body text-[#424041]">
-                To deliver every home with clear legal standing, disciplined
-                structural supervision, and responsive after-sales support from
-                our local office.
-              </p>
-            </div>
+      {/* 2. Vision, mission & values */}
+      <section className="surface-light py-12 md:py-20">
+        <div className="site-container space-y-12 md:space-y-16">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
+            {[
+              {
+                label: "Our vision",
+                title: "Sustainable, solar-smart neighbourhoods for Akola.",
+                body: "To raise the everyday standard of apartments in Akola, pairing thoughtful Vastu layouts with rooftop solar energy and honest craftsmanship.",
+              },
+              {
+                label: "Our mission",
+                title: "Clarity on paper, strength in concrete.",
+                body: "To deliver every home with clear legal standing, disciplined structural supervision and responsive after-sales support from our local office.",
+              },
+            ].map((b) => (
+              <div key={b.label} className="border-l-2 border-[#A6623A] pl-4 md:pl-6">
+                <p className="text-sm font-semibold text-[#824926]">{b.label}</p>
+                <h2 className="mt-1.5 type-h3 text-[#1F1C1B]">{b.title}</h2>
+                <p className="mt-2 max-w-[60ch] type-body text-[#424041]">{b.body}</p>
+              </div>
+            ))}
           </div>
 
-          <div className="space-y-4">
-            <h2 className="type-h2 text-[#1F1C1B]">Core Values</h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <h2 className="type-h2 text-[#1F1C1B]">What we stand for</h2>
+            <ul className="mt-6 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
               {CORE_VALUES.map((val) => {
                 const Icon = val.icon;
                 return (
-                  <div
+                  <li
                     key={val.title}
-                    className="rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-5 space-y-2"
+                    className="flex gap-4 border-t border-[#424041]/15 py-5 lg:flex-col lg:gap-3"
                   >
-                    <Icon className="h-5 w-5 text-[#824926]" aria-hidden="true" />
-                    <h3 className="type-h4 text-[#1F1C1B]">{val.title}</h3>
-                    <p className="type-small text-[#424041]">{val.body}</p>
-                  </div>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFE5D8] text-[#824926]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h3 className="type-h4 text-[#1F1C1B]">{val.title}</h3>
+                      <p className="mt-1 type-small text-[#424041]">{val.body}</p>
+                    </div>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* 3. Dark — Scroll-Drawn Company Timeline */}
-      <section className="surface-dark py-12 md:py-16">
-        <div className="site-container grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <div className="lg:col-span-5 space-y-4">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#DFB791]">
-              Journey
-            </p>
-            <h2 className="type-h1 text-[#F6EFE6]">
-              From our first site to Anandam-2.
-            </h2>
-            <p className="type-body text-[#F6EFE6]/85">
-              Steady residential growth across Akola — from completed family
-              residences to solar-ready neighborhood apartments.
+      {/* 3. Timeline */}
+      <section className="surface-dark py-12 md:py-20">
+        <div className="site-container grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div className="space-y-3 lg:sticky lg:top-28 lg:col-span-5">
+            <p className="text-sm font-medium text-[#DFB791]">Our journey</p>
+            <h2 className="type-h1 text-[#F6EFE6]">From our first site to Anandam-2.</h2>
+            <p className="max-w-[50ch] type-body text-[#F6EFE6]/80">
+              Steady growth across Akola, from completed family residences to
+              solar-ready neighbourhood apartments.
             </p>
           </div>
           <div className="lg:col-span-7">
@@ -252,131 +257,112 @@ export default function AboutPage() {
 
       <div className="brick-strip-divider" aria-hidden="true" />
 
-      {/* 4. Light — Founders, Directors & Team */}
-      <section className="surface-light py-6 md:py-8">
-        <div className="site-container space-y-6">
-          <div className="space-y-2">
-            <h2 className="type-h1 text-[#1F1C1B]">Founders &amp; Directors</h2>
-            <p className="type-body text-[#424041]">
-              Leadership guiding land selection, structural standards, and
-              homeowner trust.
+      {/* 4. People */}
+      <section className="surface-light py-12 md:py-20">
+        <div className="site-container space-y-12 md:space-y-16">
+          <div>
+            <h2 className="type-h1 text-[#1F1C1B]">Founders &amp; directors</h2>
+            <p className="mt-2 max-w-[55ch] type-body text-[#424041]">
+              The people behind land selection, building standards and every handover.
             </p>
-          </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {FOUNDERS.map((founder) => (
-              <article
-                key={founder.name}
-                className="flex flex-col gap-4 rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-5 sm:flex-row sm:items-start"
-              >
-                <div
-                  className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-[#DFB791]/45 bg-gradient-to-br from-[#312B29] via-[#252120] to-[#191615] font-display text-2xl font-semibold tracking-wider text-[#DFB791] shadow-sm"
-                  style={{
-                    backgroundImage:
-                      "radial-gradient(circle at 25% 20%, rgba(223,183,145,0.18), transparent 65%), repeating-linear-gradient(45deg, rgba(223,183,145,0.07) 0 1px, transparent 1px 10px)",
-                  }}
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+              {FOUNDERS.map((f) => (
+                <article
+                  key={f.name}
+                  className="flex gap-4 rounded-[8px] bg-[#EFE5D8] p-5 md:gap-5 md:p-6"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-1.5 rounded-[3px] border border-[#DFB791]/20"
-                  />
-                  <span className="relative z-10">{founder.initials}</span>
-                </div>
-                <div className="space-y-2">
-                  <p className="font-mono text-xs uppercase tracking-wider text-[#824926]">
-                    {founder.role}
-                  </p>
-                  <h3 className="type-h3 text-[#1F1C1B]">{founder.name}</h3>
-                  <p className="type-small text-[#424041]">{founder.bio}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {/* Core Execution Team */}
-          <div className="space-y-4 pt-2">
-            <h3 className="type-h3 text-[#1F1C1B]">Site &amp; Office Team</h3>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {TEAM_MEMBERS.map((member) => (
-                <div
-                  key={member.name}
-                  className="rounded-[6px] border border-[#424041]/18 bg-[#EFE5D8] p-5 space-y-3"
-                >
-                  <div
-                    className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-[6px] border border-[#DFB791]/40 bg-gradient-to-br from-[#312B29] via-[#252120] to-[#191615] font-mono text-base font-semibold tracking-wider text-[#DFB791]"
-                    style={{
-                      backgroundImage:
-                        "radial-gradient(circle at 25% 20%, rgba(223,183,145,0.18), transparent 65%), repeating-linear-gradient(45deg, rgba(223,183,145,0.07) 0 1px, transparent 1px 10px)",
-                    }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-1 rounded-[3px] border border-[#DFB791]/18"
-                    />
-                    <span className="relative z-10">{member.initials}</span>
+                  <Monogram initials={f.initials} size="lg" />
+                  <div className="min-w-0">
+                    <h3 className="type-h3 text-[#1F1C1B]">{f.name}</h3>
+                    <p className="mt-0.5 text-sm font-medium text-[#824926]">{f.role}</p>
+                    <p className="mt-2 type-small text-[#424041]">{f.bio}</p>
                   </div>
-                  <div className="space-y-1.5">
-                    <p className="font-sans font-medium text-[13px] text-[#824926]">{member.role}</p>
-                    <p className="type-h4 text-[#1F1C1B]">{member.name}</p>
-                    <p className="type-small text-[#424041]">{member.note}</p>
-                  </div>
-                </div>
+                </article>
               ))}
             </div>
+          </div>
+
+          <div>
+            <h3 className="type-h3 text-[#1F1C1B]">Site &amp; office team</h3>
+            <ul className="mt-4 grid grid-cols-1 md:grid-cols-3 md:gap-6">
+              {TEAM_MEMBERS.map((m) => {
+                const isBooking = m.initials === "RP";
+                return (
+                  <li
+                    key={m.name}
+                    className="flex items-start gap-3.5 border-t border-[#424041]/15 py-4 md:py-5"
+                  >
+                    <Monogram initials={m.initials} />
+                    <div className="min-w-0">
+                      <p className="font-semibold text-[#1F1C1B]">{m.name}</p>
+                      <p className="text-sm text-[#824926]">{m.role}</p>
+                      {isBooking ? (
+                        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
+                          {siteConfig.contact.phones.map((p) => (
+                            <a
+                              key={p}
+                              href={phoneHref(p)}
+                              className="inline-flex min-h-[32px] items-center gap-1.5 text-sm font-medium text-[#1F1C1B] underline decoration-[#A6623A]/40 underline-offset-4 hover:text-[#824926]"
+                            >
+                              <Phone className="h-3.5 w-3.5 text-[#A6623A]" aria-hidden="true" />
+                              {p}
+                            </a>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="mt-1 text-sm text-[#424041]">{m.note}</p>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* 5. Dark — Associates, Awards & Certifications */}
-      <section className="surface-dark py-8 md:py-10">
-        <div className="site-container space-y-8">
-          <div className="space-y-6">
-            <h2 className="type-h2 text-[#F6EFE6]">
-              Design, Structural &amp; Legal Associates
-            </h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {ASSOCIATES.map((assoc) => (
+      {/* 5. Associates & certifications */}
+      <section className="surface-dark py-12 md:py-20">
+        <div className="site-container grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="type-h2 text-[#F6EFE6]">Design, structural &amp; legal associates</h2>
+            <dl className="mt-6">
+              {ASSOCIATES.map((a) => (
                 <div
-                  key={assoc.name}
-                  className="rounded-[4px] border border-[#DFB791]/20 bg-[#2A2625] p-5 space-y-2"
+                  key={a.name}
+                  className="grid grid-cols-1 gap-0.5 border-t border-[#DFB791]/15 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4"
                 >
-                  <p className="font-sans font-semibold text-sm uppercase tracking-wider text-[#DFB791]">
-                    {assoc.role}
-                  </p>
-                  <p className="font-display text-xl text-[#F6EFE6]">
-                    {assoc.name}
-                  </p>
-                  <p className="text-xs text-[#F6EFE6]/85">{assoc.detail}</p>
+                  <dt className="text-sm font-medium text-[#DFB791]">{a.role}</dt>
+                  <dd>
+                    <p className="font-display text-lg text-[#F6EFE6]">{a.name}</p>
+                    <p className="text-sm text-[#F6EFE6]/70">{a.detail}</p>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
 
-          <div className="space-y-4 border-t border-[#DFB791]/18 pt-6">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <h2 className="type-h2 text-[#F6EFE6]">
-                Certifications &amp; Recognitions
-              </h2>
-              <Link
-                href="/disclosures"
-                className="inline-flex items-center gap-1.5 font-sans font-medium text-xs text-[#DFB791] hover:underline"
-              >
-                <span>View MahaRERA Disclosures</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {CERTIFICATIONS.map((cert) => (
-                <div
-                  key={cert.title}
-                  className="rounded-[4px] border border-[#DFB791]/20 bg-[#2A2625]/70 p-6 space-y-2"
-                >
-                  <h3 className="type-h4 text-[#DFB791]">{cert.title}</h3>
-                  <p className="type-small text-[#F6EFE6]/85">{cert.detail}</p>
-                </div>
+          <div>
+            <h2 className="type-h2 text-[#F6EFE6]">Approvals &amp; compliance</h2>
+            <ul className="mt-6">
+              {CERTIFICATIONS.map((c) => (
+                <li key={c.title} className="flex gap-3 border-t border-[#DFB791]/15 py-4">
+                  <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#DFB791]" aria-hidden="true" />
+                  <div>
+                    <h3 className="font-semibold text-[#F6EFE6]">{c.title}</h3>
+                    <p className="mt-1 type-small text-[#F6EFE6]/75">{c.detail}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
+            <Link
+              href="/disclosures"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] border border-[#DFB791]/35 px-4 text-sm font-semibold text-[#DFB791] transition-colors hover:border-[#DFB791] outline-none focus-visible:ring-2 focus-visible:ring-[#DFB791]"
+            >
+              View MahaRERA disclosures
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

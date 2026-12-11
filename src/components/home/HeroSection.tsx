@@ -191,7 +191,7 @@ export function HeroSection({ projects }: { projects: Project[] }) {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#1F1C1B] text-[#F6EFE6] pt-20"
+      className="relative flex flex-col justify-between overflow-hidden bg-[#1F1C1B] text-[#F6EFE6] pt-16 pb-0 lg:pt-20 min-[900px]:min-h-[100svh]"
     >
       {/* Background Montage with Ken Burns Zoom */}
       <div className="pointer-events-none absolute inset-0 z-0">
@@ -212,23 +212,23 @@ export function HeroSection({ projects }: { projects: Project[] }) {
                   isActive ? "scale-[1.08]" : "scale-100",
                 ].join(" ")}
               >
-                  <MediaFrame
-                    slotId={slide.slotId}
-                    asset={slide.asset}
-                    priority={idx === 0}
-                    sizes="100vw"
-                    className="h-full w-full"
-                    imageClassName="object-center brightness-[0.90] contrast-[1.03]"
-                  />
-                </div>
+                <MediaFrame
+                  slotId={slide.slotId}
+                  asset={slide.asset}
+                  priority={idx === 0}
+                  sizes="100vw"
+                  className="h-full w-full"
+                  imageClassName="object-center brightness-[0.90] contrast-[1.03]"
+                />
               </div>
-            );
-          })}
+            </div>
+          );
+        })}
 
         {/* Directional gradient scrim on left column only so building photos stay crisp & bright */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#1F1C1B]/86 via-[#1F1C1B]/46 md:via-[#1F1C1B]/34 to-transparent"
+          className="absolute inset-0 bg-gradient-to-b from-[#1F1C1B]/90 via-[#1F1C1B]/72 to-[#1F1C1B]/45 min-[900px]:bg-gradient-to-r min-[900px]:from-[#1F1C1B]/86 min-[900px]:via-[#1F1C1B]/34 min-[900px]:to-transparent"
         />
         <div
           aria-hidden="true"
@@ -268,11 +268,39 @@ export function HeroSection({ projects }: { projects: Project[] }) {
       </div>
 
       {/* Main Content — Balanced 2-Column Company-Led Layout */}
-      <div className="site-container relative z-10 flex flex-1 flex-col justify-center py-4 md:py-6">
-        <div className="grid grid-cols-1 items-center gap-6 min-[900px]:grid-cols-12 min-[900px]:gap-8 lg:gap-10">
+      <div className="site-container relative z-10 flex flex-1 flex-col justify-center pb-8 pt-4 md:py-6">
+        {/* Quick tabs for phones/tablets (same links as the desktop header menu) */}
+        <nav
+          aria-label="Quick navigation"
+          className="hero-fade-up -mx-4 mb-5 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
+        >
+          {[
+            { label: t.nav.home, href: "/" },
+            { label: t.nav.projects, href: "/projects" },
+            { label: t.nav.updates, href: "/updates" },
+            { label: t.nav.gallery, href: "/gallery" },
+            { label: t.nav.about, href: "/about" },
+            { label: t.nav.contact, href: "/contact" },
+          ].map((tab, i) => (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              className={[
+                "inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-3.5 text-xs font-semibold transition-colors",
+                i === 0
+                  ? "border-[#DFB791] bg-[#DFB791] text-[#1F1C1B]"
+                  : "border-[#DFB791]/35 bg-[#1F1C1B]/65 text-[#F6EFE6] backdrop-blur-sm hover:border-[#DFB791] hover:text-[#DFB791]",
+              ].join(" ")}
+            >
+              {tab.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="grid grid-cols-1 items-center gap-8 min-[900px]:grid-cols-12 min-[900px]:gap-8 lg:gap-10">
           {/* Left Column: Company Statement & CTAs */}
-          <div className="min-[900px]:col-span-6 space-y-5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
-            <p className="hero-fade-up font-mono text-[13px] uppercase tracking-[0.2em] text-[#DFB791]">
+          <div className="min-[900px]:col-span-6 space-y-4 drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+            <p className="hero-fade-up text-sm font-medium text-[#DFB791]">
               {t.hero.eyebrow}
             </p>
 
@@ -332,21 +360,21 @@ export function HeroSection({ projects }: { projects: Project[] }) {
               {t.hero.subcopy}
             </p>
 
-            <div className="hero-fade-up flex flex-wrap items-center gap-4 pt-1">
-              <MagneticButton>
+            <div className="hero-fade-up hidden flex-wrap items-center gap-4 pt-2 min-[900px]:flex">
+              <MagneticButton className="w-full sm:w-auto">
                 <Link
                   href="#projects"
-                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#DFB791] px-6 py-3.5 text-sm font-semibold text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-[#DFB791] px-4 text-sm sm:px-6 font-semibold text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
                 >
                   <span>{t.hero.primaryCta}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </MagneticButton>
 
-              <MagneticButton>
+              <MagneticButton className="w-full sm:w-auto">
                 <Link
                   href="#contact-band"
-                  className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/40 bg-[#1F1C1B]/55 px-6 py-3.5 text-sm font-semibold text-[#F6EFE6] backdrop-blur-sm transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[4px] border border-[#DFB791]/40 bg-[#1F1C1B]/55 px-4 text-sm sm:px-6 font-semibold text-[#F6EFE6] backdrop-blur-sm transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
                 >
                   <MessageSquare className="h-4 w-4 text-[#DFB791]" aria-hidden="true" />
                   <span>{t.hero.secondaryCta}</span>
@@ -357,10 +385,10 @@ export function HeroSection({ projects }: { projects: Project[] }) {
 
           {/* Right Column: Overlapping 3-Card Architectural Composition */}
           <div className="min-[900px]:col-span-6">
-            <div className="hero-collage-parallax hero-fade-up relative mx-auto w-full max-w-[440px] py-2 sm:py-4">
+            <div className="hero-collage-parallax hero-fade-up relative mx-auto w-full max-w-[420px] pb-4 min-[900px]:max-w-[440px] min-[900px]:pb-4 min-[900px]:pt-4">
               {/* Primary Center Card: Anandam-2 Exterior Render */}
-              <div className="hero-float-main brick-chamfer relative z-10 mx-auto w-[84%] overflow-hidden border border-[#DFB791]/35 bg-[#2A2625] shadow-2xl">
-                <div className="aspect-[10/9] w-full">
+              <div className="hero-float-main brick-chamfer relative z-10 w-[86%] overflow-hidden min-[900px]:mx-auto min-[900px]:w-[84%] border border-[#DFB791]/35 bg-[#2A2625] shadow-2xl">
+                <div className="relative aspect-[16/10] w-full min-[900px]:aspect-[10/9]">
                   <MediaFrame
                     slotId="PROJ-A2-HERO"
                     priority
@@ -373,16 +401,19 @@ export function HeroSection({ projects }: { projects: Project[] }) {
                       placeholderLabel: "Anandam-2 Exterior Render",
                     }}
                   />
+                  <span className="absolute left-2.5 top-2.5 z-10 rounded-[3px] border border-[#DFB791]/35 bg-[#1F1C1B]/85 px-2 py-1 text-[11px] font-medium text-[#DFB791] backdrop-blur-sm min-[900px]:hidden">
+                    {t.hero.cardRenderTitle}
+                  </span>
                 </div>
-                <div className="flex items-center justify-between border-t border-[#DFB791]/25 bg-[#1F1C1B]/95 px-4 py-2.5 text-[13px] font-medium text-[#DFB791]">
-                  <span>{t.hero.cardRenderTitle}</span>
+                <div className="flex items-center justify-start border-t border-[#DFB791]/25 bg-[#1F1C1B]/95 px-4 py-2.5 text-[13px] font-medium text-[#DFB791] min-[900px]:justify-between">
+                  <span className="hidden min-[900px]:inline">{t.hero.cardRenderTitle}</span>
                   <span className="text-[#F6EFE6]/85">Gorakshan Rd</span>
                 </div>
               </div>
 
               {/* Top-Right Overlapping Card: Blueprint Floor Plan */}
-              <div className="hero-float-blueprint absolute right-0 top-0 z-20 w-[44%] overflow-hidden rounded-[6px] border border-[#DFB791]/45 bg-[#1F1C1B] shadow-2xl sm:-right-3">
-                <div className="aspect-[5/6] w-full">
+              <div className="hero-float-blueprint absolute bottom-0 right-0 z-20 w-[32%] min-[900px]:bottom-auto min-[900px]:top-0 overflow-hidden rounded-[6px] border border-[#DFB791]/45 bg-[#1F1C1B] shadow-2xl sm:-right-3 min-[900px]:w-[44%]">
+                <div className="aspect-square w-full bg-white min-[900px]:aspect-[5/6]">
                   <MediaFrame
                     slotId="PROJ-A2-FLOORPLAN"
                     sizes="(max-width: 1024px) 42vw, 20vw"
@@ -395,13 +426,13 @@ export function HeroSection({ projects }: { projects: Project[] }) {
                     }}
                   />
                 </div>
-                <div className="border-t border-[#DFB791]/25 bg-[#1F1C1B]/95 px-3 py-2 text-[13px] font-medium text-[#DFB791]">
+                <div className="border-t border-[#DFB791]/25 bg-[#1F1C1B]/95 px-2.5 py-1.5 text-[11px] font-medium leading-snug text-[#DFB791] min-[900px]:px-3 min-[900px]:py-2 min-[900px]:text-[13px]">
                   {t.hero.cardBlueprintTitle} • 2 &amp; 3 BHK
                 </div>
               </div>
 
               {/* Bottom-Left Overlapping Card: 3D Isometric Spatial View */}
-              <div className="hero-float-iso absolute bottom-0 left-0 z-20 w-[48%] overflow-hidden rounded-[6px] border border-[#DFB791]/45 bg-[#1F1C1B] shadow-2xl sm:-left-3">
+              <div className="hero-float-iso absolute bottom-0 left-0 z-20 hidden w-[44%] min-[900px]:block overflow-hidden rounded-[6px] border border-[#DFB791]/45 bg-[#1F1C1B] shadow-2xl sm:-left-3 min-[900px]:w-[48%]">
                 <div className="aspect-[16/10] w-full">
                   <MediaFrame
                     slotId="PROJ-A2-ISOMETRIC"
@@ -415,10 +446,27 @@ export function HeroSection({ projects }: { projects: Project[] }) {
                     }}
                   />
                 </div>
-                <div className="border-t border-[#DFB791]/25 bg-[#1F1C1B]/95 px-3 py-2 text-[13px] font-medium text-[#DFB791]">
+                <div className="border-t border-[#DFB791]/25 bg-[#1F1C1B]/95 px-2.5 py-1.5 text-[11px] font-medium leading-snug text-[#DFB791] min-[900px]:px-3 min-[900px]:py-2 min-[900px]:text-[13px]">
                   {t.hero.cardIsoTitle}
                 </div>
               </div>
+            </div>
+            {/* Mobile CTAs — below the images */}
+            <div className="hero-fade-up mt-1 grid grid-cols-2 gap-2.5 min-[900px]:hidden">
+              <Link
+                href="#projects"
+                className="inline-flex h-12 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] bg-[#DFB791] px-2 text-sm font-semibold text-[#1F1C1B] transition-colors active:bg-[#B98760]"
+              >
+                {t.hero.primaryCta}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="#contact-band"
+                className="inline-flex h-12 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] border border-[#DFB791]/40 bg-[#1F1C1B]/70 px-2 text-sm font-semibold text-[#F6EFE6] backdrop-blur-sm transition-colors active:border-[#DFB791]"
+              >
+                <MessageSquare className="h-4 w-4 text-[#DFB791]" aria-hidden="true" />
+                {t.hero.secondaryCta}
+              </Link>
             </div>
           </div>
         </div>

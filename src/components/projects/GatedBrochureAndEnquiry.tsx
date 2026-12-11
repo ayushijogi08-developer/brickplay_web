@@ -257,14 +257,14 @@ export function GatedBrochureAndEnquiry({
   return (
     <section
       id="enquire-and-brochure"
-      className="surface-dark brick-grid-subtle py-5 md:py-6 border-t border-[#DFB791]/15"
+      className="surface-dark brick-grid-subtle py-8 md:py-24 border-t border-[#DFB791]/15"
     >
       <div className="site-container space-y-4 lg:space-y-5">
-        <div className="space-y-1.5 max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#DFB791]">
+        <div className="max-w-2xl space-y-1 sm:space-y-1.5">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#DFB791] sm:text-xs sm:tracking-[0.2em]">
             Direct Booking Desk • {siteConfig.contact.person}
           </p>
-          <h2 className="type-h2 text-[#F6EFE6] lg:!text-4xl">
+          <h2 className="font-display text-2xl leading-tight text-[#F6EFE6] sm:text-3xl lg:!text-4xl">
             {brochure ? (
               <>
                 Download Brochure &amp;{" "}
@@ -279,10 +279,10 @@ export function GatedBrochureAndEnquiry({
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
+        <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12 lg:items-start">
           {/* Gated Brochure Download Card (auto-hidden if no brochure) */}
           {brochure && (
-            <div className="lg:col-span-5 flex flex-col rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/90 p-4 sm:p-5 space-y-4">
+            <div className="lg:col-span-5 flex flex-col rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/90 p-3 space-y-3 sm:p-5 sm:space-y-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 rounded-[4px] bg-[#1F1C1B] px-3 py-1 font-sans font-medium text-[13px] text-[#DFB791]">
@@ -298,18 +298,18 @@ export function GatedBrochureAndEnquiry({
                   <FileText className="h-5 w-5 text-[#B98760]" aria-hidden="true" />
                 </div>
 
-                <h3 className="type-h3 text-[#F6EFE6] lg:!text-2xl">{brochure.title}</h3>
+                <h3 className="font-display text-lg leading-tight text-[#F6EFE6] sm:text-xl lg:!text-2xl">{brochure.title}</h3>
                 {brochure.note && (
-                  <p className="type-small text-[#F6EFE6]/75">{brochure.note}</p>
+                  <p className="text-[12px] text-[#F6EFE6]/75 sm:text-sm">{brochure.note}</p>
                 )}
               </div>
 
               {!brochureUnlocked ? (
                 <form onSubmit={handleBrochureSubmit} className="space-y-3">
-                  <div className="space-y-1.5">
+                  <div className="min-w-0 space-y-1 sm:space-y-1.5">
                     <label
                       htmlFor="brochure-name"
-                      className="block font-sans font-medium text-[13px] text-[#DFB791]"
+                      className="block font-sans text-[12px] font-medium text-[#DFB791] sm:text-[13px]"
                     >
                       Your Name *
                     </label>
@@ -321,14 +321,14 @@ export function GatedBrochureAndEnquiry({
                       value={brochureName}
                       onChange={(e) => setBrochureName(e.target.value)}
                       placeholder="e.g. Rajesh Deshmukh"
-                      className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3.5 py-2.5 text-sm text-[#F6EFE6] placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
+                      className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3 py-2 text-[13px] text-[#F6EFE6] sm:px-3.5 sm:py-2.5 sm:text-sm placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
                     />
                   </div>
 
-                  <div className="space-y-1.5">
+                  <div className="min-w-0 space-y-1 sm:space-y-1.5">
                     <label
                       htmlFor="brochure-phone"
-                      className="block font-sans font-medium text-[13px] text-[#DFB791]"
+                      className="block font-sans text-[12px] font-medium text-[#DFB791] sm:text-[13px]"
                     >
                       Mobile Number *
                     </label>
@@ -340,7 +340,7 @@ export function GatedBrochureAndEnquiry({
                       value={brochurePhone}
                       onChange={(e) => setBrochurePhone(e.target.value)}
                       placeholder="10-digit mobile number"
-                      className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3.5 py-2.5 text-sm text-[#F6EFE6] placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
+                      className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3 py-2 text-[13px] text-[#F6EFE6] sm:px-3.5 sm:py-2.5 sm:text-sm placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
                     />
                   </div>
 
@@ -392,34 +392,34 @@ export function GatedBrochureAndEnquiry({
           <div
             className={[
               brochure ? "lg:col-span-7" : "lg:col-span-12",
-              "rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/75 p-4 sm:p-5 space-y-4",
+              "rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/75 p-3 space-y-3 sm:p-5 sm:space-y-4",
             ].join(" ")}
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DFB791]/15 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFB791]/15 pb-2.5 sm:gap-3 sm:pb-3">
               <div>
-                <p className="font-sans font-medium text-[13px] text-[#B98760]">
+                <p className="font-sans text-[11px] font-medium text-[#B98760] sm:text-[13px]">
                   Project-Specific Lead Form
                 </p>
-                <h3 className="type-h3 mt-0.5 text-[#F6EFE6] lg:!text-2xl">
+                <h3 className="mt-0.5 font-display text-lg leading-tight text-[#F6EFE6] sm:text-xl lg:!text-2xl">
                   Book a Site Visit &amp; Request Pricing
                 </h3>
               </div>
 
-              <span className="rounded-[2px] border border-[#DFB791]/35 bg-[#1F1C1B] px-3 py-1 font-mono text-xs text-[#DFB791]">
+              <span className="rounded-[2px] border border-[#DFB791]/35 bg-[#1F1C1B] px-2 py-0.5 font-mono text-[11px] text-[#DFB791] sm:px-3 sm:py-1 sm:text-xs">
                 Project: {projectName}
               </span>
             </div>
 
             {!enqSubmitted ? (
-              <form onSubmit={handleEnquirySubmit} className="space-y-3">
+              <form onSubmit={handleEnquirySubmit} className="space-y-2.5 sm:space-y-3">
                 <input type="hidden" name="projectSlug" value={projectSlug} />
                 <input type="hidden" name="projectName" value={projectName} />
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="space-y-1.5">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                  <div className="min-w-0 space-y-1 sm:space-y-1.5">
                     <label
                       htmlFor="enq-name"
-                      className="block font-sans font-medium text-[13px] text-[#DFB791]"
+                      className="block font-sans text-[12px] font-medium text-[#DFB791] sm:text-[13px]"
                     >
                       Full Name *
                     </label>
@@ -431,14 +431,14 @@ export function GatedBrochureAndEnquiry({
                       value={enqName}
                       onChange={(e) => setEnqName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3.5 py-2.5 text-sm text-[#F6EFE6] placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
+                      className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3 py-2 text-[13px] text-[#F6EFE6] sm:px-3.5 sm:py-2.5 sm:text-sm placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
                     />
                   </div>
 
-                  <div className="space-y-1.5">
+                  <div className="min-w-0 space-y-1 sm:space-y-1.5">
                     <label
                       htmlFor="enq-phone"
-                      className="block font-sans font-medium text-[13px] text-[#DFB791]"
+                      className="block font-sans text-[12px] font-medium text-[#DFB791] sm:text-[13px]"
                     >
                       Phone Number *
                     </label>
@@ -450,16 +450,16 @@ export function GatedBrochureAndEnquiry({
                       value={enqPhone}
                       onChange={(e) => setEnqPhone(e.target.value)}
                       placeholder="10-digit mobile number"
-                      className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3.5 py-2.5 text-sm text-[#F6EFE6] placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
+                      className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3 py-2 text-[13px] text-[#F6EFE6] sm:px-3.5 sm:py-2.5 sm:text-sm placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="space-y-1.5">
+                  <div className="min-w-0 space-y-1 sm:space-y-1.5">
                     <label
                       htmlFor="enq-email"
-                      className="block font-sans font-medium text-[13px] text-[#DFB791]"
+                      className="block font-sans text-[12px] font-medium text-[#DFB791] sm:text-[13px]"
                     >
                       Email (Optional)
                     </label>
@@ -470,15 +470,15 @@ export function GatedBrochureAndEnquiry({
                       value={enqEmail}
                       onChange={(e) => setEnqEmail(e.target.value)}
                       placeholder="name@example.com"
-                      className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3.5 py-2 text-sm text-[#F6EFE6] placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
+                      className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3 py-2 text-[13px] text-[#F6EFE6] sm:px-3.5 sm:text-sm placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
                     />
                   </div>
 
                   {unitOptions.length > 0 && (
-                    <div className="space-y-1.5">
+                    <div className="min-w-0 space-y-1 sm:space-y-1.5">
                       <label
                         htmlFor="enq-unit"
-                        className="block font-sans font-medium text-[13px] text-[#DFB791]"
+                        className="block font-sans text-[12px] font-medium text-[#DFB791] sm:text-[13px]"
                       >
                         Preferred Configuration
                       </label>
@@ -486,7 +486,7 @@ export function GatedBrochureAndEnquiry({
                         id="enq-unit"
                         value={enqUnit}
                         onChange={(e) => setEnqUnit(e.target.value)}
-                        className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3.5 py-2.5 text-sm text-[#F6EFE6] focus:border-[#DFB791] focus:outline-none"
+                        className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3 py-2 text-[13px] text-[#F6EFE6] sm:px-3.5 sm:py-2.5 sm:text-sm focus:border-[#DFB791] focus:outline-none"
                       >
                         {unitOptions.map((o) => (
                           <option key={o.value} value={o.value}>
@@ -504,10 +504,10 @@ export function GatedBrochureAndEnquiry({
                   )}
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="min-w-0 space-y-1 sm:space-y-1.5">
                   <label
                     htmlFor="enq-message"
-                    className="block font-sans font-medium text-[13px] text-[#DFB791]"
+                    className="block font-sans text-[12px] font-medium text-[#DFB791] sm:text-[13px]"
                   >
                     Questions or Preferred Site Visit Day
                   </label>
@@ -518,7 +518,7 @@ export function GatedBrochureAndEnquiry({
                     value={enqMessage}
                     onChange={(e) => setEnqMessage(e.target.value)}
                     placeholder={`I would like floor plan details and availability for ${projectName}...`}
-                    className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3.5 py-2.5 text-sm text-[#F6EFE6] placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
+                    className="w-full rounded-[4px] border border-[#DFB791]/25 bg-[#1F1C1B] px-3 py-2 text-[13px] text-[#F6EFE6] sm:px-3.5 sm:py-2.5 sm:text-sm placeholder:text-[#F6EFE6]/35 focus:border-[#DFB791] focus:outline-none"
                   />
                 </div>
 
@@ -528,11 +528,11 @@ export function GatedBrochureAndEnquiry({
                   </p>
                 )}
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                   <button
                     type="submit"
                     disabled={enqSubmitting}
-                    className="inline-flex items-center gap-2 rounded-[4px] bg-[#DFB791] px-6 py-3 text-sm font-semibold text-[#1F1C1B] transition-colors hover:bg-[#B98760] disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-[4px] bg-[#DFB791] px-2 py-2.5 text-[13px] font-semibold sm:gap-2 sm:px-6 sm:py-3 sm:text-sm text-[#1F1C1B] transition-colors hover:bg-[#B98760] disabled:opacity-60"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     <span>{t.forms.bookVisitCta}</span>
@@ -541,7 +541,7 @@ export function GatedBrochureAndEnquiry({
                   <button
                     type="button"
                     onClick={handleOpenWhatsAppSafely}
-                    className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/35 px-5 py-3 text-sm font-semibold text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-[4px] border border-[#DFB791]/35 px-2 py-2.5 text-[13px] font-semibold sm:gap-2 sm:px-5 sm:py-3 sm:text-sm text-[#F6EFE6] transition-colors hover:border-[#DFB791] hover:text-[#DFB791]"
                   >
                     <MessageSquare className="h-4 w-4 text-[#DFB791]" aria-hidden="true" />
                     <span>{t.forms.whatsappDesk}</span>
@@ -586,7 +586,7 @@ export function GatedBrochureAndEnquiry({
                     className="mt-0.5 h-6 w-6 shrink-0 text-[#DFB791]"
                     aria-hidden="true"
                   />
-                  <div className="space-y-1.5">
+                  <div className="min-w-0 space-y-1 sm:space-y-1.5">
                     <h4 className="type-h4 text-[#F6EFE6]">
                       {t.forms.recordedTitle} — {projectName}
                     </h4>

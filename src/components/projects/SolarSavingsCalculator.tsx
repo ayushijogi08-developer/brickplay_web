@@ -72,25 +72,25 @@ export function SolarSavingsCalculator({
       <div className="site-container space-y-4 lg:space-y-5">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="space-y-1.5 max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/35 bg-[#2A2625] px-3 py-1 font-mono text-[13px] uppercase tracking-wider text-[#DFB791]">
+            <span className="inline-flex items-center gap-2 rounded-[4px] border border-[#DFB791]/35 bg-[#2A2625] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider sm:px-3 sm:py-1 sm:text-[13px] text-[#DFB791]">
               <Sun className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Solar Advantage • {projectName}</span>
             </span>
-            <h2 className="type-h2 text-[#F6EFE6] lg:!text-4xl">
+            <h2 className="font-display text-2xl leading-tight text-[#F6EFE6] sm:text-3xl lg:!text-4xl">
               Solar Savings <span className="text-[#DFB791]">Calculator</span>
             </h2>
-            <p className="text-sm text-[#F6EFE6]/78 md:text-base">{solar.headline}</p>
+            <p className="text-[12px] text-[#F6EFE6]/78 sm:text-sm md:text-base">{solar.headline}</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
+        <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12 lg:items-stretch">
           {/* Left Controls */}
-          <div className="lg:col-span-5 rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/90 p-6 space-y-4">
+          <div className="lg:col-span-5 rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/90 p-3.5 space-y-3 sm:p-6 sm:space-y-4">
             <div className="space-y-2">
               <p className="font-sans font-medium text-xs text-[#DFB791]">
                 1. Individual Flat Solar Capacity
               </p>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 {kwChoices.map((kw) => {
                   const active = selectedFlatKw === kw;
                   return (
@@ -99,18 +99,18 @@ export function SolarSavingsCalculator({
                       type="button"
                       onClick={() => setSelectedFlatKw(kw)}
                       className={[
-                        "rounded-[4px] border px-3 py-2 text-left transition-colors",
+                        "rounded-[4px] border px-2.5 py-1.5 text-left transition-colors sm:px-3 sm:py-2",
                         active
                           ? "border-[#DFB791] bg-[#DFB791] text-[#1F1C1B]"
                           : "border-[#DFB791]/25 bg-[#1F1C1B]/60 text-[#F6EFE6] hover:border-[#DFB791]/60",
                       ].join(" ")}
                     >
-                      <span className="block font-display text-xl font-medium">
+                      <span className="block font-display text-lg font-medium leading-tight sm:text-xl">
                         {kw} kW
                       </span>
                       <span
                         className={[
-                          "font-mono text-[13px]",
+                          "font-mono text-[11px] sm:text-[13px]",
                           active ? "text-[#1F1C1B]/75" : "text-[#B98760]",
                         ].join(" ")}
                       >
@@ -157,12 +157,12 @@ export function SolarSavingsCalculator({
             </div>
 
             {/* Common Area Solar Callout */}
-            <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/80 p-4 space-y-1">
+            <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/80 p-3 space-y-1 sm:p-4">
               <div className="flex items-center gap-2 font-sans font-medium text-xs text-[#DFB791]">
                 <Zap className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{solar.commonAreaKw} kW Common-Area Plant</span>
               </div>
-              <p className="text-xs leading-relaxed text-[#F6EFE6]/75">
+              <p className="text-[11px] leading-snug text-[#F6EFE6]/75 sm:text-xs sm:leading-relaxed">
                 Generates ~{metrics.commonMonthlyUnits.toLocaleString("en-IN")}{" "}
                 units/month (approx. ₹
                 {metrics.commonMonthlyValueInr.toLocaleString("en-IN")}/month
@@ -173,61 +173,61 @@ export function SolarSavingsCalculator({
           </div>
 
           {/* Right Results Dashboard */}
-          <div className="lg:col-span-7 flex flex-col justify-between rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/70 p-4 sm:p-5 space-y-4">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/75 p-5 space-y-1">
-                <span className="inline-flex items-center gap-1.5 font-sans font-medium text-[13px] text-[#B98760]">
+          <div className="lg:col-span-7 flex flex-col justify-between rounded-[6px] border border-[#DFB791]/25 bg-[#2A2625]/70 p-2.5 space-y-2.5 sm:p-5 sm:space-y-4">
+            <div className="grid grid-cols-2 gap-2 sm:gap-4">
+              <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/75 p-2.5 space-y-0.5 sm:p-5 sm:space-y-1">
+                <span className="inline-flex items-center gap-1 font-sans text-[11px] font-medium text-[#B98760] sm:gap-1.5 sm:text-[13px]">
                   <TrendingDown className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Est. Monthly Savings</span>
                 </span>
-                <p className="font-display text-3xl font-medium text-[#DFB791]">
+                <p className="font-display text-2xl font-medium text-[#DFB791] sm:text-3xl">
                   ₹{metrics.effectiveMonthlySavingsInr.toLocaleString("en-IN")}
                 </p>
-                <p className="font-mono text-xs text-[#F6EFE6]/70">
+                <p className="font-mono text-[10px] leading-snug text-[#F6EFE6]/70 sm:text-xs">
                   Up to {metrics.offsetPercent}% of your monthly bill
                 </p>
               </div>
 
-              <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/75 p-5 space-y-1">
-                <span className="inline-flex items-center gap-1.5 font-sans font-medium text-[13px] text-[#B98760]">
+              <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/75 p-2.5 space-y-0.5 sm:p-5 sm:space-y-1">
+                <span className="inline-flex items-center gap-1 font-sans text-[11px] font-medium text-[#B98760] sm:gap-1.5 sm:text-[13px]">
                   <Sun className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Est. 5-Year Savings</span>
                 </span>
-                <p className="font-display text-3xl font-medium text-[#F6EFE6]">
+                <p className="font-display text-2xl font-medium text-[#F6EFE6] sm:text-3xl">
                   ₹{metrics.fiveYearSavingsInr.toLocaleString("en-IN")}
                 </p>
-                <p className="font-mono text-xs text-[#DFB791]/80">
+                <p className="font-mono text-[10px] leading-snug text-[#DFB791]/80 sm:text-xs">
                   ₹{metrics.annualSavingsInr.toLocaleString("en-IN")} saved
                   every year
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 border-t border-[#DFB791]/15 pt-3">
-              <div className="flex items-start gap-3">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-[#DFB791]/15 text-[#DFB791]">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 border-t border-[#DFB791]/15 pt-3">
+              <div className="flex items-start gap-2 sm:gap-3">
+                <span className="hidden h-9 w-9 sm:inline-flex shrink-0 items-center justify-center rounded-[4px] bg-[#DFB791]/15 text-[#DFB791]">
                   <Zap className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-mono text-sm font-semibold text-[#F6EFE6]">
+                  <p className="font-mono text-[12px] font-semibold text-[#F6EFE6] sm:text-sm">
                     ~{metrics.flatMonthlyUnits} kWh / month
                   </p>
-                  <p className="text-xs text-[#F6EFE6]/68">
+                  <p className="text-[10px] leading-snug text-[#F6EFE6]/68 sm:text-xs">
                     Indicative Akola generation from a {selectedFlatKw} kW flat
                     array
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-[#DFB791]/15 text-[#DFB791]">
+              <div className="flex items-start gap-2 sm:gap-3">
+                <span className="hidden h-9 w-9 sm:inline-flex shrink-0 items-center justify-center rounded-[4px] bg-[#DFB791]/15 text-[#DFB791]">
                   <Leaf className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="font-mono text-sm font-semibold text-[#F6EFE6]">
+                  <p className="font-mono text-[12px] font-semibold text-[#F6EFE6] sm:text-sm">
                     ~{metrics.annualCo2Kg.toLocaleString("en-IN")} kg CO₂ / yr
                   </p>
-                  <p className="text-xs text-[#F6EFE6]/68">
+                  <p className="text-[10px] leading-snug text-[#F6EFE6]/68 sm:text-xs">
                     Estimated household carbon footprint avoided annually
                   </p>
                 </div>
@@ -235,7 +235,7 @@ export function SolarSavingsCalculator({
             </div>
 
             {solar.note && (
-              <p className="border-t border-[#DFB791]/15 pt-3 font-mono text-xs leading-snug text-[#F6EFE6]/82">
+              <p className="border-t border-[#DFB791]/15 pt-3 font-mono text-[10px] leading-snug text-[#F6EFE6]/70 sm:text-xs sm:text-[#F6EFE6]/82">
                 {solar.note}
               </p>
             )}

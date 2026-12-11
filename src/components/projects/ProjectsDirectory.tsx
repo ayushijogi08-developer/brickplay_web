@@ -62,14 +62,14 @@ function FilterSelect({
 }: FilterSelectProps) {
   const active = value !== "all";
   return (
-    <label className="relative inline-flex">
+    <label className="relative flex w-full min-w-0 lg:inline-flex lg:w-auto">
       <span className="sr-only">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label={label}
         className={[
-          "h-11 cursor-pointer appearance-none rounded-full border pl-4 pr-10 text-[13px] font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A6623A]/40",
+          "h-10 w-full min-w-0 cursor-pointer appearance-none truncate rounded-full border pl-3 pr-7 text-xs font-semibold lg:h-11 lg:w-auto lg:pl-4 lg:pr-10 lg:text-[13px] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A6623A]/40",
           active
             ? "border-[#A6623A] bg-[#A6623A]/10 text-[#824926]"
             : "border-[#424041]/15 bg-white/70 text-[#1F1C1B] hover:border-[#A6623A]/60 hover:bg-white",
@@ -85,7 +85,7 @@ function FilterSelect({
       <ChevronDown
         aria-hidden="true"
         className={[
-          "pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2",
+          "pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 lg:right-3.5 lg:h-4 lg:w-4 -translate-y-1/2",
           active ? "text-[#824926]" : "text-[#424041]/70",
         ].join(" ")}
       />
@@ -103,11 +103,11 @@ function HeroStat({
   dotClass: string;
 }) {
   return (
-    <div className="flex flex-col gap-1.5 px-5 first:pl-0 last:pr-0">
-      <span className="font-display text-3xl font-medium leading-none text-[#F6EFE6]">
+    <div className="flex flex-col gap-1 px-3 first:pl-0 last:pr-0 sm:gap-1.5 sm:px-5">
+      <span className="font-display text-2xl font-medium leading-none text-[#F6EFE6] sm:text-3xl">
         {String(value).padStart(2, "0")}
       </span>
-      <span className="inline-flex items-center gap-2 text-[13px] text-[#F6EFE6]/65">
+      <span className="inline-flex items-center gap-1.5 text-xs text-[#F6EFE6]/65 sm:gap-2 sm:text-[13px]">
         <span className={`h-1.5 w-1.5 rounded-full ${dotClass}`} aria-hidden="true" />
         {label}
       </span>
@@ -234,7 +234,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
   return (
     <>
       {/* ================= HERO ================= */}
-      <section className="surface-dark brick-grid-subtle relative overflow-hidden pb-14 pt-28 md:pb-20 md:pt-36">
+      <section className="surface-dark brick-grid-subtle relative overflow-hidden pb-8 pt-24 md:pb-20 md:pt-36">
         {/* ambient glows */}
         <div
           aria-hidden="true"
@@ -249,7 +249,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="mb-10 flex items-center gap-2 font-mono text-xs text-[#DFB791]/80 md:mb-14"
+            className="mb-2 flex items-center gap-2 font-mono text-xs text-[#DFB791]/80 md:mb-14"
           >
             <Link
               href="/"
@@ -261,10 +261,10 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
             <span className="text-[#F6EFE6]">Projects</span>
           </nav>
 
-          <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
-            <div className="space-y-6">
-              <p className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.24em] text-[#DFB791]">
-                <span aria-hidden="true" className="h-px w-10 bg-[#DFB791]/60" />
+          <div className="grid items-end gap-6 md:gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
+            <div className="space-y-3 md:space-y-6">
+              <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#DFB791] sm:gap-3 sm:text-xs sm:tracking-[0.24em]">
+                <span aria-hidden="true" className="h-px w-6 shrink-0 bg-[#DFB791]/60 sm:w-10" />
                 Bricksplay Developers Portfolio
                 <span className="hidden text-[#DFB791]/40 sm:inline">•</span>
                 <span className="hidden sm:inline">Akola, Maharashtra</span>
@@ -280,7 +280,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
               />
 
               <FadeUpText immediate delay={0.14}>
-                <p className="type-body text-[#F6EFE6]/70">
+                <p className="text-sm leading-relaxed text-[#F6EFE6]/70 sm:text-base md:text-lg">
                   Explore completed landmarks, active developments, and upcoming
                   solar-ready residences across Akola — every listing powered
                   directly by our verified project registry.
@@ -290,7 +290,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
 
             {/* Stats card */}
             <div className="relative lg:justify-self-end lg:w-full lg:max-w-[28rem]">
-              <div className="relative overflow-hidden rounded-2xl border border-[#DFB791]/20 bg-gradient-to-br from-[#2E2927] to-[#1F1C1B] p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] sm:p-7">
+              <div className="relative overflow-hidden rounded-2xl border border-[#DFB791]/20 bg-gradient-to-br from-[#2E2927] to-[#1F1C1B] p-4 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] sm:p-7">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#DFB791]/60 to-transparent"
@@ -305,18 +305,18 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                   </span>
                 </div>
 
-                <div className="mt-5 flex items-end gap-4">
-                  <span className="font-display text-7xl font-medium leading-[0.85] text-[#DFB791] sm:text-8xl">
+                <div className="mt-3 flex items-end gap-3 sm:mt-5 sm:gap-4">
+                  <span className="font-display text-5xl font-medium leading-[0.85] text-[#DFB791] sm:text-8xl">
                     {String(projects.length).padStart(2, "0")}
                   </span>
-                  <span className="pb-1 text-sm leading-snug text-[#F6EFE6]/60">
+                  <span className="pb-0.5 text-xs leading-snug sm:pb-1 sm:text-sm text-[#F6EFE6]/60">
                     verified
                     <br />
                     residences
                   </span>
                 </div>
 
-                <div className="mt-6 grid grid-cols-3 divide-x divide-[#DFB791]/15 border-t border-[#DFB791]/15 pt-5">
+                <div className="mt-4 grid grid-cols-3 divide-x divide-[#DFB791]/15 border-t border-[#DFB791]/15 pt-4 sm:mt-6 sm:pt-5">
                   <HeroStat
                     value={statusCounts.upcoming}
                     label="Upcoming"
@@ -342,16 +342,16 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
       <div className="brick-strip-divider" aria-hidden="true" />
 
       {/* ================= DIRECTORY ================= */}
-      <section className="surface-light relative pb-20 pt-10 md:pb-28 md:pt-14">
-        <div className="site-container space-y-10">
+      <section className="surface-light relative pb-20 pt-6 md:pb-28 md:pt-14">
+        <div className="site-container space-y-6 md:space-y-10">
           {/* Controls Panel */}
-          <div className="rounded-2xl border border-[#424041]/10 bg-gradient-to-b from-white/80 to-[#F1E8DB] p-4 shadow-[0_20px_50px_-30px_rgba(66,40,20,0.35)] sm:p-5">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="rounded-2xl border border-[#424041]/10 bg-gradient-to-b from-white/80 to-[#F1E8DB] p-3 shadow-[0_20px_50px_-30px_rgba(66,40,20,0.35)] sm:p-5">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
               {/* Status Tabs */}
               <div
                 role="tablist"
                 aria-label="Filter projects by status"
-                className="flex flex-wrap items-center gap-1.5 rounded-full bg-[#424041]/[0.06] p-1.5"
+                className="grid grid-cols-4 gap-1 rounded-full bg-[#424041]/[0.06] p-1 lg:flex lg:flex-wrap lg:items-center lg:gap-1.5 lg:p-1.5"
               >
                 {STATUS_TABS.map((tab) => {
                   const active = statusFilter === tab.value;
@@ -363,7 +363,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                       aria-selected={active}
                       onClick={() => setStatusFilter(tab.value)}
                       className={[
-                        "relative inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-colors duration-300",
+                        "relative inline-flex min-h-[36px] min-w-0 items-center justify-center gap-1 rounded-full px-1 text-[11px] font-semibold sm:text-xs lg:min-h-[40px] lg:gap-2 lg:px-4 lg:text-[13px] transition-colors duration-300",
                         active
                           ? "text-[#F6EFE6]"
                           : "text-[#1F1C1B]/75 hover:text-[#1F1C1B]",
@@ -379,12 +379,12 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                           className="absolute inset-0 rounded-full bg-[#1F1C1B] shadow-[0_8px_20px_-8px_rgba(31,28,27,0.6)]"
                         />
                       )}
-                      <span className="relative z-10">
+                      <span className="relative z-10 truncate">
                         {tab.value === "all" ? t.status.all : t.status[tab.value]}
                       </span>
                       <span
                         className={[
-                          "relative z-10 inline-flex min-w-[22px] justify-center rounded-full px-1.5 py-0.5 font-mono text-[11px] leading-none",
+                          "relative z-10 inline-flex min-w-[16px] justify-center rounded-full px-1 py-0.5 font-mono text-[10px] leading-none lg:min-w-[22px] lg:px-1.5 lg:text-[11px]",
                           active
                             ? "bg-[#DFB791]/25 text-[#DFB791]"
                             : "bg-[#424041]/10 text-[#424041]",
@@ -410,7 +410,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search name, locality, 2BHK, solar..."
                   aria-label="Search projects"
-                  className="h-12 w-full rounded-full border border-[#424041]/15 bg-white/80 pl-11 pr-10 text-sm text-[#1F1C1B] shadow-inner shadow-black/[0.02] transition-all placeholder:text-[#424041]/60 focus:border-[#A6623A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#A6623A]/10 [&::-webkit-search-cancel-button]:appearance-none"
+                  className="h-11 w-full rounded-full border border-[#424041]/15 bg-white/80 pl-11 pr-10 text-sm text-[#1F1C1B] shadow-inner shadow-black/[0.02] transition-all placeholder:text-[#424041]/60 focus:border-[#A6623A] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#A6623A]/10 [&::-webkit-search-cancel-button]:appearance-none"
                 />
                 {searchQuery && (
                   <button
@@ -425,9 +425,9 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
               </div>
             </div>
 
-            <div className="mt-4 flex flex-col gap-3 border-t border-[#424041]/10 pt-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <div className="mr-1 inline-flex items-center gap-2 text-sm font-semibold text-[#824926]">
+            <div className="mt-3 flex flex-col gap-2.5 border-t border-[#424041]/10 pt-3 lg:mt-4 lg:gap-3 lg:pt-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="grid grid-cols-3 gap-1.5 lg:flex lg:flex-wrap lg:items-center lg:gap-2.5">
+                <div className="mr-1 hidden items-center lg:inline-flex gap-2 text-sm font-semibold text-[#824926]">
                   <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
                   <span>Refine</span>
                 </div>
@@ -436,7 +436,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                   label="Filter by BHK type"
                   value={bhkFilter}
                   onChange={setBhkFilter}
-                  allLabel="All BHK Types"
+                  allLabel="All BHK"
                   options={bhkOptions}
                 />
                 <FilterSelect
@@ -450,7 +450,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                   label="Filter by location"
                   value={locationFilter}
                   onChange={setLocationFilter}
-                  allLabel="All Locations"
+                  allLabel="All Areas"
                   options={locationOptions}
                 />
 
@@ -458,7 +458,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="inline-flex h-11 items-center gap-2 rounded-full border border-[#824926]/30 px-4 text-[13px] font-semibold text-[#824926] transition-colors hover:bg-[#824926] hover:text-[#F6EFE6]"
+                    className="col-span-3 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#824926]/30 px-4 lg:h-11 text-[13px] font-semibold text-[#824926] transition-colors hover:bg-[#824926] hover:text-[#F6EFE6]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Reset</span>
@@ -510,7 +510,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                       >
                         <TiltCard
                           cursorLabel="View"
-                          className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#424041]/10 bg-white shadow-[0_16px_36px_-24px_rgba(66,40,20,0.4)] transition-all duration-500 hover:border-[#A6623A]/50 hover:shadow-[0_32px_60px_-28px_rgba(166,98,58,0.5)]"
+                          className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#424041]/10 bg-white shadow-[0_16px_36px_-24px_rgba(66,40,20,0.4)] transition-all duration-500 hover:border-[#A6623A]/50 hover:shadow-[0_32px_60px_-28px_rgba(166,98,58,0.5)]"
                         >
                           {/* Thumbnail */}
                           <Link
@@ -661,7 +661,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
 
                                 <Link
                                   href={`/projects/${project.slug}`}
-                                  className="inline-flex w-full items-center justify-between rounded-full bg-[#1F1C1B] py-2 pl-4 pr-2 text-[13px] font-semibold text-[#F6EFE6] transition-colors duration-300 group-hover:bg-[#A6623A]"
+                                  className="inline-flex w-full items-center justify-between rounded-full bg-[#1F1C1B] py-2 pl-4 pr-2 text-[13px] font-semibold text-[#F6EFE6] transition-colors duration-300 group-hover:bg-[#A6623A] after:absolute after:inset-0 after:z-20 after:content-['']"
                                 >
                                   <span>View Project Details</span>
                                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#DFB791] text-[#1F1C1B]">

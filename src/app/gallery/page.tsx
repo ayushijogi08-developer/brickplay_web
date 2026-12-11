@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/shared/PageHero";
 import { GalleryMasonry } from "@/components/gallery/GalleryMasonry";
 
 export const metadata: Metadata = {
@@ -16,23 +17,20 @@ export const metadata: Metadata = {
 export default function GalleryPage() {
   return (
     <>
-      <section className="surface-dark brick-grid-subtle pt-28 pb-12 md:pt-32 md:pb-14">
-        <div className="site-container space-y-5">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#DFB791]">
-            Visual Archive — Akola
-          </p>
-          <h1 className="type-display max-w-4xl text-[#F6EFE6]">
-            Architectural Gallery
-          </h1>
-          <p className="type-body text-[#F6EFE6]/78">
+      <PageHero
+        crumb="Gallery"
+        eyebrow="Visual Archive"
+        eyebrowSuffix="Akola, Maharashtra"
+        title="Architectural"
+        accent="Gallery"
+        description={
+          <p>
             Filter across exteriors, interiors, active site progress, and
             delivered homes. Click any frame to inspect in full screen with
             keyboard or swipe navigation.
           </p>
-        </div>
-      </section>
-
-      <div className="brick-strip-divider" aria-hidden="true" />
+        }
+      />
 
       <section className="surface-light py-8 md:py-10">
         <div className="site-container">

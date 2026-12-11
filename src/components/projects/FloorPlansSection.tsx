@@ -953,13 +953,10 @@ export function FloorPlansSection({
       return;
     }
     setLockedRoomId(room.id);
+    // Tapping a room on the blueprint only highlights it — the page stays put.
+    // (Tapping a row in the room list still brings the plan into view if hidden.)
     if (from === "list") {
       ensureStageVisible();
-    } else {
-      rowRefs.current[room.id]?.scrollIntoView({
-        behavior: prefersReduced ? "auto" : "smooth",
-        block: "nearest",
-      });
     }
   };
 
@@ -1062,9 +1059,9 @@ export function FloorPlansSection({
   return (
     <section
       id="floor-plans"
-      className="surface-dark border-t border-[#DFB791]/12 py-8 md:py-8"
+      className="surface-dark border-t border-[#DFB791]/12 py-8 md:py-24"
     >
-      <div className="site-container space-y-6">
+      <div className="site-container space-y-8 md:space-y-12">
         {/* Heading + unit switch */}
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="min-w-0 max-w-2xl space-y-3">
@@ -1246,14 +1243,14 @@ export function FloorPlansSection({
                   duration: prefersReduced ? 0 : MOTION.duration.fast,
                   ease: MOTION.ease.outExpo,
                 }}
-                className="space-y-5 rounded-[6px] border border-[#DFB791]/20 bg-[#2A2625]/90 p-5 sm:p-6"
+                className="space-y-3 rounded-[6px] border border-[#DFB791]/20 bg-[#2A2625]/90 p-3.5 sm:space-y-5 sm:p-6"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DFB791]/15 pb-4">
+                <div className="flex items-start justify-between gap-3 border-b border-[#DFB791]/15 pb-3 sm:flex-wrap sm:pb-4">
                   <div className="min-w-0">
-                    <p className="font-sans text-[13px] font-medium text-[#DFB791]">
+                    <p className="font-sans text-[11px] font-medium text-[#DFB791] sm:text-[13px]">
                       {showWholeFloor ? "Typical floor overview" : "Selected flat plan"}
                     </p>
-                    <h3 className="type-h3 mt-1 text-[#F6EFE6]">
+                    <h3 className="mt-0.5 font-display text-xl leading-tight text-[#F6EFE6] sm:mt-1 sm:text-2xl">
                       {activeFloorPlanUnit && !showWholeFloor
                         ? getShortTabLabel(activeFloorPlanUnit)
                         : resolvedView
@@ -1261,13 +1258,13 @@ export function FloorPlansSection({
                           : activeLegacyUnit?.label}
                     </h3>
                     {activeFloorPlanUnit && !showWholeFloor && (
-                      <p className="mt-1 text-[13px] text-[#F6EFE6]/82">
+                      <p className="mt-0.5 text-[12px] text-[#F6EFE6]/82 sm:mt-1 sm:text-[13px]">
                         Facing: {activeFloorPlanUnit.facing}
                       </p>
                     )}
                   </div>
-                  <div className="sm:text-right">
-                    <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#DFB791] px-3 py-1 text-[13px] font-semibold text-[#1F1C1B]">
+                  <div className="shrink-0 text-right">
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] bg-[#DFB791] px-2 py-1 text-[12px] sm:px-3 sm:text-[13px] font-semibold text-[#1F1C1B]">
                       <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>
                         {showWholeFloor
@@ -1278,7 +1275,7 @@ export function FloorPlansSection({
                           }`}
                       </span>
                     </span>
-                    <p className="mt-1.5 text-[13px] text-[#DFB791]">
+                    <p className="mt-1 hidden text-[13px] text-[#DFB791] sm:block">
                       {showWholeFloor
                         ? "Select any outlined unit block"
                         : "Carpet area including balconies"}
@@ -1287,12 +1284,12 @@ export function FloorPlansSection({
                 </div>
 
                 {activeLegacyUnit?.summary && !showWholeFloor && (
-                  <p className="type-small text-[#F6EFE6]/85">{activeLegacyUnit.summary}</p>
+                  <p className="line-clamp-3 text-[13px] leading-relaxed text-[#F6EFE6]/85 sm:text-sm sm:line-clamp-none">{activeLegacyUnit.summary}</p>
                 )}
 
                 {!showWholeFloor && specCells.length > 0 && (
                   <div
-                    className="grid gap-2.5"
+                    className="grid gap-1.5 sm:gap-2.5"
                     style={{
                       gridTemplateColumns: `repeat(${specCells.length}, minmax(0, 1fr))`,
                     }}
@@ -1300,9 +1297,9 @@ export function FloorPlansSection({
                     {specCells.map((c) => (
                       <div
                         key={c.label}
-                        className="rounded-[4px] border border-[#DFB791]/15 bg-[#1F1C1B]/70 px-3 py-2"
+                        className="rounded-[4px] border border-[#DFB791]/15 bg-[#1F1C1B]/70 px-2 py-1.5 sm:px-3 sm:py-2"
                       >
-                        <span className="block font-sans text-[13px] font-medium text-[#DFB791]">
+                        <span className="block font-sans text-[11px] font-medium text-[#DFB791] sm:text-[13px]">
                           {c.label}
                         </span>
                         <span className="text-sm font-semibold text-[#F6EFE6]">{c.value}</span>
@@ -1313,7 +1310,7 @@ export function FloorPlansSection({
 
                 {/* Room table: full height, scrolls with the page (no nested scrollbar) */}
                 <div className="overflow-hidden rounded-[4px] border border-[#DFB791]/15">
-                  <table className="w-full text-left text-[13px]">
+                  <table className="w-full text-left text-[12px] sm:text-[13px]">
                     <caption className="sr-only">
                       {showWholeFloor
                         ? "Flats and common areas on a typical floor"
@@ -1321,10 +1318,10 @@ export function FloorPlansSection({
                     </caption>
                     <thead className="bg-[#1F1C1B]">
                       <tr className="border-b border-[#DFB791]/15 font-sans text-[13px] font-medium text-[#DFB791]">
-                        <th scope="col" className="px-4 py-2.5">
+                        <th scope="col" className="px-3 py-2 sm:px-4 sm:py-2.5">
                           {showWholeFloor ? "Flat / Common core" : "Room / Space"}
                         </th>
-                        <th scope="col" className="px-4 py-2.5 text-right">
+                        <th scope="col" className="px-3 py-2 text-right sm:px-4 sm:py-2.5">
                           Dimensions
                         </th>
                         {resolvedView && !showWholeFloor && (
@@ -1353,7 +1350,7 @@ export function FloorPlansSection({
                                   : "",
                               ].join(" ")}
                             >
-                              <td className="px-4 py-2.5">
+                              <td className="px-3 py-1.5 sm:px-4 sm:py-2.5">
                                 <button
                                   type="button"
                                   aria-pressed={isLocked}
@@ -1361,7 +1358,7 @@ export function FloorPlansSection({
                                     e.stopPropagation();
                                     handleSelectRoom(room, "list");
                                   }}
-                                  className="flex w-full flex-col items-start text-left outline-none focus-visible:underline"
+                                  className="flex w-full flex-row flex-wrap items-baseline gap-x-2 text-left outline-none sm:flex-col sm:items-start focus-visible:underline"
                                 >
                                   <span className="flex flex-wrap items-center gap-2">
                                     <span
@@ -1382,13 +1379,13 @@ export function FloorPlansSection({
                                     )}
                                   </span>
                                   {!showWholeFloor && (
-                                    <span className="mt-0.5 text-[12px] text-[#F6EFE6]/70 sm:hidden">
+                                    <span className="text-[11px] text-[#F6EFE6]/60 sm:hidden">
                                       {room.areaSqft.toFixed(1)} sq.ft.
                                     </span>
                                   )}
                                 </button>
                               </td>
-                              <td className="whitespace-nowrap px-4 py-2.5 text-right font-mono text-[#DFB791]">
+                              <td className="whitespace-nowrap px-3 py-1.5 text-right font-mono text-[11px] text-[#DFB791] sm:px-4 sm:py-2.5 sm:text-[13px]">
                                 {room.dimensions}
                               </td>
                               {!showWholeFloor && (
@@ -1422,16 +1419,15 @@ export function FloorPlansSection({
                 </div>
 
                 {resolvedView && !showWholeFloor && activeFloorPlanUnit && (
-                  <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/75 px-4 py-3 text-[13px] text-[#F6EFE6]/88">
+                  <div className="rounded-[4px] border border-[#DFB791]/20 bg-[#1F1C1B]/75 px-3 py-2 text-[12px] text-[#F6EFE6]/88 sm:px-4 sm:py-3 sm:text-[13px]">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span>Total of listed room dimensions</span>
+                      <span>Total of rooms</span>
                       <span className="font-mono font-semibold text-[#DFB791]">
                         {sumRoomAreas.toFixed(1)} sq.ft.
                       </span>
                     </div>
-                    <p className="mt-1 text-[13px] text-[#F6EFE6]/78">
-                      Brochure quoted carpet area (incl. balconies &amp; internal
-                      partitions/ducts):{" "}
+                    <p className="mt-0.5 text-[11px] leading-snug text-[#F6EFE6]/70 sm:mt-1 sm:text-[13px]">
+                      Carpet area (incl. balconies &amp; ducts):{" "}
                       <strong className="font-semibold text-[#DFB791]">
                         {activeFloorPlanUnit.carpetAreaSqft.toLocaleString("en-IN")} sq.ft.
                       </strong>
@@ -1443,7 +1439,7 @@ export function FloorPlansSection({
                   <button
                     type="button"
                     onClick={triggerFlatEnquiry}
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#DFB791] px-5 py-3 text-sm font-semibold text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[4px] bg-[#DFB791] px-5 py-2.5 sm:min-h-[48px] sm:py-3 text-sm font-semibold text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
                   >
                     <MessageSquare className="h-4 w-4" aria-hidden="true" />
                     <span>Enquire about this flat</span>
@@ -1451,15 +1447,15 @@ export function FloorPlansSection({
                 )}
 
                 {floorPlanMeta && (floorPlanMeta.commonLobby || floorPlanMeta.liftSize) && (
-                  <div className="grid grid-cols-1 gap-3 border-t border-[#DFB791]/15 pt-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-2 gap-2 border-t border-[#DFB791]/15 pt-3 sm:gap-3 sm:pt-4">
                     {floorPlanMeta.commonLobby && (
-                      <div className="flex items-start gap-2 text-[13px]">
+                      <div className="flex min-w-0 items-start gap-1.5 text-[11px] sm:gap-2 sm:text-[13px]">
                         <Ruler
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#DFB791]"
                           aria-hidden="true"
                         />
                         <div>
-                          <span className="block font-sans text-[13px] font-medium text-[#DFB791]">
+                          <span className="block font-sans text-[11px] font-medium text-[#DFB791] sm:text-[13px]">
                             Common lobby
                           </span>
                           <span className="font-mono text-[#F6EFE6]/85">
@@ -1469,13 +1465,13 @@ export function FloorPlansSection({
                       </div>
                     )}
                     {floorPlanMeta.liftSize && (
-                      <div className="flex items-start gap-2 text-[13px]">
+                      <div className="flex min-w-0 items-start gap-1.5 text-[11px] sm:gap-2 sm:text-[13px]">
                         <Layers
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#DFB791]"
                           aria-hidden="true"
                         />
                         <div>
-                          <span className="block font-sans text-[13px] font-medium text-[#DFB791]">
+                          <span className="block font-sans text-[11px] font-medium text-[#DFB791] sm:text-[13px]">
                             Elevator shaft
                           </span>
                           <span className="font-mono text-[#F6EFE6]/85">

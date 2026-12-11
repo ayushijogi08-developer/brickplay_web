@@ -30,16 +30,16 @@ export function FeaturedUpcomingBanner({ project }: { project?: Project }) {
   return (
     <section
       aria-label={eyebrowText}
-      className="surface-dark relative flex min-h-[100svh] items-center overflow-hidden border-y border-[#DFB791]/18"
+      className="surface-dark relative flex items-center overflow-hidden border-y border-[#DFB791]/18 lg:min-h-[100svh]"
     >
-      <div className="site-container py-20 md:py-24 flex items-center">
-        <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className="site-container flex items-center py-10 md:py-20">
+        <div className="grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-12">
           {/* Render Column */}
           <div className="lg:col-span-6">
             <RevealFrame
               variant="brick-clip"
               parallax
-              className="brick-chamfer aspect-[4/3.6] max-h-[62vh] w-full border border-[#DFB791]/25 bg-[#2A2625]"
+              className="brick-chamfer aspect-[16/10] max-h-[62vh] w-full lg:aspect-[4/3] border border-[#DFB791]/25 bg-[#2A2625]"
             >
               <MediaFrame
                 slotId="HOME-FEATURED-01"
@@ -56,7 +56,7 @@ export function FeaturedUpcomingBanner({ project }: { project?: Project }) {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#1F1C1B]/60 to-transparent"
               />
-              <div className="absolute left-5 top-5 z-10 flex items-center gap-2">
+              <div className="absolute left-3 top-3 z-10 flex items-center gap-2 sm:left-5 sm:top-5">
                 <StatusBadge status={project.status} />
                 <span className="rounded-[3px] border border-[#DFB791]/35 bg-[#1F1C1B]/90 px-3 py-1 text-[13px] font-semibold text-[#DFB791] backdrop-blur-sm">
                   {progressLabel}
@@ -66,9 +66,9 @@ export function FeaturedUpcomingBanner({ project }: { project?: Project }) {
           </div>
 
           {/* Info Column */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="space-y-3">
-              <p className="font-mono text-[13px] uppercase tracking-widest text-[#DFB791]">
+          <div className="space-y-5 lg:col-span-6 lg:space-y-6">
+            <div className="space-y-2">
+              <p className="text-sm font-medium text-[#DFB791]">
                 {eyebrowText}
               </p>
               <SplitHeading
@@ -78,7 +78,7 @@ export function FeaturedUpcomingBanner({ project }: { project?: Project }) {
                 className="type-h1 text-[#F6EFE6]"
               />
               <FadeUpText delay={0.1}>
-                <p className="font-display text-xl text-[#DFB791] md:text-2xl">
+                <p className="font-display text-lg leading-snug text-[#DFB791] md:text-2xl">
                   {t.home.featuredSubtitle}
                 </p>
               </FadeUpText>
@@ -86,7 +86,7 @@ export function FeaturedUpcomingBanner({ project }: { project?: Project }) {
 
             <FadeUpText
               delay={0.16}
-              className="grid grid-cols-1 gap-4 border-y border-[#DFB791]/20 py-5 sm:grid-cols-2"
+              className="grid grid-cols-1 gap-3.5 rounded-[6px] bg-[#F6EFE6]/[0.04] p-4 ring-1 ring-[#DFB791]/15 sm:grid-cols-2 sm:gap-4 sm:p-5"
             >
               <div className="flex items-start gap-3">
                 <Sun
@@ -94,10 +94,10 @@ export function FeaturedUpcomingBanner({ project }: { project?: Project }) {
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-base font-semibold text-[#F6EFE6]">
+                  <p className="text-[15px] font-semibold text-[#F6EFE6]">
                     {t.home.featuredSolarTitle}
                   </p>
-                  <p className="text-sm text-[#F6EFE6]/82">
+                  <p className="mt-0.5 text-[13px] leading-snug text-[#F6EFE6]/75 sm:text-sm">
                     {t.home.featuredSolarBody}
                   </p>
                 </div>
@@ -108,28 +108,28 @@ export function FeaturedUpcomingBanner({ project }: { project?: Project }) {
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-base font-semibold text-[#F6EFE6]">
+                  <p className="text-[15px] font-semibold text-[#F6EFE6]">
                     {t.home.featuredCarpetTitle}
                   </p>
-                  <p className="text-sm text-[#F6EFE6]/82">
+                  <p className="mt-0.5 text-[13px] leading-snug text-[#F6EFE6]/75 sm:text-sm">
                     {t.home.featuredCarpetBody}
                   </p>
                 </div>
               </div>
             </FadeUpText>
 
-            <FadeUpText delay={0.22} className="flex flex-wrap items-center gap-4">
-              <MagneticButton>
+            <FadeUpText delay={0.22} className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <MagneticButton className="w-full sm:w-auto">
                 <Link
                   href={`/projects/${project.slug}`}
                   data-cursor="View"
-                  className="inline-flex items-center gap-2 rounded-[4px] bg-[#DFB791] px-5 py-3 text-sm font-semibold text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[4px] bg-[#DFB791] px-5 text-sm sm:w-auto font-semibold text-[#1F1C1B] transition-colors hover:bg-[#B98760]"
                 >
                   <span>{t.home.featuredCta}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </MagneticButton>
-              <span className="text-[13px] font-medium text-[#F6EFE6]/85">
+              <span className="text-center text-xs text-[#F6EFE6]/60 sm:text-left sm:text-[13px]">
                 {reraDisplay}
               </span>
             </FadeUpText>

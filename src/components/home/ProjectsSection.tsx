@@ -39,7 +39,7 @@ function TiltProjectCard({ project }: { project: Project }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: MOTION.duration.base, ease: MOTION.ease.outExpo }}
-      className="h-full"
+      className="h-full w-[84%] shrink-0 snap-start sm:w-[60%] md:w-auto"
     >
       <TiltCard cursorLabel="View" className="h-full">
         <Link
@@ -78,11 +78,11 @@ function TiltProjectCard({ project }: { project: Project }) {
           </motion.div>
 
           {/* Compact Equal Card Content */}
-          <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+          <div className="flex flex-1 flex-col justify-between gap-3 p-4 md:p-5">
             <div className="space-y-2">
               <motion.h3
                 layoutId={`project-title-${project.slug}`}
-                className="font-serif text-2xl text-[#1F1C1B] transition-colors group-hover:text-[#824926]"
+                className="font-serif text-xl text-[#1F1C1B] md:text-2xl transition-colors group-hover:text-[#824926]"
               >
                 {project.name}
               </motion.h3>
@@ -97,7 +97,7 @@ function TiltProjectCard({ project }: { project: Project }) {
 
               {/* Fact Chips Row (Staggered Reveal, >= 13px) */}
               <div className="flex flex-wrap gap-1.5 pt-0.5">
-                {chips.map((chip, chipIdx) => (
+                {chips.slice(0, 3).map((chip, chipIdx) => (
                   <motion.span
                     key={`${project.slug}-${chip}`}
                     initial={prefersReduced ? false : { opacity: 0, y: 8 }}
@@ -108,7 +108,7 @@ function TiltProjectCard({ project }: { project: Project }) {
                       duration: MOTION.duration.fast,
                       ease: MOTION.ease.outExpo,
                     }}
-                    className="rounded-full bg-[#F6EFE6] px-3 py-1 text-[13px] font-medium text-[#424041] ring-1 ring-inset ring-[#424041]/10"
+                    className="rounded-full bg-[#F6EFE6] px-2.5 py-0.5 text-xs md:px-3 md:py-1 md:text-[13px] font-medium text-[#424041] ring-1 ring-inset ring-[#424041]/10"
                   >
                     {chip}
                   </motion.span>
@@ -117,7 +117,7 @@ function TiltProjectCard({ project }: { project: Project }) {
 
               {/* Construction Progress Bar on Ongoing Developments (Anandam-2) */}
               {showProgressBar && (
-                <div className="space-y-2 rounded-[8px] border border-[#A6623A]/20 bg-[#F6EFE6] p-3.5">
+                <div className="space-y-1.5 pt-1.5">
                   <div className="flex items-center justify-between gap-3 whitespace-nowrap text-[13px] font-semibold">
                     <span className="text-[#424041]">{t.home.ongoingProgressLabel}</span>
                     <span className="text-[#824926]">{progressValue}% {t.home.completeLabel}</span>
@@ -139,7 +139,7 @@ function TiltProjectCard({ project }: { project: Project }) {
               )}
             </div>
 
-            <div className="mt-1 flex items-center justify-between border-t border-[#424041]/12 pt-4 text-sm font-semibold text-[#1F1C1B]">
+            <div className="flex items-center justify-between border-t border-[#424041]/12 pt-3 text-sm font-semibold text-[#1F1C1B]">
               <span className="link-underline-draw text-[#824926]">
                 {t.common.viewProject}
               </span>
@@ -167,7 +167,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
   return (
     <section
       id="projects"
-      className="surface-light flex min-h-[100svh] flex-col justify-center py-10 md:py-12"
+      className="surface-light py-12 md:py-16 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center"
     >
       <div className="site-container space-y-5">
         {/* Header + Filter Bar */}
@@ -177,7 +177,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
               as="h2"
               mode="words"
               text={t.home.projectsHeading}
-              className="text-4xl font-serif leading-tight text-[#1F1C1B] md:text-5xl"
+              className="text-3xl font-serif leading-tight text-[#1F1C1B] md:text-5xl"
             />
             <FadeUpText delay={0.1}>
               <p className="max-w-xl text-sm text-[#424041] md:text-base">
@@ -189,7 +189,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
           <div
             role="tablist"
             aria-label="Filter projects by status"
-            className="inline-flex flex-wrap gap-1 rounded-full border border-[#424041]/15 bg-[#EFE5D8] p-1 lg:flex-nowrap"
+            className="flex gap-1 overflow-x-auto rounded-full border border-[#424041]/15 bg-[#EFE5D8] p-1 [scrollbar-width:none] lg:inline-flex [&::-webkit-scrollbar]:hidden"
           >
             {FILTERS.map((tab) => {
               const active = filter === tab.value;
@@ -206,7 +206,7 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                   type="button"
                   onClick={() => setFilter(tab.value)}
                   className={[
-                    "relative inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors",
+                    "relative inline-flex h-9 flex-1 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition-colors",
                     active
                       ? "text-[#DFB791]"
                       : "text-[#424041] hover:text-[#824926]",
@@ -223,8 +223,8 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                     />
                   )}
                   <span className="relative z-10">{t.status[tab.value]}</span>
-                  <span className="relative z-10 ml-1.5 text-[13px] opacity-85">
-                    ({count})
+                  <span className="relative z-10 ml-1 text-xs tabular-nums opacity-70">
+                    {count}
                   </span>
                 </button>
               );
@@ -233,7 +233,11 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
         </div>
 
         {/* Compact 4-Col Desktop / 2-Col Tablet / 1-Col Mobile Grid */}
-        <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <p className="text-xs text-[#424041]/70 md:hidden">Swipe to see more</p>
+        <motion.div
+          layout
+          className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden"
+        >
           <AnimatePresence mode="popLayout">
             {filtered.map((project) => (
               <TiltProjectCard key={project.slug} project={project} />
@@ -241,14 +245,12 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
           </AnimatePresence>
         </motion.div>
 
-        <div className="flex justify-end">
+        <div className="flex md:justify-end">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#824926]"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] border border-[#424041]/25 text-sm font-semibold text-[#1F1C1B] transition-colors hover:border-[#824926] md:h-auto md:w-auto md:border-0 md:text-[#824926]"
           >
-            <span className="link-underline-draw">
-              Open full projects directory
-            </span>
+            <span>View all projects</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

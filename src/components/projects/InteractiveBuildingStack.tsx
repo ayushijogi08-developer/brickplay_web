@@ -106,12 +106,12 @@ export function InteractiveBuildingStack({
       aria-label="Interactive Building Stack"
       className="surface-light py-5 md:py-6 border-b border-[#424041]/12"
     >
-      <div className="site-container space-y-4">
+      <div className="site-container space-y-3 sm:space-y-4">
         {/* Header & Floor Selector */}
         <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
           <div className="space-y-1 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#824926]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#824926] sm:text-xs sm:tracking-[0.2em]">
                 Elevation Diagram • Interactive Floor Stack
               </p>
               {isDemo && SHOW_DEMO_TAG && (
@@ -120,11 +120,11 @@ export function InteractiveBuildingStack({
                 </span>
               )}
             </div>
-            <h2 className="type-h2 text-[#1F1C1B] lg:!text-4xl">
+            <h2 className="font-display text-2xl leading-tight text-[#1F1C1B] sm:text-3xl lg:!text-4xl">
               {projectName}{" "}
               <span className="text-[#824926]">Building Stack</span>
             </h2>
-            <p className="type-small text-[#424041]">
+            <p className="text-[12px] leading-snug text-[#424041] sm:text-sm">
               Hover or tap any residence block to inspect flat number, type,
               carpet area, facing, and availability. Select a floor to jump to
               its availability table.
@@ -132,12 +132,12 @@ export function InteractiveBuildingStack({
           </div>
 
           {/* Floor Selector Pills */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex items-center gap-1 sm:flex-wrap sm:gap-1.5">
             <button
               type="button"
               onClick={() => onSelectFloor("all")}
               className={[
-                "min-h-[38px] rounded-[4px] px-3.5 py-1.5 font-mono text-xs font-medium transition-colors",
+                "min-h-[32px] shrink-0 rounded-[4px] px-2.5 py-1 font-mono text-[11px] font-medium sm:min-h-[38px] sm:px-3.5 sm:py-1.5 sm:text-xs transition-colors",
                 selectedFloorFilter === "all"
                   ? "bg-[#1F1C1B] text-[#DFB791]"
                   : "border border-[#424041]/25 bg-[#EFE5D8] text-[#1F1C1B] hover:border-[#A6623A]",
@@ -155,7 +155,7 @@ export function InteractiveBuildingStack({
                     type="button"
                     onClick={() => handleFloorButtonClick(row.floorNumber)}
                     className={[
-                      "min-h-[38px] min-w-[38px] rounded-[4px] px-3 py-1.5 font-mono text-xs font-medium transition-colors",
+                      "min-h-[32px] min-w-0 flex-1 rounded-[4px] px-1 py-1 font-mono text-[11px] font-medium sm:min-h-[38px] sm:min-w-[38px] sm:flex-none sm:px-3 sm:py-1.5 sm:text-xs transition-colors",
                       active
                         ? "bg-[#A6623A] text-[#F6EFE6]"
                         : "border border-[#424041]/25 bg-[#EFE5D8] text-[#1F1C1B] hover:border-[#A6623A]",
@@ -170,10 +170,10 @@ export function InteractiveBuildingStack({
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
           {/* Left: Architectural Building Elevation Diagram */}
-          <div className="lg:col-span-8 rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-3 sm:p-4 space-y-2.5">
+          <div className="lg:col-span-8 rounded-[6px] border border-[#424041]/20 bg-[#EFE5D8] p-2 sm:p-4 space-y-1.5 sm:space-y-2.5">
             {/* Legend */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#424041]/14 pb-2 text-xs">
-              <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-[#424041]/14 pb-1.5 text-xs sm:gap-3 sm:pb-2">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[13px] font-medium text-[#1F1C1B]">
                   <span className="h-3 w-4 rounded-[2px] border border-[#1F1C1B]/25 bg-[#DFB791]" />
                   2BHK (Tan)
@@ -184,7 +184,7 @@ export function InteractiveBuildingStack({
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 font-sans font-medium text-[13px] text-[#424041]">
+              <div className="flex flex-wrap items-center gap-2 font-sans font-medium text-[11px] text-[#424041] sm:gap-3 sm:text-[13px]">
                 <span className="inline-flex items-center gap-1">
                   <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
                   Available
@@ -201,11 +201,11 @@ export function InteractiveBuildingStack({
             </div>
 
             {/* Rooftop Cap */}
-            <div className="flex items-center justify-between rounded-t-[4px] border border-[#424041]/25 bg-[#1F1C1B] px-4 py-1.5 text-[#DFB791]">
-              <span className="font-sans font-medium text-[13px]">
+            <div className="flex items-center justify-between rounded-t-[4px] border border-[#424041]/25 bg-[#1F1C1B] px-2.5 py-1 text-[#DFB791] sm:px-4 sm:py-1.5">
+              <span className="shrink-0 font-sans text-[11px] font-medium sm:text-[13px]">
                 Terrace Level
               </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[13px] text-[#F6EFE6]/85">
+              <span className="inline-flex min-w-0 items-center gap-1.5 text-right font-mono text-[10px] leading-snug text-[#F6EFE6]/85 sm:text-[13px]">
                 {hasSolar && <Sun className="h-3.5 w-3.5 text-[#DFB791]" />}
                 <span>
                   {building?.terraceFeatures ||
@@ -215,7 +215,7 @@ export function InteractiveBuildingStack({
             </div>
 
             {/* Stacked Floor Rows (animated bottom-to-top from ground) */}
-            <div className="space-y-1.5">
+            <div className="space-y-1 sm:space-y-1.5">
               {sortedFloorsDesc.map((row, visualIdx) => {
                 const groundOrderIndex = sortedFloorsDesc.length - 1 - visualIdx;
                 const isFloorSelected = selectedFloorFilter === row.floorNumber;
@@ -232,7 +232,7 @@ export function InteractiveBuildingStack({
                       ease: MOTION.ease.outExpo,
                     }}
                     className={[
-                      "grid grid-cols-12 items-stretch gap-1.5 rounded-[4px] border p-1.5 transition-colors",
+                      "grid grid-cols-12 items-stretch gap-1 rounded-[4px] border p-1 transition-colors sm:gap-1.5 sm:p-1.5",
                       isFloorSelected
                         ? "border-[#A6623A] bg-[#DFB791]/25 ring-1 ring-[#A6623A]"
                         : "border-[#424041]/15 bg-[#F6EFE6]",
@@ -242,12 +242,13 @@ export function InteractiveBuildingStack({
                     <button
                       type="button"
                       onClick={() => handleFloorButtonClick(row.floorNumber)}
-                      className="col-span-3 sm:col-span-2 flex flex-col justify-center rounded-[3px] border border-[#424041]/15 bg-[#EFE5D8] px-2 py-1 text-left transition-colors hover:border-[#A6623A]"
+                      className="col-span-2 flex flex-col items-center justify-center rounded-[3px] border border-[#424041]/15 bg-[#EFE5D8] px-1 py-1 text-center sm:items-start sm:px-2 sm:text-left transition-colors hover:border-[#A6623A]"
                     >
-                      <span className="font-sans font-medium text-[13px] text-[#9B613B]">
-                        Floor {row.floorNumber}
+                      <span className="font-mono text-xs font-bold text-[#9B613B] sm:font-sans sm:text-[13px] sm:font-medium">
+                        <span className="sm:hidden">F{row.floorNumber}</span>
+                        <span className="hidden sm:inline">Floor {row.floorNumber}</span>
                       </span>
-                      <span className="text-xs font-semibold text-[#1F1C1B]">
+                      <span className="hidden text-xs font-semibold text-[#1F1C1B] sm:block">
                         {row.floor}
                       </span>
                     </button>
@@ -255,7 +256,7 @@ export function InteractiveBuildingStack({
                     {/* Flat Blocks */}
                     <div
                       className={[
-                        "col-span-9 sm:col-span-10 grid gap-1.5",
+                        "col-span-10 grid gap-1 sm:gap-1.5",
                         row.flats.length === 3
                           ? "grid-cols-3"
                           : row.flats.length === 4
@@ -317,7 +318,7 @@ export function InteractiveBuildingStack({
                               }
                             }}
                             className={[
-                              "group relative flex flex-col justify-between rounded-[4px] border p-2 text-left transition-shadow duration-200",
+                              "group relative flex flex-col justify-between rounded-[4px] border px-1.5 py-1 text-left sm:p-2 transition-shadow duration-200",
                               is2Bhk
                                 ? "bg-[#DFB791] text-[#1F1C1B] border-[#9B613B]/35 hover:shadow-[0_0_22px_rgba(223,183,145,0.55)]"
                                 : "bg-[#B98760] text-[#1F1C1B] border-[#7A4A28]/45 hover:shadow-[0_0_22px_rgba(185,135,96,0.55)]",
@@ -327,20 +328,20 @@ export function InteractiveBuildingStack({
                             ].join(" ")}
                           >
                             <div className="flex items-center justify-between gap-1">
-                              <span className="font-mono text-xs font-bold">
+                              <span className="font-mono text-[11px] font-bold sm:text-xs">
                                 #{flat.id}
                               </span>
                               <span
                                 aria-label={`Status: ${flat.status}`}
-                                className={`h-2 w-2 rounded-full ${getStatusDotColor(flat.status)}`}
+                                className={`h-1.5 w-1.5 shrink-0 rounded-full sm:h-2 sm:w-2 ${getStatusDotColor(flat.status)}`}
                               />
                             </div>
-                            <div className="mt-0.5">
-                              <span className="block font-sans text-xs font-semibold">
+                            <div className="flex items-baseline justify-between gap-1 sm:mt-0.5 sm:block">
+                              <span className="block font-sans text-[11px] font-semibold sm:text-xs">
                                 {flat.type}
                               </span>
-                              <span className="block font-mono text-[13px] opacity-80">
-                                {flat.areaSqft} sq.ft.
+                              <span className="block font-mono text-[10px] opacity-80 sm:text-[13px]">
+                                {flat.areaSqft}<span className="hidden sm:inline"> sq.ft.</span>
                               </span>
                             </div>
                           </motion.button>
@@ -353,11 +354,11 @@ export function InteractiveBuildingStack({
             </div>
 
             {/* Stilt Ground Base */}
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-b-[4px] border border-[#424041]/25 bg-[#2A2625] px-4 py-2 text-[13px] text-[#F6EFE6]">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-b-[4px] border border-[#424041]/25 bg-[#2A2625] px-2.5 py-1.5 text-[11px] text-[#F6EFE6] sm:px-4 sm:py-2 sm:text-[13px]">
               <span className="font-sans font-medium text-[#DFB791]">
                 Ground / Stilt Level
               </span>
-              <span className="text-[13px] text-[#F6EFE6]/82">
+              <span className="text-[11px] text-[#F6EFE6]/82 sm:text-[13px]">
                 {building?.parkingSlots
                   ? "Covered Stilt Bays & Entry Core"
                   : "Covered Stilt Parking & Entrance Lobby"}
